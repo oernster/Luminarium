@@ -32,7 +32,7 @@ func Draw(from application.Sources, own application.Own, about screens.About, pi
 			out = append(out, shots.Of("luminarium", name, g.Layout, of.Frame))
 		}
 		add("front", p.Front(d.TheFront()))
-		for _, draw := range []func(adds, *paint.Painter, *application.Desk){kindsShots, pixelsShots, spectrumShots, lasersShots, collectionShots, objectShots, timelineShots, peopleShots, scienceShots, laboratoryShots, matrixShots} {
+		for _, draw := range []func(adds, *paint.Painter, *application.Desk){kindsShots, pixelsShots, spectrumShots, opticsShots, lasersShots, collectionShots, objectShots, timelineShots, peopleShots, scienceShots, laboratoryShots, matrixShots} {
 			draw(add, p, d)
 		}
 	}

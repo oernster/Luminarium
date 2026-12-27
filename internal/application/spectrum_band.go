@@ -59,14 +59,13 @@ func ofHealth(s string) bool { return strings.Contains(s, "health") }
 func (b bandShown) is() cited.Words   { return sentenceThat(b.Is, standsAlone) }
 func (b bandShown) harm() cited.Words { return sentenceThat(b.Harm, ofHealth) }
 
-// serves are the lines of its page: what gives it, what detects it and what it serves (FR-032).
-func (b bandShown) serves() [3]cited.Words {
-	return [...]cited.Words{shortestWords(b.Made), shortestWords(b.Detected), shortestWords(b.Used)}
-}
+// made and used are the sentences of its page on what gives it and what it serves (FR-032).
+func (b bandShown) made() cited.Words { return shortestWords(b.Made) }
+func (b bandShown) used() cited.Words { return shortestWords(b.Used) }
 
 // words are all that its page has.
 func (b bandShown) words() []cited.Words {
-	all := append([]cited.Words{b.is(), b.harm()}, func() []cited.Words { s := b.serves(); return s[:] }()...)
+	all := []cited.Words{b.is(), b.harm(), b.made(), b.used()}
 	return slices.DeleteFunc(all, func(w cited.Words) bool { return w.Sentences == nil })
 }
 
@@ -106,13 +105,17 @@ type BandPage struct {
 	Found    string // how it was found
 	Face     *Face
 	Borders  *BordersPage
-	Serves   []atlas.Row
+	Serves   []atlas.Row // that of DetectedBy has no words: FoundBy stands there
 	Harm     string
 	Limits   string
+	FoundBy  []string // the detectors that serve it (FR-091)
 	Also     []string
 	Must     int // how many of those are the people and moments joined to it; the others are the bands beside it
 	Article  bool
 }
+
+// DetectedBy is the line of a band's page that has the detectors.
+const DetectedBy = "Detected by"
 
 const (
 	endsOpen      = "A point: that source leaves the end open."
@@ -131,9 +134,10 @@ func (d *Desk) TheBand() BandPage {
 	if b.Axis.From < spectrum.Seen.From || b.Axis.To > spectrum.Seen.To {
 		page.Limits = unseen(b.Name, ofHealth(page.Harm)) + " " + limitsExist
 	}
-	for i, w := range b.serves() {
-		page.Serves = append(page.Serves, atlas.Plain([]string{"Made by", "Detected by", "Used for"}[i], sentencesOf(w)))
+	for _, f := range d.Detectors.Serving(b.ID) {
+		page.FoundBy = append(page.FoundBy, f.Name)
 	}
+	page.Serves = []atlas.Row{atlas.Plain("Made by", sentencesOf(b.made())), atlas.Plain(DetectedBy, ""), atlas.Plain("Used for", sentencesOf(b.used()))}
 	event := b.first(nil)
 	if p := d.faceOf(b.Band); p != nil {
 		page.Face = &Face{Key: p.Photograph(), Name: p.Name}
@@ -301,6 +305,9 @@ func (d *Desk) waysFromBand(b *spectrum.Band) (out atlas.Ways) {
 	}
 	return out
 }
+
+// FollowFinder goes to detector i of those that serve the band showing.
+func (d *Desk) FollowFinder(i int) { d.SeeDetector(d.Detectors.Serving(d.page.Spectrum.Band)[i].ID) }
 
 // FollowBand goes where way i of the band showing leads.
 func (d *Desk) FollowBand(i int) { d.waysFromBand(d.band().Band)[i].See() }

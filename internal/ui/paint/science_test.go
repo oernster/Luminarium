@@ -11,48 +11,81 @@ import (
 	"luminarium/testkit"
 )
 
-// FR-060, NFR-CORRECT-009: every principle has a drawing, no drawing is without its principle and
-// each keeps to its room, which it fills with something that no other has.
+// FR-060, NFR-CORRECT-009: every principle has a drawing.
 func TestEveryPrincipleHasADrawing(t *testing.T) {
 	t.Parallel()
-	const margin, line = 40, 4 // a line's width may leave the room
+	var ids []string
+	for _, p := range testkit.Sources().Science.All() {
+		ids = append(ids, p.ID)
+	}
+	eachIsDrawn(t, ids, principleSketches, image.Pt(sketchWide, sketchTall))
+}
+
+// FR-090: so has every optical component.
+func TestEveryComponentHasADrawing(t *testing.T) {
+	t.Parallel()
+	var ids []string
+	for _, p := range testkit.Sources().Optics.All() {
+		ids = append(ids, p.ID)
+	}
+	eachIsDrawn(t, ids, opticSketches, image.Pt(opticWide, opticTall))
+}
+
+// FR-091: so has every detector.
+func TestEveryDetectorHasADrawing(t *testing.T) {
+	t.Parallel()
+	var ids []string
+	for _, p := range testkit.Sources().Detectors.All() {
+		ids = append(ids, p.ID)
+	}
+	eachIsDrawn(t, ids, detectorSketches, image.Pt(detectorWide, detectorTall))
+}
+
+// eachIsDrawn checks that every one of some things has a drawing, that no drawing is without its thing
+// and that each keeps to its room, which it fills with something that no other has.
+func eachIsDrawn(t *testing.T, ids []string, of map[string]func(canvas.Canvas), size image.Point) {
+	t.Helper()
+	const margin, line = 40, 8 // half the width of the widest line may leave the room
 	fonts, err := canvas.NewFonts()
 	if err != nil {
 		t.Fatal(err)
 	}
-	room := image.Rect(margin-line, margin-line, margin+sketchWide+line, margin+sketchTall+line)
-	all, seen := testkit.Sources().Science.All(), map[string][]byte{}
-	for _, p := range all {
-		draw := principleSketches[p.ID]
+	room := image.Rectangle{Max: size}.Add(image.Pt(margin, margin)).Inset(-line)
+	seen := map[string][]byte{}
+	for _, id := range ids {
+		draw := of[id]
 		if draw == nil {
-			t.Errorf("%s has no drawing", p.ID)
+			t.Errorf("%s has no drawing", id)
 			continue
 		}
-		c := canvas.NewWhite(fonts, margin+sketchWide+margin, margin+sketchTall+margin)
-		draw(c.Within(1, image.Pt(margin+sketchWide/2, margin+sketchTall/2)))
-		inked := 0
+		c := canvas.NewWhite(fonts, margin+size.X+margin, margin+size.Y+margin)
+		draw(c.Within(1, size.Div(2).Add(image.Pt(margin, margin))))
+		inked, outside := 0, image.Rectangle{}
 		for y := range c.Img.Bounds().Dy() {
 			for x := range c.Img.Bounds().Dx() {
 				if c.Img.RGBAAt(x, y) == theme.White {
 					continue
 				}
 				if inked++; !image.Pt(x, y).In(room) {
-					t.Fatalf("%s leaves its room at %d, %d", p.ID, x-margin-sketchWide/2, y-margin-sketchTall/2)
+					outside = outside.Union(image.Rect(x, y, x+1, y+1))
 				}
 			}
 		}
+		if !outside.Empty() {
+			t.Errorf("%s leaves its room at %v", id, outside.Sub(size.Div(2)).Sub(image.Pt(margin, margin)))
+		}
 		const least = 1200 // fewer dots than the plainest has
 		if inked < least {
-			t.Errorf("%s has %d dots", p.ID, inked)
+			t.Errorf("%s has %d dots", id, inked)
 		}
-		for id, other := range seen {
-			if bytes.Equal(other, c.Img.Pix) {
-				t.Errorf("%s and %s are one drawing", p.ID, id)
+		for other, pix := range seen {
+			if bytes.Equal(pix, c.Img.Pix) {
+				t.Errorf("%s and %s are one drawing", id, other)
 			}
 		}
-		seen[p.ID] = c.Img.Pix
+		seen[id] = c.Img.Pix
 	}
-	if len(principleSketches) != len(all) {
-		t.Errorf("%d drawings for %d principles", len(principleSketches), len(all))
+	if len(of) != len(ids) {
+		t.Errorf("%d drawings for %d things", len(of), len(ids))
 	}
 }

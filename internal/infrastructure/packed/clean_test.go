@@ -138,7 +138,7 @@ func TestWhateverHasAPageIsToldOf(t *testing.T) {
 		told["layout "+v.ID] = len(v.Words)
 	}
 	for _, b := range all.Spectrum.All() {
-		told["band "+b.ID] = min(len(b.Is), len(b.Made), len(b.Detected), len(b.Used), len(b.Harm), len(b.Air))
+		told["band "+b.ID] = min(len(b.Is), len(b.Made), len(b.Used), len(b.Harm), len(b.Air))
 	}
 	for who, n := range told {
 		if n == 0 {

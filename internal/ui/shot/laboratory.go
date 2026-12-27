@@ -22,6 +22,8 @@ func laboratoryShots(add adds, p *paint.Painter, d *application.Desk) {
 		{"prism", application.ThePrism, nil},
 		{"surface", application.OnASurface, func(at *application.LaboratoryAt) { at.Surface.Tilt = 60 }},
 		{"size", application.DisplaySize, nil},
+		{"slit", application.OneSlit, nil}, {"slits", application.TwoSlits, nil},
+		{"polarisers", application.Polarisers, nil}, {"fibre", application.Fibre, nil},
 	} {
 		d.SeeExperiment(of.view)
 		if of.set != nil {

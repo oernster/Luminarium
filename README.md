@@ -1,6 +1,6 @@
 # Luminarium
 
-![The front page in landscape: the object of the day beside the nine subjects](cmd/screenshot/testdata/luminarium-front-landscape.png)
+![The front page in landscape: the object of the day beside the eleven subjects](cmd/screenshot/testdata/luminarium-front-landscape.png)
 
 *The app's own screens, drawn by `cmd/screenshot`. Held the other way round, the
 tablet shows the [portrait page](cmd/screenshot/testdata/luminarium-front-portrait.png).
@@ -46,8 +46,13 @@ wonders how a lamp glows, what a laser does that a lamp does not or how a screen
   laser, the electric lamp and the displays.
 - **People:** 45 lives and 10 institutions. No one of them is called the only inventor of what many made.
 - **Science:** 50 principles, 23 of them formulas.
+- **Optics:** 24 parts that bend, split, sort or steer light, from the lens to the metasurface, each with a
+  drawing, what it is made of, what it does and its limit.
+- **Detectors:** 20 of them, from the photographic plate to the counter of single photons, each drawn step by
+  step with the bands it serves. One page tells a reading, a finished picture and false colour apart.
 - **Laboratory:** a photon, a glowing body, a ray at a border with a prism, a matrix of coloured LEDs,
-  light on a surface and the size of a display. Set the figures and see the answer.
+  light on a surface, the size of a display, one slit and two, a pair of polarisers and an optical fibre. Set
+  the figures and see the answer.
 - **Object of the day** on the front page.
 - **Find** any of them by name, accents or not.
 - **Notes by hand** about any one of them.
@@ -56,10 +61,10 @@ wonders how a lamp glows, what a laser does that a lamp does not or how a screen
 - **Bookmarks** keep a page to come back to.
 - **Turns with the tablet** between a landscape and a portrait layout.
 
-Every page says what stands behind it: Sources, Worked out or Schematic. What no source gives is
+Every page says what stands behind it: Sources, Worked out, Schematic or Made up. What no source gives is
 written "not known". A figure of a lamp keeps the conditions its source gives. The objects are what open
-collections hold, so they do not stand for the whole world. The laboratory is of ideal bodies, lamps and
-panels.
+collections hold, so they do not stand for the whole world. The laboratory is of ideal bodies, lamps,
+panels, slits, polarisers and fibres.
 
 It asks for no account and uses no AI. Nothing leaves the tablet but the
 requests for an article you ask to read. Each names the app, its version and
@@ -72,7 +77,8 @@ this page, as Wikipedia asks.
 | Language | Go 1.26, one binary with no C code |
 | Screen | AppLoad's qtfb, through [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common) |
 | Objects and their photographs | the open collections of [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection), the [Smithsonian](https://www.si.edu/openaccess), the [Rijksmuseum](https://www.rijksmuseum.nl/en), the [Cleveland Museum of Art](https://www.clevelandart.org/open-access) and the [J. Paul Getty Museum](https://www.getty.edu/projects/open-content-program/); [Wikimedia Commons](https://commons.wikimedia.org). [SOURCES.md](SOURCES.md) names each maker |
-| Kinds, mechanisms, bands, lasers, moments, people and principles | sentences of [Wikipedia](https://en.wikipedia.org), each at a recorded revision; NASA; the US Department of Energy; the Encyclopaedia Britannica of 1911 |
+| Kinds, mechanisms, bands, lasers, moments, people, principles, optics and detectors | sentences of [Wikipedia](https://en.wikipedia.org), each at a recorded revision; NASA; the US Department of Energy; the Encyclopaedia Britannica of 1911 |
+| Polarisers and the fibre | the National Bureau of Standards and the US Navy |
 | Figures of lamps and displays | the US Department of Energy, ENERGY STAR and the National Bureau of Standards |
 | Glasses of the prism | [refractiveindex.info](https://refractiveindex.info) |
 | The LED board | the driver [Pimoroni](https://github.com/pimoroni/pimoroni-pico) publishes |

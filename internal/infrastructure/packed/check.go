@@ -74,6 +74,7 @@ func (l lists) check() error {
 	l.checkKinds(t, &f)
 	l.checkMechanisms(&f)
 	l.checkLight(t, &f)
+	l.checkOptics(t, &f)
 	l.checkHistory(t, &f)
 	return errors.Join(f...)
 }
@@ -153,6 +154,32 @@ func (l lists) checkLight(t there, f *faults) {
 		f.need(v.ID, t.why, v.Near...)
 		f.need(v.ID, t.works, v.Mechanisms...)
 		f.need(v.ID, t.tries, v.Experiment)
+	}
+}
+
+// checkOptics holds a component to a principle at least (FR-090) and a detector to a band (FR-091). Each
+// has the key of its drawing; the grating's is drawn with it.
+func (l lists) checkOptics(t there, f *faults) {
+	const keyed = "grating"
+	told := of(l.principles, func(v science.Principle) string {
+		if v.Formula == nil {
+			return ""
+		}
+		return v.ID
+	})
+	for _, v := range l.optics {
+		f.unless(len(v.Principles) > 0, v.ID, "no principle")
+		f.unless((v.Key == "") == (v.ID == keyed), v.ID, "no key or one too many")
+		f.need(v.ID, t.why, v.Principles...)
+		f.need(v.ID, told, v.Shows)
+		f.need(v.ID, t.tries, v.Experiment)
+		f.need(v.ID, t.kinds, v.Kinds...)
+	}
+	for _, v := range l.detectors {
+		f.unless(len(v.Bands) > 0, v.ID, "no band")
+		f.unless(v.Key != "", v.ID, "no key")
+		f.need(v.ID, t.bands, v.Bands...)
+		f.need(v.ID, t.why, v.Principles...)
 	}
 }
 

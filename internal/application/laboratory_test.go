@@ -11,7 +11,7 @@ import (
 )
 
 // labSettings are the pages of this subject but those of the matrix, with how many settings each has.
-var labSettings = map[LaboratoryView]int{OnePhoton: 2, GlowingBody: 2, Refraction: 3, ThePrism: 1, OnASurface: 3, DisplaySize: 6}
+var labSettings = map[LaboratoryView]int{OnePhoton: 2, GlowingBody: 2, Refraction: 3, ThePrism: 1, OnASurface: 3, DisplaySize: 6, OneSlit: 2, TwoSlits: 3, Polarisers: 1, Fibre: 3}
 
 // onPage is the desk on the page of an experiment with its settings.
 func onPage(v LaboratoryView, set func(*LaboratoryAt)) desk {
@@ -61,9 +61,9 @@ func TestTheCardsOfTheLaboratory(t *testing.T) {
 		d.SeeExperiment(c.View)
 		same(t, "it leads there", d.Page().Laboratory.View, c.View)
 	}
-	same(t, "the cards", strings.Join(said, "; "), "Photon: What does one photon carry?; Glowing body: What does a hot black body give off?; Refraction: How far does light turn at a border?; RGB matrix: How do lamps show a picture?; Light on a surface: How much light falls on a surface?; Size of a display: How small is one pixel?")
+	same(t, "the cards", strings.Join(said, "; "), "Photon: What does one photon carry?; Glowing body: What does a hot black body give off?; Refraction: How far does light turn at a border?; RGB matrix: How do lamps show a picture?; Light on a surface: How much light falls on a surface?; Size of a display: How small is one pixel?; Slits: What does light do behind a slit?; Polarisers: How much gets past two sheets?; Optical fibre: What light does it keep in?")
 	same(t, "no settings", len(of.Settings), 0)
-	same(t, "what is drawn on them", len(of.Tiles.Glow) == 2 && len(of.Tiles.Glyphs) == 3 && len(of.Tiles.Body.Parts) == len(of.Tiles.Hues), true)
+	same(t, "what is drawn on them", len(of.Tiles.Glow) == 2 && len(of.Tiles.Glyphs) == 3 && len(of.Tiles.Body.Parts) == len(of.Tiles.Hues) && len(of.Tiles.Slits) == 2, true)
 }
 
 // FR-071, FR-086, FR-003: every experiment has its settings, its results, its formula with its
@@ -80,7 +80,9 @@ func TestWhatEveryExperimentShows(t *testing.T) {
 		for what, words := range map[string]string{"letters": of.Told.Letters, "granted": of.Told.Granted, "left out": of.Told.Leaves, "source": d.Head().Credit, "title": d.Head().Title} {
 			same(t, what, words != "", true)
 		}
-		same(t, "where it leads", len(of.Beside), 2)
+		if v != Polarisers && v != Fibre { // each stands alone
+			same(t, "where it leads", len(of.Beside), 2)
+		}
 		for _, s := range of.Settings {
 			same(t, "a setting", s.Label != "" && s.Value != "" && s.Under != "", true)
 		}
@@ -109,6 +111,7 @@ func TestResetOfAnExperiment(t *testing.T) {
 	turned := first
 	turned.Photon.Seen, turned.Body.Temperature, turned.Border.Angle = 600, 5000, 45
 	turned.Surface.Tilt, turned.Size.Opening = 60, 5
+	turned.Slits.Wavelength, turned.Turned.Turn, turned.Fibre.Core = 600, 30, 1500
 	for v, back := range map[LaboratoryView]func(*LaboratoryAt){
 		OnePhoton:   func(at *LaboratoryAt) { at.Photon = laboratory.FirstPhoton },
 		GlowingBody: func(at *LaboratoryAt) { at.Body = laboratory.FirstBody },
@@ -116,6 +119,10 @@ func TestResetOfAnExperiment(t *testing.T) {
 		ThePrism:    func(at *LaboratoryAt) { at.Border = laboratory.FirstBorder },
 		OnASurface:  func(at *LaboratoryAt) { at.Surface = laboratory.FirstSurface },
 		DisplaySize: func(at *LaboratoryAt) { at.Size = laboratory.FirstSize },
+		OneSlit:     func(at *LaboratoryAt) { at.Slits = laboratory.FirstSlits },
+		TwoSlits:    func(at *LaboratoryAt) { at.Slits = laboratory.FirstSlits },
+		Polarisers:  func(at *LaboratoryAt) { at.Turned = laboratory.FirstPolariser },
+		Fibre:       func(at *LaboratoryAt) { at.Fibre = laboratory.FirstFibre },
 	} {
 		d := onPage(v, func(at *LaboratoryAt) { *at = turned; at.View = v })
 		d.Reset()
@@ -165,7 +172,7 @@ func TestTheLimitsOfTheExperiments(t *testing.T) {
 func TestHowASettingOfAnExperimentReads(t *testing.T) {
 	t.Parallel()
 	var said []string
-	for _, v := range []LaboratoryView{OnePhoton, GlowingBody, Refraction, ThePrism, OnASurface, DisplaySize} {
+	for _, v := range []LaboratoryView{OnePhoton, GlowingBody, Refraction, ThePrism, OnASurface, DisplaySize, TwoSlits, Polarisers, Fibre} {
 		for _, s := range onPage(v, nil).TheLaboratory().Settings {
 			said = append(said, s.Label+": "+s.Value+" ("+s.Under+")")
 		}
@@ -186,7 +193,14 @@ Pixels down: 2,160 (10 to 8,000)
 Diagonal: 11.8 in (1 to 100 in)
 Distance: 400 mm (100 to 10,000 mm)
 Opening: 3 mm (1 to 100 mm)
-Wavelength: 550 nm (400 to 700 nm)`)
+Wavelength: 550 nm (400 to 700 nm)
+Slit width: 0.10 mm (0.02 to 0.50 mm)
+Between middles: 0.25 mm (0.10 to 1.00 mm)
+Wavelength: 500 nm (400 to 700 nm)
+Second polariser turned by: 60° (0 to 180°)
+Core: 1.480 (1.440 to 1.600)
+Cladding: 1.460 (1.400 to 1.600)
+Outside: 1.000, air (1.000 at least)`)
 }
 
 // FR-009, FR-014: an experiment that a search finds is shown as it was left; one that a principle
@@ -197,7 +211,7 @@ func TestAFoundExperimentIsAsItWasLeft(t *testing.T) {
 	for _, want := range []struct {
 		word string
 		view LaboratoryView
-	}{{"black body", GlowingBody}, {"illuminance", OnASurface}, {"dispersion", ThePrism}, {"electronvolt", OnePhoton}, {"critical angle", Refraction}, {"pixels to the inch", DisplaySize}, {"additive mixing", Mixing}, {"duty", RowByRow}, {"glyphs", TheMatrix}, {"pimoroni", RealBoard}} {
+	}{{"black body", GlowingBody}, {"illuminance", OnASurface}, {"dispersion", ThePrism}, {"electronvolt", OnePhoton}, {"critical angle", Refraction}, {"pixels to the inch", DisplaySize}, {"additive mixing", Mixing}, {"duty", RowByRow}, {"glyphs", TheMatrix}, {"pimoroni", RealBoard}, {"single slit", OneSlit}, {"Young's slits", TwoSlits}, {"crossed polarisers", Polarisers}, {"acceptance angle", Fibre}} {
 		var under []Page
 		for _, row := range d.Find(want.word).Rows {
 			if row.Under == Laboratory.String() {
@@ -214,6 +228,7 @@ func TestAFoundExperimentIsAsItWasLeft(t *testing.T) {
 		Refraction: func(at *LaboratoryAt) { at.Border.Angle = 45 }, ThePrism: func(at *LaboratoryAt) { at.Border.Line = 420 },
 		Mixing: func(at *LaboratoryAt) { at.Mixing.First = laboratory.Colour{Blue: laboratory.Full} }, RowByRow: func(at *LaboratoryAt) { at.Matrix = at.Matrix.Deep(4) },
 		OnASurface: func(at *LaboratoryAt) { at.Surface.Tilt = 60 }, DisplaySize: func(at *LaboratoryAt) { at.Size.Opening = 5 },
+		OneSlit: func(at *LaboratoryAt) { at.Slits.Width = 20 }, TwoSlits: func(at *LaboratoryAt) { at.Slits.Apart = 40 }, Polarisers: func(at *LaboratoryAt) { at.Turned.Turn = 0 }, Fibre: func(at *LaboratoryAt) { at.Fibre.Core = 1500 },
 	} {
 		d := onPage(v, set)
 		d.Keep()
@@ -236,6 +251,7 @@ func TestWhatABookmarkOfAnExperimentIsCalled(t *testing.T) {
 		"A glowing body: 5,000 K":             onPage(GlowingBody, func(at *LaboratoryAt) { at.Body.Temperature = 5000 }),
 		"Refraction: 1.333, 45°":              onPage(Refraction, func(at *LaboratoryAt) { at.Border.Beyond, at.Border.Angle = laboratory.Water, 45 }),
 		"The size of a display: 2,000, 1,000": onPage(DisplaySize, func(at *LaboratoryAt) { at.Size.Across, at.Size.Down, at.Size.Opening = 2000, 1000, 9 }),
+		"Optical fibre: 1.500":                onPage(Fibre, func(at *LaboratoryAt) { at.Fibre.Core = 1500 }),
 	} {
 		d.Keep()
 		rows, _ := d.Bookmarks()
@@ -252,7 +268,7 @@ func TestTheSourcesOfTheLaboratory(t *testing.T) {
 	for _, p := range d.Figures().Body {
 		all.WriteString(p.Text + "\n")
 	}
-	for _, want := range []string{"CODATA 2022", "NBS Technical Note 910-8", "NEETS Module 24", "NBS Handbook 140", "Southall", "CSS Color Module", "SP 250-37", "SP 811", "Crowell", "Pimoroni", "N-BK7", "N-SF11", "F2", "refractiveindex.info", "K. L. Kelly"} {
+	for _, want := range []string{"CODATA 2022", "NBS Technical Note 910-8", "NEETS Module 24", "NBS Handbook 140", "Southall", "CSS Color Module", "SP 250-37", "SP 811", "Crowell", "Pimoroni", "N-BK7", "N-SF11", "F2", "refractiveindex.info", "K. L. Kelly", "910-3", "Double-slit experiment"} {
 		same(t, want, strings.Contains(all.String(), want), true)
 	}
 	same(t, "a glass no page draws", strings.Contains(all.String(), "fused silica"), false)
@@ -262,7 +278,7 @@ func TestTheSourcesOfTheLaboratory(t *testing.T) {
 // called by its name.
 func TestTheButtonsBetweenExperiments(t *testing.T) {
 	t.Parallel()
-	for v, want := range map[LaboratoryView]string{Refraction: "Border, Prism", ThePrism: "Border, Prism", GlowingBody: "Photon, Refraction", DisplaySize: "Light on a surface, Photon"} {
+	for v, want := range map[LaboratoryView]string{Refraction: "Border, Prism", ThePrism: "Border, Prism", GlowingBody: "Photon, Refraction", DisplaySize: "Light on a surface, Photon", TwoSlits: "One slit, Two slits"} {
 		of, said := onPage(v, nil).TheLaboratory(), []string{}
 		for _, to := range of.Beside {
 			said = append(said, of.Button(to))

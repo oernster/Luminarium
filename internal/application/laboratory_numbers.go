@@ -83,11 +83,14 @@ type Mark struct {
 	Says string
 }
 
-// Scale is one side of a chart: from nothing to Most.
+// Scale is one side of a chart: from Least, nothing on most of them, to Most.
 type Scale struct {
-	Most  float64
-	Marks []Mark
+	Least, Most float64
+	Marks       []Mark
 }
+
+// Part is where v lies on it, from 0 at its start to 1.
+func (s Scale) Part(v float64) float64 { return (v - s.Least) / (s.Most - s.Least) }
 
 // scaled is a scale that reaches v at least in at most so many even steps, each a round number.
 func scaled(v float64, steps int, unit string) Scale {

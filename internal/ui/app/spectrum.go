@@ -43,6 +43,12 @@ func (a *pages) spectrumTap(p Painter, s atlas.Spot, at image.Point) {
 	case paint.SeeBandAt:
 		a.Leave()
 		a.desk.SeeBandAt(s.At)
+	case paint.FollowFinder:
+		a.Leave()
+		a.desk.FollowFinder(s.At)
+	case paint.AllFinders:
+		a.Leave()
+		a.desk.Show(application.Detectors)
 	case paint.FollowBand:
 		a.Leave()
 		a.desk.FollowBand(s.At)

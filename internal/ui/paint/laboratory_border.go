@@ -30,21 +30,13 @@ func (s *sheet) borderPage(g layout.Experiment, page application.LaboratoryPage)
 // nothingBeyond hatches the angles at which no light goes on, with words where they have room.
 func (s *sheet) nothingBeyond(c charted, edge float64, words string) {
 	const (
-		apart, wide, line   = 40, 5, 5
+		line                = 5
 		inside, step, over  = 14, 44, 20
 		down, percent, side = 36, 100, 3
 		most                = 2 // lines
 	)
 	from, r := c.at([2]float64{edge, 0})[0], c.r
-	for x := int(from); x < r.Max.X+r.Dy(); x += apart {
-		// It rises from the foot to the right; what stands outside is cut off.
-		low := max(float64(x-r.Dy()), from)
-		high := min(float64(x), float64(r.Max.X))
-		if low < high {
-			y := func(at float64) float64 { return float64(r.Min.Y) + float64(x) - at }
-			s.Line(low, y(low), high, y(high), wide, theme.Rule)
-		}
-	}
+	s.hatch(image.Rect(int(from), r.Min.Y, r.Max.X, r.Max.Y))
 	s.Line(from, float64(r.Min.Y), from, float64(r.Max.Y), line, theme.Black)
 	c.keep(points{{from, float64(r.Min.Y)}, {from, float64(r.Max.Y)}})
 	room := r.Max.X - int(from) - inside - inside
@@ -65,6 +57,18 @@ func (s *sheet) nothingBeyond(c charted, edge float64, words string) {
 		s.Say(l, image.Pt((box.Min.X+box.Max.X)/2, box.Min.Y+step*(i+1)), atlas.AxisPx, canvas.Sans, theme.Black, canvas.Middle)
 	}
 	c.hold(box)
+}
+
+// hatch fills a part of a chart with slanted lines.
+func (s *sheet) hatch(r image.Rectangle) {
+	const apart, wide = 40, 5
+	for x := r.Min.X; x < r.Max.X+r.Dy(); x += apart {
+		// It rises from the foot to the right; what stands outside is cut off.
+		low, high := max(x-r.Dy(), r.Min.X), min(x, r.Max.X)
+		if low < high {
+			s.Line(float64(low), float64(r.Min.Y+x-low), float64(high), float64(r.Min.Y+x-high), wide, theme.Rule)
+		}
+	}
 }
 
 // atTheBorder draws the three rays with their letters and their angles.

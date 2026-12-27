@@ -26,6 +26,8 @@ type Geometry struct {
 	Timeline   Timeline
 	People     People
 	Science    Science
+	Optics     Optics
+	Detectors  Detectors
 	Laboratory Laboratory
 	Matrix     Matrix
 }
@@ -46,7 +48,7 @@ func For(l surface.Layout) Geometry {
 
 func of(l surface.Layout) Geometry {
 	g := Geometry{Geometry: atlas.For(l)}
-	for _, place := range []func(){g.front, g.kinds, g.pixels, g.spectrum, g.lasers, g.collection, g.object, g.timeline, g.people, g.science, g.laboratory, g.matrix} {
+	for _, place := range []func(){g.front, g.kinds, g.pixels, g.spectrum, g.lasers, g.collection, g.object, g.timeline, g.people, g.science, g.optics, g.detectors, g.laboratory, g.matrix} {
 		place()
 	}
 	return g

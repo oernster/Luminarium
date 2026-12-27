@@ -26,6 +26,9 @@ var experiments = []experiment{
 	{"matrix", TheMatrix, "How do lamps show a picture?"},
 	{"surface", OnASurface, "How much light falls on a surface?"},
 	{"size", DisplaySize, "How small is one pixel?"},
+	{"slits", OneSlit, "What does light do behind a slit?"},
+	{"polarisers", Polarisers, "How much gets past two sheets?"},
+	{"fibre", Fibre, "What light does it keep in?"},
 }
 
 // Card is an experiment on the page of them all.
@@ -60,6 +63,10 @@ type LaboratoryPage struct {
 	Prism   PrismDrawing
 	Surface SurfaceDrawing
 	Size    SizeDrawing
+
+	Slits      SlitsDrawing
+	Polarisers PolarisersDrawing
+	Fibre      FibreDrawing
 }
 
 // CardDrawings are what the small drawings of the cards are made of.
@@ -70,6 +77,9 @@ type CardDrawings struct {
 	Glow   []Curve
 	Border laboratory.Border
 	Glyphs []laboratory.Glyph
+	Slits  []Curve // two slits over one
+	Reach  float64 // how far those go to each side
+	Turn   laboratory.Degrees
 }
 
 // What the small drawings show, as the approved ones have it.
@@ -79,9 +89,14 @@ const (
 	cardCooler = laboratory.Kelvin(4500)
 	cardReach  = 2400 // nanometres
 	cardGlyphs = 3
+	cardAside  = 1.0 // degrees
+	cardTurn   = laboratory.Degrees(60)
 )
 
-var cardBorder = laboratory.Border{From: 1, Beyond: 1.5, Angle: 50}
+var (
+	cardBorder = laboratory.Border{From: 1, Beyond: 1.5, Angle: 50}
+	cardSlits  = laboratory.Slits{Width: laboratory.Millimetre / 10, Apart: laboratory.Millimetre / 4, Wavelength: 500 * laboratory.Nanometre}
+)
 
 // TheLaboratory is the page showing.
 func (d *Desk) TheLaboratory() LaboratoryPage {
@@ -103,6 +118,12 @@ func (d *Desk) TheLaboratory() LaboratoryPage {
 		d.surfacePage(&of)
 	case DisplaySize:
 		d.sizePage(&of)
+	case OneSlit, TwoSlits:
+		d.slitsPage(&of, at.View == TwoSlits)
+	case Polarisers:
+		d.polarisersPage(&of)
+	case Fibre:
+		d.fibrePage(&of)
 	default:
 		d.cardsPage(&of)
 	}
@@ -117,7 +138,15 @@ func (d *Desk) cardsPage(of *LaboratoryPage) {
 	of.Tiles = CardDrawings{
 		Hues: d.Spectrum.Hues, Photon: cardPhoton, Border: cardBorder, Glyphs: laboratory.Glyphs[:cardGlyphs],
 		Body: d.underTheCurve(hot, 1), Glow: []Curve{glowing(hot, cardReach, 1), glowing(laboratory.Body{Temperature: cardCooler}, cardReach, 1)},
+		Slits: cardCurves(), Reach: cardAside, Turn: cardTurn,
 	}
+}
+
+// cardCurves are those of two slits over that of one.
+func cardCurves() []Curve {
+	one := cardSlits
+	one.Apart = 0
+	return []Curve{{Points: behindSlits(one, cardAside), Stroke: Faint}, {Points: behindSlits(cardSlits, cardAside)}}
 }
 
 // row is a result with a note beside its name, empty for none.
@@ -138,10 +167,13 @@ func near(a, b float64) bool {
 }
 
 // Button is what the button to a page is called: the two pages of refraction, of which one is always
-// showing where both have a button, are its border and its prism.
+// showing where both have a button, are its border and its prism; those of the slits are one and two.
 func (p LaboratoryPage) Button(v LaboratoryView) string {
 	if v == Refraction && slices.Contains(p.Beside, p.View) {
 		return "Border"
+	}
+	if v == OneSlit {
+		return "One slit"
 	}
 	return v.String()
 }

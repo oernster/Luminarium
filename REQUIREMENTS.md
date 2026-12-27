@@ -1,7 +1,7 @@
 # Luminarium: Requirements
 
 Written on 2026-12-26 from the user's plan of the same day. The drawings of phase 1, 34 pages in
-both layouts, were approved on 2026-12-27.
+both layouts, were approved on 2026-12-27; so were the 13 of phase 2.
 
 ## 1. Introduction
 
@@ -51,7 +51,7 @@ Out of scope (decided, not deferred):
 | Tablet | The reMarkable Paper Pro this runs on |
 | AppLoad | Community xovi extension that adds application launchers to the tablet's interface |
 | Subject | One part of the app, with a tile of its own on the front page |
-| Label | What stands behind what is showing: Sources (words and figures of a named source), Measured (values a named laboratory published), Worked out (the app's own arithmetic) or Schematic (a drawing that explains, not to scale) |
+| Label | What stands behind what is showing: Sources (words and figures of a named source), Measured (values a named laboratory published), Worked out (the app's own arithmetic), Schematic (a drawing that explains, not to scale) or Made up (numbers of no real reading, on the page that tells what a detector gives) |
 | Object | One thing with a photograph and a record of its own: most are held by a museum, the others are marked as not a museum piece |
 | Mark | The words that say a photograph is of no ordinary original: Not a museum piece, Patent model, Tomb model, Experimental model, Prototype, Mock-up, Modern craft, Modern make or Replica |
 | Kind | A kind of light source or of display, such as the Nixie tube. It is never an object |
@@ -153,7 +153,7 @@ needed for that phase's release.
 **FR-001 Front page** (Must, phase 1)
 Luminarium shall show a front page with one tile for each subject in that release; a tap on a
 tile opens its subject.
-Acceptance: 1.0.0 shows nine tiles.
+Acceptance: 1.0.0 shows nine tiles, 1.1.0 eleven.
 
 **FR-002 Label of a page** (Must, phase 1)
 Luminarium shall show on every subject's page the word Sources, Measured, Worked out or Schematic
@@ -489,7 +489,7 @@ Acceptance: a test finds no unit of the one on a quantity of the other.
 **FR-070 The experiments** (Must)
 Luminarium shall list the experiments of that release, each with a small drawing and one line on
 what it answers.
-Acceptance: 1.0.0 shows six.
+Acceptance: 1.0.0 shows six, 1.1.0 nine.
 
 **FR-071 Every experiment** (Must)
 Luminarium shall show on every experiment its settings with their units, its result, a chart or a
@@ -721,7 +721,7 @@ FR-055 answer it.
 | Plan | Here | Why |
 |---|---|---|
 | Parchment, brass, burgundy and navy | Pure colours on white | Muted shades read as grey on this panel |
-| Five destinations, one of them Discover | Nine tiles on a front page with the object of the day | As the other apps |
+| Five destinations, one of them Discover | A tile for each subject on a front page with the object of the day | As the other apps |
 | Four experiments first | Six first | Light on a surface and the size of a display were ready and checked |
 | Optics and detectors from the start | The second release | The first already holds four stories and the displays |
 | An axis that scrolls and zooms | One axis with a magnified strip | There is no scrolling on this panel |
@@ -745,15 +745,15 @@ None. Q-1, how much the sources give and which museums they come from, is answer
 | FR-005 | `application`: `TestAKindOfWhichNothingIsHeld`, `TestAnObjectOfWhichNothingIsTold`, `TestFindingAPerson`, `TestWhatIsToldOfTheDay` |
 | FR-006 | `application`: `TestABookmarkOfNothing`, `TestAKeptExperiment`, `TestAKeptLayoutThatIsGone`, `TestBookmarks`, `TestWhatABookmarkOfAnExperimentIsCalled`; `ui/app`: `TestBookmarks`, `TestMatrixOpens`, `TestPixelsOpens` |
 | FR-007 | `application`: `TestABookmarkThatCannotBeSaved`, `TestACollectionPageKept`, `TestATimelineKept`, `TestObjectsSideBySideKept`; `ui/app`: `TestBookmarks` |
-| FR-008 | `application`: `TestALaserIsFoundAndStepped`; `ui/app`: `TestCollectionOpens`, `TestKindsOpens`, `TestLaboratoryOpens`, `TestLasersOpens`, `TestMatrixOpens`, `TestPeopleOpens`, `TestPixelsOpens`, `TestScienceOpens`, `TestSpectrumOpens`, `TestTheObjectOfTheDayOpens`, `TestTimelineOpens` |
+| FR-008 | `application`: `TestAComponentIsFoundAndStepped`, `TestADetectorIsFoundAndStepped`, `TestALaserIsFoundAndStepped`; `ui/app`: `TestCollectionOpens`, `TestKindsOpens`, `TestLaboratoryOpens`, `TestLasersOpens`, `TestMatrixOpens`, `TestPeopleOpens`, `TestPixelsOpens`, `TestScienceOpens`, `TestSpectrumOpens`, `TestTheObjectOfTheDayOpens`, `TestTimelineOpens` |
 | FR-009 | `application`: `TestACollectionPageKept`, `TestAFoundExperimentIsAsItWasLeft`, `TestAroundTheBands`, `TestAroundTheObjects`, `TestOpensOnTheFrontPage`, `TestWhatStaysWithAnotherPage`; `ui/app`: `TestBookmarks` |
 | FR-010 | `ui/app`: `TestTheMenu`; `tests/fit`: `TestAboutEndsAboveBack` |
 | FR-011 | `cmd/packluminarium`: `TestAGoodListPasses`, `TestTheFontsHaveEveryLetter`; `infrastructure/packed`: `TestWhateverHasAPageIsToldOf`; `infrastructure/sources`: `TestEverythingBuiltInIsChecked`, `TestTheWordsAreClean` |
 | FR-012 | `application`: `TestAroundTheBands`, `TestAroundThePrinciples`, `TestEachBand`, `TestEachPrinciple`, `TestEachSubjectsPage`, `TestWhatStandsBehindAKind`; `ui/app`: `TestFromAFamilyToAKind` |
 | FR-013 | `application`: `TestAroundTheBands`, `TestAroundThePrinciples` |
-| FR-014 | `application`: `TestAFoundExperimentIsAsItWasLeft`, `TestALaserIsFoundAndStepped`, `TestAboutTheMoments`, `TestFindingAKind`, `TestFindingAPerson`, `TestFindingAnObject`; `ui/app`: `TestFinding` |
+| FR-014 | `application`: `TestAComponentIsFoundAndStepped`, `TestADetectorIsFoundAndStepped`, `TestAFoundExperimentIsAsItWasLeft`, `TestALaserIsFoundAndStepped`, `TestAboutTheMoments`, `TestFindingAKind`, `TestFindingAPerson`, `TestFindingAnObject`; `ui/app`: `TestFinding` |
 | FR-015 | `application`: `TestNothingFound`; `ui/app`: `TestFinding` |
-| FR-016 | `application`: `TestALaserIsFoundAndStepped`, `TestAroundTheBands`, `TestAroundTheObjects`, `TestAroundThePrinciples`, `TestWhatStandsBehindAKind` |
+| FR-016 | `application`: `TestAComponentIsFoundAndStepped`, `TestADetectorIsFoundAndStepped`, `TestALaserIsFoundAndStepped`, `TestAroundTheBands`, `TestAroundTheObjects`, `TestAroundThePrinciples`, `TestWhatStandsBehindAKind` |
 | FR-017 | the `ui/writing` tests, in reMarkablePro-common (`TestInkThatCannotBeSaved`) |
 | FR-018 | `application`: `TestAboutTheObjects`, `TestTheArrowsGoRound`, `TestTheWaysFromOneToAnother`; `ui/app`: `TestFromAFamilyToAKind`; the `wikipedia` tests, in reMarkablePro-common (`TestADrawingInAnotherLanguageIsLeftOut`) |
 | FR-019 | `application`: `TestTheObjectOfTheDay`, `TestWhatIsToldOfTheDay`; `ui/app`: `TestTheObjectOfTheDayOpens`; `ui/layout`: `TestTheFrontPageIsThatOfTheDrawing`; `tests/fit`: `TestTheFrontPageFits` |
@@ -798,7 +798,7 @@ None. Q-1, how much the sources give and which museums they come from, is answer
 | FR-062 | `application`: `TestWattsAreNotLumens`; `infrastructure/packed`: `TestAFigureIsNeverAlone`; `tests/fit`: `TestThePrinciplesFit` |
 | FR-070 | `application`: `TestTheCardsOfTheLaboratory`, `TestTheWaysFromOneToAnother`; `ui/app`: `TestTheExperimentsAnswerTaps`; `tests/fit`: `TestLaboratoryFits` |
 | FR-071 | `application`: `TestHowASettingOfAnExperimentReads`, `TestResetOfAnExperiment`, `TestTheMatrixPagesSayWhatTheyRestOn`, `TestWhatEveryExperimentShows`; `domain/laboratory`: `TestResettingOneOfTheTwo`, `TestTheSettings`; `ui/app`: `TestEveryButtonOfTheMatrix`, `TestMatrixOpens`, `TestTheExperimentsAnswerTaps`; `tests/fit`: `TestEveryStepOfTheExperimentsFits`, `TestMixingFits` |
-| FR-072 | `application`: `TestAKeptExperiment`, `TestTheLimitsOfTheExperiments`; `domain/laboratory`: `TestAChannelIsTapped`, `TestATapOnAChannel`, `TestTheSettings`, `TestTheSettingsOfTheFrameHold`; `ui/app`: `TestEveryButtonOfTheMatrix`, `TestTheExperimentsAnswerTaps`; `tests/fit`: `TestEveryStepOfTheExperimentsFits`, `TestMixingFits`, `TestTheLimitsOfTheExperimentsFit` |
+| FR-072 | `application`: `TestAKeptExperiment`, `TestTheLimitsOfTheExperiments`; `domain/laboratory`: `TestAChannelIsTapped`, `TestATapOnAChannel`, `TestTheSettings`, `TestTheSettingsOfTheFrameHold`, `TestTheSettingsOfTheRays`; `ui/app`: `TestEveryButtonOfTheMatrix`, `TestTheExperimentsAnswerTaps`; `tests/fit`: `TestEveryStepOfTheExperimentsFits`, `TestMixingFits`, `TestTheLimitsOfTheExperimentsFit` |
 | FR-073 | `application`: `TestTheExperimentsSpeakOfThePanel`, `TestThePhotonPage`; `domain/laboratory`: `TestOnePhoton` |
 | FR-074 | `application`: `TestTheExperimentsSpeakOfThePanel`, `TestThePhotonPage`; `domain/laboratory`: `TestAGlowingBody` |
 | FR-075 | `application`: `TestTheBodyPage`, `TestTheExperimentsSpeakOfThePanel`; `domain/laboratory`: `TestAGlowingBody`; `tests/fit`: `TestTheLimitsOfTheExperimentsFit` |
@@ -813,6 +813,12 @@ None. Q-1, how much the sources give and which museums they come from, is answer
 | FR-084 | `application`: `TestTheExperimentsSpeakOfThePanel`, `TestTheSurfacePage`; `domain/laboratory`: `TestLightOnASurface` |
 | FR-085 | `application`: `TestTheSizePage`; `domain/laboratory`: `TestTheSizeOfADisplay` |
 | FR-086 | `application`: `TestTheMatrixPagesSayWhatTheyRestOn`, `TestWhatEveryExperimentShows` |
+| FR-090 | `application`: `TestEveryComponent`, `TestTheGratingsPage`; `domain/laboratory`: `TestTheOrdersOfAGrating`; `domain/optics`: `TestTheFormulaOfAComponent`; `infrastructure/packed`: `TestWhatIsBuiltIn`; `ui/app`: `TestAComponentOpens`; `ui/paint`: `TestEveryComponentHasADrawing`; `tests/fit`: `TestTheOpticsFit` |
+| FR-091 | `application`: `TestEveryDetector`, `TestTheDetectors`, `TestWhatADetectorGives`; `domain/optics`: `TestTheDetectorsOfABand`; `infrastructure/packed`: `TestWhatIsBuiltIn`; `ui/app`: `TestADetectorOpens`; `ui/paint`: `TestEveryDetectorHasADrawing`; `tests/fit`: `TestTheDetectorsFit` |
+| FR-092 | `application`: `TestTheChartOfTheSlits`, `TestTheSlitsPages`; `domain/laboratory`: `TestTheLightBehindASlit`, `TestTheSettingsOfTheRays` |
+| FR-093 | `application`: `TestThePolarisersPage`; `domain/laboratory`: `TestThePolarisers` |
+| FR-094 | `application`: `TestTheFibrePage`; `domain/laboratory`: `TestAFibre` |
+| FR-095 | `application`: `TestNoFibre`; `domain/laboratory`: `TestAFibre`; `ui/app`: `TestABandLeadsToItsDetectors` |
 | NFR-SPEED-001 | `tests/speed`, run on the tablet |
 | NFR-START-001 | by hand on the tablet |
 | NFR-ACCURATE-001 | `cmd/packluminarium` against the sources themselves |
@@ -820,7 +826,7 @@ None. Q-1, how much the sources give and which museums they come from, is answer
 | NFR-DIGITS-001 | `application`: `TestAPlaceOnTheAxis`, `TestThePhotonPage` |
 | NFR-GEOMETRY-001 | `tests/fit`: `TestAPartInAnotherIsFound`, `TestNoPartLiesOverAnother` |
 | NFR-STILL-001 | `ui/app`: `TestNothingMovesByItself` |
-| NFR-COLOUR-001 | `ui/theme`: `TestOnlyPureHuesAndGreys` |
+| NFR-COLOUR-001 | `ui/theme`: `TestOnlyPureHuesAndGreys`, `TestShade` |
 | NFR-COLOUR-002 | the `ui/theme` tests, in reMarkablePro-common (`TestTextOnAHueIsTheOneThatReadsBest`) |
 | NFR-COLOUR-003 | the `qtfb` tests, in reMarkablePro-common |
 | NFR-COLOUR-004 | `cmd/screenshot`: `TestTheScreensMatchTheirGoldens`; `ui/paint`: `TestEveryPatternIsItsOwn`; `cmd/screenshot`: `TestTheScreensMatchTheirGoldens` |

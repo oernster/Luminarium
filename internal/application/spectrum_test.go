@@ -121,13 +121,15 @@ func TestEachBand(t *testing.T) {
 		same(t, "its article", d.Article(), b.Article)
 		same(t, "its people and moments", of.Must, len(b.People)+len(b.Moments))
 		same(t, "it has all its parts", of.Is != "" && of.Found != "" && of.Harm != "" && len(of.Serves) == 3 && of.Article, true)
+		same(t, "what detects it", of.Serves[1].Label+of.Serves[1].Value, DetectedBy)
+		same(t, "a detector of it", len(of.FoundBy) > 0, true)
 		var all []string
-		for _, w := range [][]cited.Words{b.Is, b.Made, b.Detected, b.Used, b.Harm} {
+		for _, w := range [][]cited.Words{b.Is, b.Made, b.Used, b.Harm} {
 			for _, s := range w {
 				all = append(all, s.Sentences...)
 			}
 		}
-		for _, s := range []string{of.Is, of.Harm, of.Serves[0].Value, of.Serves[1].Value, of.Serves[2].Value} {
+		for _, s := range []string{of.Is, of.Harm, of.Serves[0].Value, of.Serves[2].Value} {
 			found := false
 			for _, whole := range all {
 				found = found || whole == s
@@ -162,7 +164,7 @@ func TestWhereABandBegins(t *testing.T) {
 		got = append(got, b.Source+": "+b.Given)
 	}
 	same(t, "the sources", strings.Join(got, "; "), "NASA, its table: 10 pm to 10 nm; NASA, its text: 100 eV to 100 keV; NASA Science: 30 pm to 3 nm; ISO 21348, a proof of 2007: 0.001 to 10 nm")
-	same(t, "what serves", of.Serves[1].Value, "The first radiographs (X-ray images) were made by the action of X-rays on sensitized glass photographic plates.")
+	same(t, "what serves", of.FoundBy[0], "Photographic plate")
 	same(t, "the shorter end", of.Borders.Begins, spectrum.Axis{From: 1e-12, To: 3e-11})
 	same(t, "the longer end", of.Borders.Ends, spectrum.Axis{From: 3e-9, To: 1.23984198e-8})
 	same(t, "they differ", of.Borders.Differ, "Here the sources differ: a border is a convention.")

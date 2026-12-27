@@ -14,6 +14,7 @@ import (
 	"luminarium/internal/domain/lasers"
 	"luminarium/internal/domain/mechanisms"
 	"luminarium/internal/domain/moments"
+	"luminarium/internal/domain/optics"
 	"luminarium/internal/domain/people"
 	"luminarium/internal/domain/pixels"
 	"luminarium/internal/domain/science"
@@ -46,14 +47,16 @@ func built() (all packed.All, every int) {
 		Collection: collection.New(nil, []collection.Object{{ID: "candle", Name: "A candle", Words: &ofObject, Picture: &shot}, {ID: "bare", Name: "A wick"}}),
 		Mechanisms: mechanisms.New([]mechanisms.Mechanism{{ID: "arc", Explains: some(), History: some(), Disputed: some(), Forms: some(), Differ: some(), Parts: []mechanisms.Part{{Words: next()}}, Steps: []mechanisms.Step{{Words: next()}}}}, nil),
 		Pixels:     pixels.New([]pixels.Layout{{ID: "stripe", Words: some()}}),
-		Spectrum: spectrum.New([]spectrum.Band{{ID: "radio", Is: some(), Made: some(), Detected: some(), Used: some(), Air: some(), Harm: some(), Found: some(), Firsts: []spectrum.Event{{Words: next()}, {}}}},
+		Spectrum: spectrum.New([]spectrum.Band{{ID: "radio", Is: some(), Made: some(), Used: some(), Air: some(), Harm: some(), Found: some(), Firsts: []spectrum.Event{{Words: next()}, {}}}},
 			[]spectrum.Borders{{Name: "NASA", Address: "https://nasa.gov/"}}, nil),
 		Lasers:  lasers.New([]lasers.Family{{ID: "ruby", Words: some(), Firsts: []spectrum.Event{{Words: next()}}}}, []lasers.Talk{{ID: lasers.Safety, Words: some()}}),
 		Moments: moments.New([]moments.Moment{{ID: "first", Words: some(), Others: []moments.Other{{Words: next()}, {Words: cited.Words{From: patent}}}, Record: &moments.Record{Number: "US 2", Address: "https://example.com/2"}}}, nil),
 		People:  people.New([]people.Person{{ID: "loud", Name: "Loud", Words: some(), Credit: some(), Portrait: &people.Portrait{Picture: free, Part: [4]int{1, 2, 3, 4}}}, {ID: "nobody", Name: "Nobody"}}),
 		Science: science.New([]science.Principle{{ID: "bend", Words: some(), Formula: &science.Formula{From: cited.Source{Name: cited.FromWiki + "Snell's law", Address: wikiAt}}}, {ID: "plain"}},
 			[]science.Figure{{ID: "bulb", From: cited.Source{Name: "ENERGY STAR", Address: "https://energystar.gov/", Licence: "Public domain"}}}),
-		Glasses: []laboratory.Glass{{Name: "BK7", Source: "SCHOTT", Address: "https://example.com/bk7"}},
+		Glasses:   []laboratory.Glass{{Name: "BK7", Source: "SCHOTT", Address: "https://example.com/bk7"}},
+		Optics:    optics.New([]optics.Part{{ID: "lens", Words: some()}}),
+		Detectors: optics.NewDetectors([]optics.Detector{{ID: "ccd", Words: some()}}, []optics.Saying{{ID: "raw", Words: some()}}),
 	}, every
 }
 

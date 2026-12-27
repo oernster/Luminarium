@@ -36,6 +36,7 @@ func (p *Painter) Laboratory(h worded.Head, of application.LaboratoryPage) atlas
 	for v, draw := range map[application.LaboratoryView]func(*sheet, layout.Experiment, application.LaboratoryPage){
 		application.OnePhoton: (*sheet).photonPage, application.GlowingBody: (*sheet).bodyPage, application.Refraction: (*sheet).borderPage,
 		application.ThePrism: (*sheet).prismPage, application.OnASurface: (*sheet).surfacePage, application.DisplaySize: (*sheet).sizePage,
+		application.OneSlit: (*sheet).slitsPage, application.TwoSlits: (*sheet).slitsPage, application.Polarisers: (*sheet).polarisersPage, application.Fibre: (*sheet).fibrePage,
 	} {
 		if v == of.View {
 			return p.experiment(h, of, draw)
@@ -59,6 +60,14 @@ func placed(g layout.Laboratory, v application.LaboratoryView) layout.Experiment
 		return g.Prism
 	case application.OnASurface:
 		return g.Surface
+	case application.OneSlit:
+		return g.Slit
+	case application.TwoSlits:
+		return g.Slits
+	case application.Polarisers:
+		return g.Polarisers
+	case application.Fibre:
+		return g.Fibre
 	}
 	return g.Size
 }
@@ -103,6 +112,23 @@ func (p *Painter) credited(h worded.Head, of application.Explained) (worded.Head
 
 // results draws the figures; a note that would push a figure off its line is left out.
 func (s *sheet) results(rows []worded.Row, at layout.Rows) {
+	if at.Halves {
+		const between = 50
+		at.Halves, at.Room = false, (at.Room-between)/2
+		beside := at
+		beside.X += at.Room + between
+		var left, right []worded.Row
+		for i, r := range rows {
+			if i%2 == 0 {
+				left = append(left, r)
+			} else {
+				right = append(right, r)
+			}
+		}
+		s.results(left, at)
+		s.results(right, beside)
+		return
+	}
 	const toNote, toValue = 16, 24 // what the shared rows leave free
 	var out []worded.Row
 	for _, r := range rows {

@@ -19,6 +19,8 @@ const (
 	TimelineActs
 	PeopleActs
 	ScienceActs
+	OpticsActs
+	DetectorsActs
 	LaboratoryActs
 	MatrixActs // mixing, the matrix, row by row and the real board
 	FrontActs
@@ -42,6 +44,7 @@ func init() {
 		{application.Collection, "Objects", application.Timeline}, {application.Timeline, "Timeline", application.People},
 		{application.People, "People", application.Timeline}, {application.Science, "Science", application.Laboratory},
 		{application.Laboratory, "Experiments", application.Science},
+		{application.Optics, "Optics", application.Science}, {application.Detectors, "List", application.Science},
 	} {
 		firsts.Control[int(of.from)] = atlas.Control{Label: of.first, Nav: atlas.NavFirst}
 		firsts.Onward[int(of.from)] = atlas.Control{Label: of.on.String(), Act: atlas.Open, At: slices.Index(application.Subjects, of.on)}

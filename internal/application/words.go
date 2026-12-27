@@ -33,6 +33,7 @@ const NotAnObject = "no object of this kind here"
 var names = [subjects]string{
 	Light: "Light sources", Displays: "Displays", Spectrum: "Spectrum", Lasers: "Masers and lasers", Collection: "Collection",
 	Timeline: "Timeline", People: "People", Science: "Science", Laboratory: "Laboratory",
+	Optics: "Optics", Detectors: "Detectors",
 }
 
 func (s Subject) String() string { return names[s] }
@@ -50,6 +51,8 @@ func (d *Desk) under() (out [subjects]string) {
 		People:     fmt.Sprintf("%d lives, %d institutions", len(d.People.Houses(false)), len(d.People.Houses(true))),
 		Science:    fmt.Sprintf("%d principles", len(d.Science.All())),
 		Laboratory: fmt.Sprintf("%d experiments", len(experiments)),
+		Optics:     fmt.Sprintf("%d components", len(d.Optics.All())),
+		Detectors:  fmt.Sprintf("%d kinds", len(d.Detectors.All())),
 	}
 }
 

@@ -60,7 +60,7 @@
 <text x="1278" y="940" font-size="30" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">10 nm</text>
 <path d="M1500 602L1500 908" stroke="#aaaaaa" stroke-width="2" fill="none"/>
 <text x="1500" y="940" font-size="30" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">100 nm</text>
-<text x="64" y="635" font-size="32" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Wikipedia, NASA</text>
+<text x="64" y="635" font-size="32" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">NASA, its table</text>
 <text x="64" y="669" font-size="31" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">10 pm to 10 nm</text>
 <rect x="612" y="622" width="666" height="36" fill="#ff8000" stroke="#000000" stroke-width="4"/>
 <path d="M60 676L1560 676" stroke="#aaaaaa" stroke-width="2" fill="none"/>
@@ -69,7 +69,7 @@
 <rect x="632.727" y="696" width="666" height="36" fill="#ff8000" stroke="#000000" stroke-width="4"/>
 <path d="M60 750L1560 750" stroke="#aaaaaa" stroke-width="2" fill="none"/>
 <text x="64" y="783" font-size="35" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">NASA Science</text>
-<text x="64" y="817" font-size="31" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">0.03 to 3 nm</text>
+<text x="64" y="817" font-size="31" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">30 pm to 3 nm</text>
 <rect x="717.921" y="770" width="444" height="36" fill="#ff8000" stroke="#000000" stroke-width="4"/>
 <path d="M60 824L1560 824" stroke="#aaaaaa" stroke-width="2" fill="none"/>
 <text x="64" y="857" font-size="32" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">ISO 21348, proof</text>
@@ -81,34 +81,47 @@
 <text x="60" y="1040" font-size="38" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Lower energy gamma radiation overlaps the upper end of X-ray radiation;</text>
 <text x="60" y="1087" font-size="38" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">they are distinguished by their different origins.</text>
 <path d="M60 1106L1560 1106" stroke="#aaaaaa" stroke-width="2" fill="none"/>
-<text x="64" y="1151" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Made by</text>
-<text x="330" y="1151" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">An X-ray tube is a vacuum tube that converts electrical input power</text>
-<text x="330" y="1196" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">into X-rays.</text>
-<path d="M60 1214L1560 1214" stroke="#aaaaaa" stroke-width="2" fill="none"/>
-<text x="64" y="1259" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Detected by</text>
-<text x="330" y="1259" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">The first radiographs (X-ray images) were made by the action of</text>
-<text x="330" y="1304" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">X-rays on sensitized glass photographic plates.</text>
-<path d="M60 1322L1560 1322" stroke="#aaaaaa" stroke-width="2" fill="none"/>
-<text x="64" y="1367" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Used for</text>
-<text x="330" y="1367" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Due to their penetrating ability, hard X-rays are widely used to</text>
-<text x="330" y="1412" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">image the inside of objects (e.g. in medical radiography and airport</text>
-<text x="330" y="1457" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">security).</text>
-<path d="M60 1475L1560 1475" stroke="#aaaaaa" stroke-width="2" fill="none"/>
-<rect x="60" y="1487" width="1500" height="52" fill="#000000"/>
-<text x="76" y="1526" font-size="38" text-anchor="start" fill="#ffffff" style="font-family:'DejaVu Sans';font-weight:bold">Harm</text>
-<text x="64" y="1585" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Nobody sees X-rays, yet they can harm. Limits exist; none is given here. The</text>
-<text x="64" y="1630" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">International Commission on Radiological Protection (ICRP) issues guidance on</text>
-<text x="64" y="1675" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">ionizing radiation protection, and the effects of dose uptake on human health.</text>
-<text x="60" y="1718" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">See also</text>
-<rect x="60" y="1736" width="489.333" height="78" fill="#ffffff" stroke="#000000" stroke-width="3"/>
-<text x="80" y="1789" font-size="38" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Wilhelm Röntgen</text>
-<path d="M511.3 1761.0L527.3 1775.0L511.3 1789.0" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
-<rect x="565.333" y="1736" width="489.333" height="78" fill="#ffffff" stroke="#000000" stroke-width="3"/>
-<text x="585.333" y="1789" font-size="38" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Röntgen finds X-rays</text>
-<path d="M1016.7 1761.0L1032.7 1775.0L1016.7 1789.0" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
-<rect x="1070.67" y="1736" width="489.333" height="78" fill="#ffffff" stroke="#000000" stroke-width="3"/>
-<text x="1090.67" y="1789" font-size="38" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Gamma rays</text>
-<path d="M1522.0 1761.0L1538.0 1775.0L1522.0 1789.0" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+<text x="64" y="1147" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Made by</text>
+<text x="330" y="1147" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">An X-ray tube is a vacuum tube that converts electrical input power</text>
+<text x="330" y="1188" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">into X-rays.</text>
+<path d="M60 1206L1560 1206" stroke="#aaaaaa" stroke-width="2" fill="none"/>
+<text x="64" y="1260" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Detected by</text>
+<rect x="330" y="1216" width="450.333" height="56" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<text x="350" y="1257" font-size="32" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Photographic plate</text>
+<path d="M742.3 1230.0L758.3 1244.0L742.3 1258.0" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+<rect x="792.333" y="1216" width="428.333" height="56" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<text x="812.333" y="1257" font-size="32" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Photographic film</text>
+<path d="M1182.7 1230.0L1198.7 1244.0L1182.7 1258.0" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+<rect x="1232.67" y="1216" width="327.333" height="56" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<text x="1252.67" y="1257" font-size="32" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Photodiode</text>
+<path d="M1522.0 1230.0L1538.0 1244.0L1522.0 1258.0" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+<rect x="330" y="1279" width="649.5" height="56" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<text x="350" y="1320" font-size="32" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">CMOS image sensor</text>
+<path d="M941.5 1293.0L957.5 1307.0L941.5 1321.0" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+<rect x="991.5" y="1279" width="568.5" height="56" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<text x="1011.5" y="1320" font-size="32" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Geiger counter</text>
+<path d="M1522.0 1293.0L1538.0 1307.0L1522.0 1321.0" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+<path d="M60 1342L1560 1342" stroke="#aaaaaa" stroke-width="2" fill="none"/>
+<text x="64" y="1383" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Used for</text>
+<text x="330" y="1383" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Due to their penetrating ability, hard X-rays are widely used to</text>
+<text x="330" y="1424" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">image the inside of objects (e.g. in medical radiography and airport</text>
+<text x="330" y="1465" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">security).</text>
+<path d="M60 1483L1560 1483" stroke="#aaaaaa" stroke-width="2" fill="none"/>
+<rect x="60" y="1495" width="1500" height="52" fill="#000000"/>
+<text x="76" y="1534" font-size="38" text-anchor="start" fill="#ffffff" style="font-family:'DejaVu Sans';font-weight:bold">Harm</text>
+<text x="64" y="1593" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Nobody sees X-rays, yet they can harm. Limits exist; none is given here. The</text>
+<text x="64" y="1638" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">International Commission on Radiological Protection (ICRP) issues guidance on</text>
+<text x="64" y="1683" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">ionizing radiation protection, and the effects of dose uptake on human health.</text>
+<text x="60" y="1722" font-size="36" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">See also</text>
+<rect x="60" y="1738" width="492.656" height="78" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<text x="80" y="1790" font-size="34" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Wilhelm Röntgen</text>
+<path d="M514.7 1763.0L530.7 1777.0L514.7 1791.0" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+<rect x="568.656" y="1738" width="557.641" height="78" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<text x="588.656" y="1790" font-size="34" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Röntgen finds X-rays</text>
+<path d="M1088.3 1763.0L1104.3 1777.0L1088.3 1791.0" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+<rect x="1142.3" y="1738" width="417.703" height="78" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+<text x="1162.3" y="1790" font-size="34" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">Gamma rays</text>
+<path d="M1522.0 1763.0L1538.0 1777.0L1522.0 1791.0" fill="none" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
 <rect x="60" y="1842" width="110" height="96" fill="#ffffff" stroke="#000000" stroke-width="4"/>
 <path d="M90.04 1890L139.96 1858.32L139.96 1921.68Z" fill="#000000" stroke="none" stroke-width="4"/>
 <rect x="1450" y="1842" width="110" height="96" fill="#ffffff" stroke="#000000" stroke-width="4"/>

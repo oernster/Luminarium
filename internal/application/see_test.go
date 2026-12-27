@@ -24,6 +24,9 @@ func TestTheWaysFromOneToAnother(t *testing.T) {
 		"the pixels":          {func() { d.SeePixels() }, func(p *Page) { p.Subject, p.Displays = Displays, KindsAt{View: PixelLayouts} }},
 		"a band":              {func() { d.SeeBand("a") }, func(p *Page) { p.Subject, p.Spectrum = Spectrum, SpectrumAt{View: OneBand, Band: "a"} }},
 		"a laser":             {func() { d.SeeLaser("a") }, func(p *Page) { p.Subject, p.Lasers = Lasers, LasersAt{View: OneLaser, Laser: "a"} }},
+		"a component":         {func() { d.SeeOptic("a") }, func(p *Page) { p.Subject, p.Optics = Optics, OpticsAt{View: OneOptic, Part: "a"} }},
+		"a detector":          {func() { d.SeeDetector("a") }, func(p *Page) { p.Subject, p.Detectors = Detectors, DetectorsAt{View: OneDetector, Detector: "a"} }},
+		"what is given":       {func() { d.SeeWhatIsGiven() }, func(p *Page) { p.Subject, p.Detectors.View = Detectors, WhatIsGiven }},
 		"an object":           {func() { d.SeeObject("a") }, func(p *Page) { p.Subject, p.Collection = Collection, CollectionAt{View: OneObject, Object: "a"} }},
 		"some objects":        {func() { d.SeeObjectsOf(Choice{Kind: "a"}) }, func(p *Page) { p.Subject, p.Collection = Collection, CollectionAt{Choice: Choice{Kind: "a"}} }},
 		"a moment":            {func() { d.SeeMoment("a") }, func(p *Page) { p.Subject, p.Timeline = Timeline, TimelineAt{View: OneMoment, Moment: "a"} }},
@@ -42,8 +45,8 @@ func TestTheWaysFromOneToAnother(t *testing.T) {
 		_, ok := Experiment(p.Experiment)
 		same(t, "what "+p.ID+" leads to", ok, p.Experiment != "")
 	}
-	v, _ := Experiment("size")
-	same(t, "the last of them", v, DisplaySize)
+	v, _ := Experiment("fibre")
+	same(t, "the last of them", v, Fibre)
 }
 
 // FR-009: a page kept or found changes where the reader is in its own subject and nothing that it
@@ -55,7 +58,7 @@ func TestWhatStaysWithAnotherPage(t *testing.T) {
 	theirs := KindsAt{Family: "F", Kind: "K", Mechanism: "M", Stage: 1}
 	other := Page{
 		Light: theirs, Displays: theirs, Collection: CollectionAt{Object: "O", Beside: [MostBeside]string{"B"}, Place: 1, Choice: Choice{Kind: "K"}}, Laboratory: first,
-		Spectrum: SpectrumAt{Marked: 1, Place: 2e6}, Lasers: LasersAt{Laser: "L"}, Timeline: TimelineAt{Moment: "M"}, People: PeopleAt{Person: "P"}, Science: ScienceAt{Principle: "P"},
+		Spectrum: SpectrumAt{Marked: 1, Place: 2e6}, Lasers: LasersAt{Laser: "L"}, Timeline: TimelineAt{Moment: "M"}, People: PeopleAt{Person: "P"}, Science: ScienceAt{Principle: "P"}, Optics: OpticsAt{Part: "P"}, Detectors: DetectorsAt{Detector: "D"},
 	}
 	for v, change := range map[KindsView]func(*KindsAt){
 		AllFamilies: func(*KindsAt) {}, OneFamily: func(at *KindsAt) { at.Family = "F" }, OneKind: func(at *KindsAt) { at.Kind = "K" }, OneMechanism: func(at *KindsAt) { at.Mechanism, at.Stage = "M", 1 },
@@ -86,6 +89,7 @@ func TestWhatStaysWithAnotherPage(t *testing.T) {
 		Refraction: func(at *LaboratoryAt) { at.Border = first.Border }, ThePrism: func(at *LaboratoryAt) { at.Border = first.Border }, Mixing: func(at *LaboratoryAt) { at.Mixing = first.Mixing },
 		TheMatrix: func(at *LaboratoryAt) { at.Matrix = first.Matrix }, RowByRow: func(at *LaboratoryAt) { at.Matrix = first.Matrix }, OnASurface: func(at *LaboratoryAt) { at.Surface = first.Surface },
 		DisplaySize: func(at *LaboratoryAt) { at.Size = first.Size },
+		OneSlit:     func(at *LaboratoryAt) { at.Slits = first.Slits }, TwoSlits: func(at *LaboratoryAt) { at.Slits = first.Slits }, Polarisers: func(at *LaboratoryAt) { at.Turned = first.Turned }, Fibre: func(at *LaboratoryAt) { at.Fibre = first.Fibre },
 	} {
 		from, want := other.At(Laboratory), mine.At(Laboratory)
 		from.Laboratory.View, want.Laboratory.View = v, v
@@ -94,7 +98,7 @@ func TestWhatStaysWithAnotherPage(t *testing.T) {
 	}
 	for s, change := range map[Subject]func(*Page){
 		Spectrum: func(p *Page) { p.Spectrum = other.Spectrum }, Lasers: func(p *Page) { p.Lasers = other.Lasers }, Timeline: func(p *Page) { p.Timeline = other.Timeline },
-		People: func(p *Page) { p.People = other.People }, Science: func(p *Page) { p.Science = other.Science },
+		People: func(p *Page) { p.People = other.People }, Science: func(p *Page) { p.Science = other.Science }, Optics: func(p *Page) { p.Optics = other.Optics }, Detectors: func(p *Page) { p.Detectors = other.Detectors },
 	} {
 		want := mine.At(s)
 		change(&want)

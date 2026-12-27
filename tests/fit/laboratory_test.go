@@ -34,7 +34,7 @@ func TestLaboratoryFits(t *testing.T) {
 }
 
 // labViews are the experiments that are this part's, by their page.
-var labViews = []application.LaboratoryView{application.OnePhoton, application.GlowingBody, application.Refraction, application.ThePrism, application.OnASurface, application.DisplaySize}
+var labViews = []application.LaboratoryView{application.OnePhoton, application.GlowingBody, application.Refraction, application.ThePrism, application.OnASurface, application.DisplaySize, application.OneSlit, application.TwoSlits, application.Polarisers, application.Fibre}
 
 // FR-071, FR-072: each experiment holds its words, its drawing and its chart at every step of every
 // setting that has no more than some hundreds, at some of the others' and at both their limits.

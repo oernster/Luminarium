@@ -14,6 +14,7 @@ import (
 	"luminarium/internal/domain/lasers"
 	"luminarium/internal/domain/mechanisms"
 	"luminarium/internal/domain/moments"
+	"luminarium/internal/domain/optics"
 	"luminarium/internal/domain/people"
 	"luminarium/internal/domain/pixels"
 	"luminarium/internal/domain/science"
@@ -32,6 +33,8 @@ type Sources struct {
 	People     *people.List
 	Science    *science.List
 	Glasses    []laboratory.Glass
+	Optics     *optics.List
+	Detectors  *optics.Detectors
 }
 
 // Experiments keeps the settings of the experiments, with what is drawn on the matrix, over a
@@ -91,6 +94,10 @@ func (d *Desk) topic(s Subject) atlas.Topic[Page] {
 		return spectrumTopic{rest}
 	case Lasers:
 		return lasersTopic{rest}
+	case Optics:
+		return opticsTopic{rest}
+	case Detectors:
+		return detectorsTopic{rest}
 	case Collection:
 		if d.OnAnObject() {
 			return objectTopic{collectionTopic{rest}}

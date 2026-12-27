@@ -21,6 +21,10 @@ const (
 	RealBoard
 	OnASurface
 	DisplaySize
+	OneSlit
+	TwoSlits
+	Polarisers
+	Fibre
 	laboratoryViews
 )
 
@@ -34,6 +38,9 @@ type LaboratoryAt struct {
 	Matrix  laboratory.MatrixSet
 	Surface laboratory.SurfaceSet
 	Size    laboratory.SizeSet
+	Slits   laboratory.SlitSet
+	Turned  laboratory.PolariserSet
+	Fibre   laboratory.FibreSet
 }
 
 // mended is at with the first settings in the place of a set that is past a limit or of a glass that
@@ -61,6 +68,15 @@ func (at LaboratoryAt) mended(glasses []laboratory.Glass) LaboratoryAt {
 	if !at.Size.Holds() {
 		at.Size = laboratory.FirstSize
 	}
+	if !at.Slits.Holds() {
+		at.Slits = laboratory.FirstSlits
+	}
+	if !at.Turned.Holds() {
+		at.Turned = laboratory.FirstPolariser
+	}
+	if !at.Fibre.Holds() {
+		at.Fibre = laboratory.FirstFibre
+	}
 	if at.View < 0 || at.View >= laboratoryViews {
 		at.View = AllExperiments
 	}
@@ -86,6 +102,12 @@ func (at LaboratoryAt) with(from LaboratoryAt) LaboratoryAt {
 		at.Surface = cmp.Or(from.Surface, at.Surface)
 	case DisplaySize:
 		at.Size = cmp.Or(from.Size, at.Size)
+	case OneSlit, TwoSlits:
+		at.Slits = cmp.Or(from.Slits, at.Slits)
+	case Polarisers:
+		at.Turned = cmp.Or(from.Turned, at.Turned)
+	case Fibre:
+		at.Fibre = cmp.Or(from.Fibre, at.Fibre)
 	}
 	return at
 }

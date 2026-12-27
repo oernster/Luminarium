@@ -59,7 +59,7 @@ photographed is.
 `internal/ui/layout`: what stands on a page stands apart from the rest of it.
 
 `internal/ui/paint`: every stage of every mechanism and every layout of pixels keeps to its room; every
-pattern is told from the others.
+principle, component and detector has a drawing of its own; every pattern is told from the others.
 
 `internal/ui/theme`: every colour is a pure hue, black, white or a grey.
 

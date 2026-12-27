@@ -15,12 +15,14 @@ import (
 
 // What a tap on these pages asks for. The comment says what a Spot's At is.
 const (
-	MarkAxis   = SpectrumActs + iota // what to mark the axis in
-	TapAxis                          // nothing: the place is where it was tapped
-	TapStrip                         // the same
-	StepAxis                         // 0 to the left, 1 to the right
-	SeeBandAt                        // the band's place along the axis
-	FollowBand                       // the way's place on the page
+	MarkAxis     = SpectrumActs + iota // what to mark the axis in
+	TapAxis                            // nothing: the place is where it was tapped
+	TapStrip                           // the same
+	StepAxis                           // 0 to the left, 1 to the right
+	SeeBandAt                          // the band's place along the axis
+	FollowBand                         // the way's place on the page
+	FollowFinder                       // the detector's place among those that serve the band
+	AllFinders                         // nothing
 )
 
 // Spectrum draws the whole axis with the visible part of it magnified and one place told (FR-030,

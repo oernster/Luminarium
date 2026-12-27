@@ -20,12 +20,13 @@ type daySet struct {
 	parted                                   bool // the date and the museum in lines of their own
 }
 
-// The ways to set them: one for a tall box, two for a wide one, of which the second is for a name or
-// a date that takes a line more than the drawing's.
+// The ways to set them: one for a tall box, three for a wide one, of which the closer are for words that
+// take a line or two more than the drawing's.
 var (
-	dayTall  = daySet{name: 62, leastName: 46, small: 38, leastSmall: 34, told: 40, first: 70, nameStep: 62, with: 58, smallStep: 48, from: 66, sentences: 80, toldStep: 52, parted: true}
-	dayWide  = daySet{name: 66, leastName: 48, small: 38, leastSmall: 32, told: 42, first: 90, nameStep: 62, with: 56, smallStep: 48, from: 50, sentences: 82, toldStep: 54}
-	dayClose = daySet{name: 54, leastName: 44, small: 36, leastSmall: 32, told: 36, first: 74, nameStep: 54, with: 46, smallStep: 42, from: 44, sentences: 56, toldStep: 45}
+	dayTall  = daySet{name: 62, leastName: 44, small: 36, leastSmall: 32, told: 38, first: 70, nameStep: 60, with: 56, smallStep: 46, from: 58, sentences: 78, toldStep: 49, parted: true}
+	dayWide  = daySet{name: 64, leastName: 48, small: 38, leastSmall: 32, told: 40, first: 80, nameStep: 62, with: 56, smallStep: 48, from: 50, sentences: 70, toldStep: 50}
+	dayClose = daySet{name: 54, leastName: 44, small: 36, leastSmall: 32, told: 36, first: 66, nameStep: 54, with: 44, smallStep: 42, from: 42, sentences: 52, toldStep: 44}
+	dayTight = daySet{name: 46, leastName: 40, small: 34, leastSmall: 30, told: 34, first: 58, nameStep: 48, with: 40, smallStep: 38, from: 38, sentences: 46, toldStep: 41}
 )
 
 // dayLine is one of them, so far under the one before it. told says that it is of the sentences.
@@ -85,8 +86,12 @@ func (p *Painter) day(s *sheet, of application.DayTile) {
 	case at.Middled:
 		at.Photo.Max.Y -= max(0, at.Photo.Max.Y+down-at.Told.TitleY)
 		y = at.Photo.Max.Y
-	case y+down > at.Told.TitleY:
-		lines, down = s.dayLines(of, at, dayClose)
+	default:
+		for _, closer := range []daySet{dayClose, dayTight} {
+			if y+down > at.Told.TitleY {
+				lines, down = s.dayLines(of, at, closer)
+			}
+		}
 	}
 	s.Photographs(p.photographs, false, false, atlas.Shown{Key: of.ID, Held: true, Box: at.Photo})
 	fits := y+down <= at.Told.TitleY

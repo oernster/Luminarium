@@ -147,17 +147,18 @@ func (s *sheet) bandColumns(of application.BandPage, c bandColumn) int {
 	told := max(end, least) + afterTold
 	if s.g.Wide() {
 		left := c.harm(of, at.Harm, c.chart(of.Borders, at.Chart, at.Chart.Top)+afterChart)
-		return max(left, c.serves(of.Serves, at.Serves, told-afterTold+under)-besideLeads) // only the left one stands over "See also"
+		return max(left, c.serves(of, at.Serves, told-afterTold+under)-besideLeads) // only the left one stands over "See also"
 	}
 	y := c.chart(of.Borders, at.Chart, told)
-	y = c.serves(of.Serves, at.Serves, y)
+	y = c.serves(of, at.Serves, y)
 	return c.harm(of, at.Serves, y+afterServes)
 }
 
 // serves writes what gives a band, what detects it and what it is used for, a word to the left and a
 // sentence to the right of each.
-func (c bandColumn) serves(rows []worded.Row, at atlas.Column, y int) int {
+func (c bandColumn) serves(of application.BandPage, at atlas.Column, y int) int {
 	const label, down, rule = 266, 14, 2
+	rows := of.Serves
 	px := c.small()
 	ruled := func() {
 		if c.draws {
@@ -169,10 +170,43 @@ func (c bandColumn) serves(rows []worded.Row, at atlas.Column, y int) int {
 		if c.draws {
 			c.Shrunk(rows[0].Label, image.Pt(at.X+rule+rule, y), label, canvas.SansBold, canvas.Start, px, atlas.LeastPx)
 		}
+		if rows[0].Label == application.DetectedBy {
+			y = c.finders(of.FoundBy, image.Pt(at.X+label, y), at.Room-label)
+			ruled()
+			continue
+		}
 		y = c.words(rows[0].Value, image.Pt(at.X+label, y), at.Room-label, px) - bandLine(px) + down
 		ruled()
 	}
 	return y
+}
+
+// finders draws the detectors that serve a band as ways to them, beside a label with its baseline at y;
+// it answers where they end. More than have room give way to the list of all.
+func (c bandColumn) finders(names []string, at image.Point, room int) int {
+	const tall, apart, up, under, inTall, inWide = 56, 8, 42, 8, 2, 3
+	rows := inTall
+	if c.g.Wide() {
+		rows = inWide
+	}
+	most := at.Y - up + rows*(tall+apart)
+	shown := names
+	places := c.linked(shown, at.X, at.Y-up, room, tall, apart)
+	for places[len(places)-1].Max.Y > most {
+		names = names[:len(names)-1]
+		shown = append(names[:len(names):len(names)], "All detectors")
+		places = c.linked(shown, at.X, at.Y-up, room, tall, apart)
+	}
+	if c.draws {
+		for i, r := range places {
+			if i == len(names) {
+				c.Linked(r, shown[i], AllFinders, 0)
+			} else {
+				c.Linked(r, shown[i], FollowFinder, i)
+			}
+		}
+	}
+	return places[len(places)-1].Max.Y + under
 }
 
 // harm writes what harm a band may do.

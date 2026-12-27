@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"math"
 	"slices"
+	"strconv"
 
 	"remarkablepro-common/application/atlas"
 
@@ -31,6 +32,13 @@ const (
 	KnobAway
 	KnobOpening
 	KnobLens
+	KnobSlit
+	KnobApart // between the middles of two slits
+	KnobSlitLight
+	KnobTurn // of the second polariser
+	KnobCore
+	KnobCladding
+	KnobOutside
 	Knobs // how many there are
 )
 
@@ -74,6 +82,13 @@ func parts(many float64) func(int) string {
 	return func(v int) string { return five(float64(v) / many) }
 }
 
+// toPlaces reads one counted in parts with so many places, so that its last step always shows.
+func toPlaces(many float64, places int) func(int) string {
+	return func(v int) string { return strconv.FormatFloat(float64(v)/many, 'f', places, 64) }
+}
+
+const hundredths = 100.0
+
 func named(v int) string {
 	switch v {
 	case laboratory.IndexThousandths.Least:
@@ -115,6 +130,16 @@ var knobs = [Knobs]knob{
 	KnobAway:        {label: "Distance", unit: " mm", dial: laboratory.AwayMillimetres, number: whole, of: func(at *LaboratoryAt) *int { return &at.Size.Away }},
 	KnobOpening:     {label: "Opening", unit: " mm", dial: laboratory.OpeningMillimetres, number: whole, of: func(at *LaboratoryAt) *int { return &at.Size.Opening }},
 	KnobLens:        {label: "Wavelength", unit: " nm", dial: laboratory.LensNanometres, number: whole, of: func(at *LaboratoryAt) *int { return &at.Size.Wavelength }},
+	KnobSlit: {
+		label: "Slit width", unit: " mm", dial: laboratory.SlitHundredths, number: toPlaces(hundredths, 2), of: func(at *LaboratoryAt) *int { return &at.Slits.Width },
+		turned: func(at *LaboratoryAt) { at.Slits.Apart = laboratory.ApartFrom(at.Slits.Width).To(at.Slits.Apart) },
+	},
+	KnobApart:     {label: "Between middles", unit: " mm", dial: laboratory.ApartHundredths, number: toPlaces(hundredths, 2), of: func(at *LaboratoryAt) *int { return &at.Slits.Apart }},
+	KnobSlitLight: {label: "Wavelength", unit: " nm", dial: laboratory.SlitNanometres, number: whole, of: func(at *LaboratoryAt) *int { return &at.Slits.Wavelength }},
+	KnobTurn:      {label: "Second polariser turned by", unit: "°", dial: laboratory.TurnDegrees, number: whole, of: func(at *LaboratoryAt) *int { return &at.Turned.Turn }},
+	KnobCore:      {label: "Core", dial: laboratory.CoreThousandths, number: toPlaces(inThousandths, 3), of: func(at *LaboratoryAt) *int { return &at.Fibre.Core }},
+	KnobCladding:  {label: "Cladding", dial: laboratory.CladdingThousandths, number: toPlaces(inThousandths, 3), of: func(at *LaboratoryAt) *int { return &at.Fibre.Cladding }},
+	KnobOutside:   {label: "Outside", dial: laboratory.OutsideThousandths, number: toPlaces(inThousandths, 3), named: named, of: func(at *LaboratoryAt) *int { return &at.Fibre.Outside }},
 }
 
 // quarters is the wavelength at so many quarters of a power of ten.
@@ -146,10 +171,13 @@ func (at LaboratoryAt) wavelength() laboratory.Metres {
 }
 
 // dial is a knob's, that of the prism's wavelength within what the glass was measured over
-// (FR-079).
+// (FR-079) and that of two slits with none that overlap.
 func (d *Desk) dial(k Knob) laboratory.Dial {
 	if k == KnobPrism {
 		return d.Glasses[d.page.Laboratory.Border.Glass].Offers(knobs[k].dial)
+	}
+	if k == KnobApart {
+		return laboratory.ApartFrom(d.page.Laboratory.Slits.Width)
 	}
 	return knobs[k].dial
 }

@@ -5,6 +5,7 @@ package theme
 
 import (
 	"image/color"
+	"math"
 
 	shared "remarkablepro-common/ui/theme"
 )
@@ -51,6 +52,9 @@ var (
 // LightHues are those hues in their order.
 var LightHues = []color.RGBA{Violet, Blue, BlueGreen, Green, Yellow, Orange, Red}
 
+// FalseColours stand for ranges of a reading, the lowest first.
+var FalseColours = []color.RGBA{Violet, Blue, Green, Yellow, Red}
+
 // Extent is how far a source has a band reach; Rule a thin line between things.
 var (
 	Extent = shared.Orange
@@ -68,6 +72,13 @@ var (
 	Lamp  = shared.Yellow
 	Lamps = []color.RGBA{shared.Red, shared.Green, shared.Cyan}
 )
+
+// Shade is a grey for a share of the light: nought is black and one is white.
+func Shade(share float64) color.RGBA {
+	const brightest = 255
+	v := uint8(math.Round(brightest * share))
+	return color.RGBA{v, v, v, brightest}
+}
 
 // Named is the colour that a drawing or the spectrum gives by its six digits in the data; On is
 // black or white, whichever reads best on a colour.

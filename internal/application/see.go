@@ -41,6 +41,18 @@ func (d *Desk) SeeLaser(id string) {
 	d.page.Subject, d.page.Lasers = Lasers, LasersAt{View: OneLaser, Laser: id}
 }
 
+// SeeOptic shows an optical component; SeeDetector a detector; SeeWhatIsGiven the page that tells a
+// reading from a picture.
+func (d *Desk) SeeOptic(id string) {
+	d.page.Subject, d.page.Optics = Optics, OpticsAt{View: OneOptic, Part: id}
+}
+
+func (d *Desk) SeeDetector(id string) {
+	d.page.Subject, d.page.Detectors = Detectors, DetectorsAt{View: OneDetector, Detector: id}
+}
+
+func (d *Desk) SeeWhatIsGiven() { d.page.Subject, d.page.Detectors.View = Detectors, WhatIsGiven }
+
 // SeeObject shows an object's page; SeeObjectsOf the objects of a family or of a kind, chosen
 // alone.
 func (d *Desk) SeeObject(id string) {

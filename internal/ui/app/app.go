@@ -32,6 +32,8 @@ type Painter interface {
 	timelinePainter
 	peoplePainter
 	sciencePainter
+	opticsPainter
+	detectorsPainter
 	laboratoryPainter
 	matrixPainter
 }
@@ -49,6 +51,7 @@ type view struct {
 	page    int
 	object  objectView
 	science scienceView
+	optics  opticsView
 }
 
 // pages are the app's own.
@@ -94,6 +97,10 @@ func (a *pages) Page(l surface.Layout, says string) atlas.Drawn {
 		return a.people(p, says)
 	case application.Science:
 		return a.science(p, says)
+	case application.Optics:
+		return a.optics(p, says)
+	case application.Detectors:
+		return a.detectors(p, says)
 	case application.Laboratory:
 		if a.desk.OnTheMatrix() {
 			return a.matrix(p, says)
@@ -125,6 +132,10 @@ func (a *pages) Tap(l surface.Layout, s atlas.Spot, at image.Point) {
 		a.peopleTap(p, s, at)
 	case paint.ScienceActs:
 		a.scienceTap(p, s, at)
+	case paint.OpticsActs:
+		a.opticsTap(p, s, at)
+	case paint.DetectorsActs:
+		a.detectorsTap(p, s, at)
 	case paint.LaboratoryActs:
 		a.laboratoryTap(p, s, at)
 	case paint.MatrixActs:

@@ -29,9 +29,13 @@ const (
 	prismCredit   = "Glass: SCHOTT, refractiveindex.info, CC0. Formula: Southall, Mirrors, Prisms and Lenses, 1918."
 	surfaceCredit = "Formula: NIST SP 250-37, Photometric Calibrations."
 	sizeCredit    = "Geometry; an inch is 25.4 mm: NIST SP 811. Ideal lens: B. Crowell, Light and Matter, CC BY-SA."
+	slitsCredit   = "Formulas: Wikipedia, CC BY-SA 4.0; B. Crowell, Light and Matter, CC BY-SA."
+	turnedCredit  = "Formula: US National Bureau of Standards, Technical Note 910-3."
+	fibreCredit   = "Formulas: US NBS, Handbook 140; US Navy, NEETS Module 24."
 )
 
-// theBorderAgain is Reset of the two pages that share their settings.
+// theSlitsAgain and theBorderAgain are Reset of two pages that share their settings.
+func theSlitsAgain(at *LaboratoryAt)  { at.Slits = laboratory.FirstSlits }
 func theBorderAgain(at *LaboratoryAt) { at.Border = laboratory.FirstBorder }
 
 // ofLaboratories are all of them, the four of the matrix with what a search needs alone.
@@ -68,6 +72,22 @@ var ofLaboratories = [laboratoryViews]ofLaboratory{
 		name: "Size of a display", title: "The size of a display", credit: sizeCredit, also: []string{"pixels to the inch", "ppi", "pitch", "resolution"},
 		beside: []LaboratoryView{OnASurface, OnePhoton}, knobs: []Knob{KnobAcross, KnobDown, KnobDiagonal, KnobAway, KnobOpening, KnobLens},
 		again: func(at *LaboratoryAt) { at.Size = laboratory.FirstSize },
+	},
+	OneSlit: {
+		name: "Slits", title: "One slit", credit: slitsCredit, also: []string{"diffraction", "single slit"},
+		beside: []LaboratoryView{OneSlit, TwoSlits}, knobs: []Knob{KnobSlit, KnobSlitLight}, again: theSlitsAgain,
+	},
+	TwoSlits: {
+		name: "Two slits", title: "Two slits", credit: slitsCredit, also: []string{"interference", "double slit", "Young's slits"},
+		beside: []LaboratoryView{OneSlit, TwoSlits}, knobs: []Knob{KnobSlit, KnobApart, KnobSlitLight}, again: theSlitsAgain,
+	},
+	Polarisers: {
+		name: "Polarisers", title: "Polarisers", credit: turnedCredit, also: []string{"polarisation", "Malus's law", "crossed polarisers"},
+		knobs: []Knob{KnobTurn}, again: func(at *LaboratoryAt) { at.Turned = laboratory.FirstPolariser },
+	},
+	Fibre: {
+		name: "Optical fibre", title: "Optical fibre", credit: fibreCredit, also: []string{"numerical aperture", "acceptance angle", "core and cladding"},
+		knobs: []Knob{KnobCore, KnobCladding, KnobOutside}, again: func(at *LaboratoryAt) { at.Fibre = laboratory.FirstFibre },
 	},
 }
 
@@ -131,6 +151,7 @@ const (
 	figuresOnly = "figures only"
 	byTheW3C    = "W3C Software License"
 	byPimoroni  = "MIT"
+	ofWikipedia = "CC BY-SA 4.0"
 )
 
 // laboratorySources are those of the formulas, the constants and the rules of every experiment
@@ -139,14 +160,17 @@ var laboratorySources = []cited.Source{
 	{Name: "Constants: NIST, CODATA 2022 values", Licence: ofTheBureau, Address: "https://physics.nist.gov/cuu/Constants/Table/allascii.txt"},
 	{Name: "Names of colours: K. L. Kelly, Color designations for lights, 1943, figure 1", Licence: ofTheBureau, Address: "https://nvlpubs.nist.gov/nistpubs/jres/31/jresv31n5p271_A1b.pdf"},
 	{Name: "A glowing body: NBS Technical Note 910-8", Licence: ofTheBureau, Address: "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote910-8.pdf"},
-	{Name: "Refraction: US Navy, NEETS Module 24, Introduction to Fiber Optics, 1998", Licence: ofTheNavy, Address: "https://ia600608.us.archive.org/35/items/NEETSModules/NEETS%20Module%2024%20-%20Introduction%20to%20Fiber%20Optics.pdf"},
-	{Name: "The critical angle: NBS Handbook 140, Optical Waveguide Communications Glossary", Licence: ofTheBureau, Address: "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook140.pdf"},
+	{Name: "Refraction and the optical fibre: US Navy, NEETS Module 24, Introduction to Fiber Optics, 1998", Licence: ofTheNavy, Address: "https://ia600608.us.archive.org/35/items/NEETSModules/NEETS%20Module%2024%20-%20Introduction%20to%20Fiber%20Optics.pdf"},
+	{Name: "The critical angle and the optical fibre: NBS Handbook 140, Optical Waveguide Communications Glossary", Licence: ofTheBureau, Address: "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook140.pdf"},
 	{Name: "The prism: J. P. C. Southall, Mirrors, Prisms and Lenses, 1918", Licence: ofSouthall, Address: "https://archive.org/details/mirrorsprismslen00sout"},
 	{Name: "Red, green and blue: W3C, CSS Color Module Level 4, sample code", Licence: byTheW3C, Address: "https://www.w3.org/TR/css-color-4/#color-conversion-code"},
 	{Name: "The real board: Pimoroni, the driver of its Galactic Unicorn", Licence: byPimoroni, Address: "https://github.com/pimoroni/pimoroni-pico/tree/main/libraries/galactic_unicorn"},
 	{Name: "Light on a surface: NIST SP 250-37, Photometric Calibrations", Licence: ofTheBureau, Address: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication250-37.pdf"},
 	{Name: "The inch: NIST SP 811", Licence: ofTheBureau, Address: "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"},
 	{Name: "The ideal lens: B. Crowell, Light and Matter", Licence: ofCrowell, Address: "https://www.lightandmatter.com/"},
+	{Name: "One slit: " + cited.FromWiki + "Diffraction", Licence: ofWikipedia, Address: "https://en.wikipedia.org/w/index.php?oldid=1388589684"},
+	{Name: "Two slits: " + cited.FromWiki + "Double-slit experiment", Licence: ofWikipedia, Address: "https://en.wikipedia.org/w/index.php?oldid=1393604763"},
+	{Name: "Polarisers: NBS Technical Note 910-3", Licence: ofTheBureau, Address: "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote910-3.pdf"},
 }
 
 const behindTheLaboratory = "Every result is worked out on the tablet from the settings, by formulas and constants that stand in these sources. A result has five digits at most. The drawings are Luminarium's own."

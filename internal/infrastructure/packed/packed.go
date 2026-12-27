@@ -20,6 +20,7 @@ import (
 	"luminarium/internal/domain/lasers"
 	"luminarium/internal/domain/mechanisms"
 	"luminarium/internal/domain/moments"
+	"luminarium/internal/domain/optics"
 	"luminarium/internal/domain/people"
 	"luminarium/internal/domain/pixels"
 	"luminarium/internal/domain/science"
@@ -46,6 +47,9 @@ const (
 	PrinciplesFile = "principles.json"
 	FiguresFile    = "figures.json"
 	GlassesFile    = "glasses.json"
+	OpticsFile     = "optics.json"
+	DetectorsFile  = "detectors.json"
+	GivenFile      = "given.json" // what is said of what the detectors give
 	Geometry       = "geometry"
 	Photographs    = "photographs"
 
@@ -55,7 +59,7 @@ const (
 
 // Lists are the files of which each holds one list.
 var Lists = []string{
-	FamiliesFile, KindsFile, GroupsFile, ObjectsFile, MechanismsFile, PixelsFile, BandsFile, BordersFile, HuesFile, LasersFile, TalkFile, MomentsFile, StoriesFile, PeopleFile, PrinciplesFile, FiguresFile, GlassesFile,
+	FamiliesFile, KindsFile, GroupsFile, ObjectsFile, MechanismsFile, PixelsFile, BandsFile, BordersFile, HuesFile, LasersFile, TalkFile, MomentsFile, StoriesFile, PeopleFile, PrinciplesFile, FiguresFile, GlassesFile, OpticsFile, DetectorsFile, GivenFile,
 }
 
 //go:embed data
@@ -65,7 +69,7 @@ var files embed.FS
 var ErrData = errors.New("not the data of Luminarium")
 
 // Experiments are the IDs of those of the laboratory, in the order they are listed.
-var Experiments = []string{"photon", "body", "refraction", "matrix", "surface", "size"}
+var Experiments = []string{"photon", "body", "refraction", "matrix", "surface", "size", "slits", "polarisers", "fibre"}
 
 // All is everything built in but the photographs.
 type All struct {
@@ -79,6 +83,8 @@ type All struct {
 	People     *people.List
 	Science    *science.List
 	Glasses    []laboratory.Glass
+	Optics     *optics.List
+	Detectors  *optics.Detectors
 }
 
 // lists are what the files hold.
@@ -100,6 +106,9 @@ type lists struct {
 	principles []science.Principle
 	figures    []science.Figure
 	glasses    []laboratory.Glass
+	optics     []optics.Part
+	detectors  []optics.Detector
+	given      []optics.Saying
 	drawings   map[string][]mechanisms.Stage
 }
 
@@ -118,7 +127,7 @@ func Read(in fs.FS) (All, error) {
 	l := lists{drawings: map[string][]mechanisms.Stage{}}
 	var wrong error
 	for i, into := range []any{
-		&l.families, &l.kinds, &l.groups, &l.objects, &l.mechanisms, &l.pixels, &l.bands, &l.borders, &l.hues, &l.lasers, &l.talk, &l.moments, &l.stories, &l.people, &l.principles, &l.figures, &l.glasses,
+		&l.families, &l.kinds, &l.groups, &l.objects, &l.mechanisms, &l.pixels, &l.bands, &l.borders, &l.hues, &l.lasers, &l.talk, &l.moments, &l.stories, &l.people, &l.principles, &l.figures, &l.glasses, &l.optics, &l.detectors, &l.given,
 	} {
 		wrong = errors.Join(wrong, read(in, Lists[i], into))
 	}
@@ -138,7 +147,7 @@ func Read(in fs.FS) (All, error) {
 	return All{
 		Kinds: kinds.New(l.families, l.kinds), Collection: collection.New(l.groups, l.objects), Mechanisms: mechanisms.New(l.mechanisms, l.drawings), Pixels: pixels.New(l.pixels),
 		Spectrum: spectrum.New(l.bands, l.borders, l.hues), Lasers: lasers.New(l.lasers, l.talk), Moments: moments.New(l.moments, l.stories), People: people.New(l.people),
-		Science: science.New(l.principles, l.figures), Glasses: l.glasses,
+		Science: science.New(l.principles, l.figures), Glasses: l.glasses, Optics: optics.New(l.optics), Detectors: optics.NewDetectors(l.detectors, l.given),
 	}, nil
 }
 

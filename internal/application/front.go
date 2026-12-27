@@ -26,7 +26,9 @@ type FrontPage struct {
 	Years   []int // those of every moment
 	Faces   []string
 	Border  laboratory.Border
-	Panel   string // what no page of this app can show (FR-034)
+	Slits   []Curve // two slits over one, as on the card of their experiment
+	Reach   float64 // how far those go to each side
+	Panel   string  // what no page of this app can show (FR-034)
 }
 
 // What the tiles show, as the drawings have it.
@@ -45,7 +47,7 @@ const (
 
 // TheFront is the front page.
 func (d *Desk) TheFront() FrontPage {
-	of := FrontPage{Day: d.objectOfTheDay(), Lamps: lamps, Pixels: d.Pixels.One(striped), Hues: d.Spectrum.Hues, Objects: objects, Border: air, Panel: panel}
+	of := FrontPage{Day: d.objectOfTheDay(), Lamps: lamps, Pixels: d.Pixels.One(striped), Hues: d.Spectrum.Hues, Objects: objects, Border: air, Slits: cardCurves(), Reach: cardAside, Panel: panel}
 	if drawn := d.Mechanisms.Drawn(shining); len(drawn) >= shinesAt {
 		of.Laser = &drawn[shinesAt-1]
 	}

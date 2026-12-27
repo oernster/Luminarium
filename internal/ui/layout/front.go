@@ -31,33 +31,37 @@ type Front struct {
 }
 
 // front places the page: the object of the day down the side of a wide one and across the top of
-// a tall one, with the subjects on a grid of three by three beside or under it.
+// a tall one, with the subjects on a grid beside or under it; the last has two of its places.
 func (g *Geometry) front() {
 	const (
 		top, footUp, apart = 146, 214, 16
-		across, down       = 3, 3
-		dayWide, dayTall   = 600, 560
+		dayWide, dayTall   = 500, 470
 		panelDown          = 38
 	)
 	r := image.Rect(g.edge(), top, g.Width-g.edge(), g.Height-footUp)
 	g.Front.Panel = image.Pt(g.Width/2, r.Max.Y+panelDown)
 	day, rest := r, r
+	across, down := 3, 4
 	if g.Wide() {
 		day.Max.X = r.Min.X + dayWide
 		rest.Min.X = day.Max.X + apart
 		g.Front.Day = dayDown(day)
+		across, down = down, across
 	} else {
 		day.Max.Y = r.Min.Y + dayTall
 		rest.Min.Y = day.Max.Y + apart
 		g.Front.Day = dayAcross(day)
 	}
-	for _, b := range atlas.Grid(rest, across, down, apart) {
+	places := atlas.Grid(rest, across, down, apart)
+	last := len(places) - 1
+	places[last-1].Max.X = places[last].Max.X
+	for _, b := range places[:last] {
 		g.Front.Tiles = append(g.Front.Tiles, tile(b))
 	}
 }
 
 func tile(b image.Rectangle) Tile {
-	const aside, over, under, nameUp, underUp = 20, 18, 130, 66, 20
+	const aside, over, under, nameUp, underUp = 20, 18, 128, 64, 20
 	return Tile{Box: b, Art: image.Rect(b.Min.X+aside, b.Min.Y+over, b.Max.X-aside, b.Max.Y-under), NameY: b.Max.Y - nameUp, UnderY: b.Max.Y - underUp}
 }
 
@@ -69,7 +73,7 @@ const (
 
 // dayDown is a tall box: the photograph under the title, the words under both.
 func dayDown(box image.Rectangle) Day {
-	const heading, photoDown, photoTall, inside = 60, 88, 490, 30
+	const heading, photoDown, photoTall, inside = 60, 88, 440, 26
 	photo := image.Rect(box.Min.X+daySides, box.Min.Y+photoDown, box.Max.X-daySides, box.Min.Y+photoDown+photoTall)
 	return Day{
 		Box: box, Photo: photo, Middled: true,
@@ -80,7 +84,7 @@ func dayDown(box image.Rectangle) Day {
 
 // dayAcross is a wide box: the photograph on the left, all the words beside it.
 func dayAcross(box image.Rectangle) Day {
-	const heading, edge = 66, 30
+	const heading, edge = 60, 30
 	photo := image.Rect(box.Min.X+daySides, box.Min.Y+daySides, box.Min.X+box.Dy()-daySides, box.Max.Y-daySides)
 	x := box.Min.X + box.Dy() + daySides
 	room := box.Max.X - edge - x

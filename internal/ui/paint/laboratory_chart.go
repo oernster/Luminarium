@@ -22,7 +22,7 @@ type charted struct {
 
 // at is where a point of the chart stands on the page.
 func (c charted) at(p [2]float64) [2]float64 {
-	return [2]float64{float64(c.r.Min.X) + p[0]/c.of.X.Most*float64(c.r.Dx()), float64(c.r.Max.Y) - p[1]/c.of.Y.Most*float64(c.r.Dy())}
+	return [2]float64{float64(c.r.Min.X) + c.of.X.Part(p[0])*float64(c.r.Dx()), float64(c.r.Max.Y) - c.of.Y.Part(p[1])*float64(c.r.Dy())}
 }
 
 func (c charted) line(of [][2]float64) (out points) {
@@ -65,7 +65,7 @@ func (s *sheet) scales(g layout.Experiment, of application.Chart) charted {
 	}
 	room := c.r.Min.X - beside - atlas.LeastPx/2 // a wide figure may stand in the margin of the page
 	for _, m := range of.Y.Marks {
-		y := int(c.at([2]float64{0, m.At})[1])
+		y := int(c.at([2]float64{of.X.Least, m.At})[1])
 		s.Fill(image.Rect(c.r.Min.X, y-rule/2, c.r.Max.X, y+rule/2), theme.Rule)
 		s.Shrunk(m.Says, image.Pt(c.r.Min.X-beside, y+drop), room, canvas.Sans, canvas.End, px, atlas.LeastPx)
 	}

@@ -25,7 +25,7 @@ func load(t *testing.T) All {
 	return all
 }
 
-// FR-020, FR-024, FR-029, FR-032, FR-035, FR-038, FR-045, FR-053, FR-060: what is built in reads and
+// FR-020, FR-024, FR-029, FR-032, FR-035, FR-038, FR-045, FR-053, FR-060, FR-090, FR-091: what is built in reads and
 // holds together; whatever is said to be photographed is.
 func TestWhatIsBuiltIn(t *testing.T) {
 	t.Parallel()
@@ -36,6 +36,7 @@ func TestWhatIsBuiltIn(t *testing.T) {
 		"objects": {len(all.Collection.Objects.All()), 207}, "mechanisms": {len(all.Mechanisms.All()), 32}, "layouts": {len(all.Pixels.All()), 8}, "bands": {len(all.Spectrum.All()), 8},
 		"lasers": {len(all.Lasers.All()), 18}, "moments": {len(all.Moments.All()), 110}, "stories": {len(all.Moments.Stories.All()), 4}, "people": {len(all.People.Houses(false)), 45},
 		"houses": {len(all.People.Houses(true)), 10}, "principles": {len(all.Science.All()), 50}, "glasses": {len(all.Glasses), 5},
+		"components": {len(all.Optics.All()), 24}, "detectors": {len(all.Detectors.All()), 20},
 	} {
 		if c.got != c.want {
 			t.Errorf("%d %s, not %d", c.got, what, c.want)
@@ -117,6 +118,9 @@ func TestBadDataIsRefused(t *testing.T) {
 		"a moment": folder(StoriesFile, `[{"ID": "a", "Moments": ["b"]}]`), "an empty story": folder(StoriesFile, `[{"ID": "a"}]`), "an experiment": folder(PrinciplesFile, `[{"ID": "a", "Experiment": "b"}]`),
 		"a group": folder(PrinciplesFile, `[{"ID": "a", "Group": 9}]`), "a mechanism": folder(LasersFile, `[{"ID": "a", "Mechanism": "b"}]`), "a laser off the axis": folder(LasersFile, `[{"ID": "a", "Lies": [{}]}]`),
 		"a band off the axis": folder(BandsFile, `[{"ID": "a"}]`), "a band": folder(BordersFile, `[{"ID": "a", "Of": [{"Band": "b"}]}]`), "a pattern of a pixel": folder(PixelsFile, `[{"ID": "a", "Parts": [{"Name": "red", "Pattern": "stars"}]}]`),
+		"a component without a principle": folder(OpticsFile, `[{"ID": "a", "Key": "k"}]`), "a principle of a component": folder(OpticsFile, `[{"ID": "a", "Key": "k", "Principles": ["b"]}]`), "a formula that is not there": folder(OpticsFile, `[{"ID": "a", "Key": "k", "Principles": [""], "Shows": "b"}]`),
+		"a component without a key": folder(OpticsFile, `[{"ID": "a", "Principles": [""]}]`),
+		"a detector without a band": folder(DetectorsFile, `[{"ID": "a", "Key": "k"}]`), "a band of a detector": folder(DetectorsFile, `[{"ID": "a", "Key": "k", "Bands": ["b"]}]`), "a detector without a key": folder(DetectorsFile, `[{"ID": "a", "Bands": [""]}]`),
 		"no drawing": folder(MechanismsFile, `[{"ID": "a", "Stages": 1}]`), "too few stages": drawn("", "[]"), "no such stage": drawn(`{"Stages": [2]}`, "[{}]"),
 		"a pattern": drawn("", `[{"Surfaces": [{"Pattern": "stars"}]}]`), "a style": drawn("", `[{"Lines": [{"Style": "rope", "Points": [[0, 0], [1, 1]]}]}]`), "a line of one point": drawn("", `[{"Lines": [{"Style": "wire", "Points": [[0, 0]]}]}]`),
 	} {

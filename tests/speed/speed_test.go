@@ -86,6 +86,14 @@ func BenchmarkPages(b *testing.B) {
 		{"people", func() { d.Show(application.People) }, func(p *paint.Painter) atlas.Drawn { return p.People(d.Head(), d.ThePeople(), 0) }},
 		{"science", func() { d.Show(application.Science) }, func(p *paint.Painter) atlas.Drawn { return p.Science(d.Head(), d.TheScience(), 0) }},
 		{"principle", func() { d.SeePrinciple("total-internal-reflection") }, func(p *paint.Painter) atlas.Drawn { return p.Principle(d.Head(), d.ThePrinciple(), "") }},
+		{"optics", func() { d.Show(application.Optics) }, func(p *paint.Painter) atlas.Drawn {
+			all, chosen := d.TheOptics()
+			return p.Optics(d.Head(), all, chosen, 0)
+		}},
+		{"optic", func() { d.SeeOpticAt(0) }, func(p *paint.Painter) atlas.Drawn { return p.Optic(d.Head(), d.TheOptic(), "") }},
+		{"detectors", func() { d.Show(application.Detectors) }, func(p *paint.Painter) atlas.Drawn { return p.Detectors(d.Head(), d.TheDetectors()) }},
+		{"detector", func() { d.SeeDetectorAt(0) }, func(p *paint.Painter) atlas.Drawn { return p.Detector(d.Head(), d.TheDetector(), "") }},
+		{"what a detector gives", func() { d.SeeWhatIsGiven() }, func(p *paint.Painter) atlas.Drawn { return p.Given(d.Head(), d.WhatADetectorGives()) }},
 		{"laboratory", func() { d.Show(application.Laboratory) }, laboratory(d)},
 		{"photon", func() { d.SeeExperiment(application.OnePhoton) }, laboratory(d)},
 		{"body", func() { d.SeeExperiment(application.GlowingBody) }, laboratory(d)},
@@ -93,6 +101,9 @@ func BenchmarkPages(b *testing.B) {
 		{"prism", func() { d.SeeExperiment(application.ThePrism) }, laboratory(d)},
 		{"surface", func() { d.SeeExperiment(application.OnASurface) }, laboratory(d)},
 		{"size", func() { d.SeeExperiment(application.DisplaySize) }, laboratory(d)},
+		{"slits", func() { d.SeeExperiment(application.TwoSlits) }, laboratory(d)},
+		{"polarisers", func() { d.SeeExperiment(application.Polarisers) }, laboratory(d)},
+		{"fibre", func() { d.SeeExperiment(application.Fibre) }, laboratory(d)},
 		{"matrix", func() { d.SeeExperiment(application.TheMatrix) }, func(p *paint.Painter) atlas.Drawn { return p.Matrix(d.Head(), d.ThisMatrix()) }},
 		{"mixing", func() { d.SeeExperiment(application.Mixing) }, func(p *paint.Painter) atlas.Drawn { return p.Matrix(d.Head(), d.ThisMatrix()) }},
 		{"rows", func() { d.SeeExperiment(application.RowByRow) }, func(p *paint.Painter) atlas.Drawn { return p.Matrix(d.Head(), d.ThisMatrix()) }},

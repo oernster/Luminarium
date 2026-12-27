@@ -16,11 +16,13 @@ const (
 	People
 	Science
 	Laboratory
+	Optics
+	Detectors
 	subjects
 )
 
 // Subjects are those with a tile on the front page, in the order of the tiles (FR-001).
-var Subjects = []Subject{Light, Displays, Spectrum, Lasers, Collection, Timeline, People, Science, Laboratory}
+var Subjects = []Subject{Light, Displays, Spectrum, Optics, Detectors, Lasers, Collection, Timeline, People, Science, Laboratory}
 
 // Page is what is showing with where each subject was left since the app opened. A bookmark is
 // one with its own subject's place alone. What is kept has the names of its fields, so a new
@@ -35,6 +37,8 @@ type Page struct {
 	People          PeopleAt
 	Science         ScienceAt
 	Laboratory      LaboratoryAt
+	Optics          OpticsAt
+	Detectors       DetectorsAt
 }
 
 // Of is the subject showing; At the page with another in its place.
@@ -66,6 +70,10 @@ func (p Page) With(from Page) Page {
 		p.Science = from.Science
 	case Laboratory:
 		p.Laboratory = p.Laboratory.with(from.Laboratory)
+	case Optics:
+		p.Optics = from.Optics
+	case Detectors:
+		p.Detectors = from.Detectors
 	}
 	return p
 }

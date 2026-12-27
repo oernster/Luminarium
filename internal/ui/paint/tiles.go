@@ -2,6 +2,7 @@ package paint
 
 import (
 	"image"
+	"math"
 
 	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/canvas"
@@ -38,8 +39,15 @@ func (p *Painter) tile(s *sheet, of application.Subject, r image.Rectangle, page
 		p.photographed(s, page.Faces, r, faces)
 	case application.Science:
 		s.scienceTile(r)
+	case application.Optics:
+		s.component(opticLens, r)
+	case application.Detectors:
+		s.sensorTile(r)
 	case application.Laboratory:
-		s.laboratoryTile(r, page.Border)
+		const between = 50
+		halves := atlas.Grid(r, 2, 1, between)
+		s.laboratoryTile(halves[0], page.Border)
+		s.slitsCard(halves[1], page.Slits, page.Reach)
 	}
 }
 
@@ -121,5 +129,17 @@ func (s *sheet) timelineTile(r image.Rectangle, years []int) {
 	}{{low, "1000", canvas.Start}, {1500, "1500", canvas.Middle}, {2000, "2000", canvas.End}} {
 		s.Line(at(v.year), y, at(v.year), y+tick, line, theme.Black)
 		s.Say(v.name, image.Pt(int(at(v.year)), int(y)+wordsDown), atlas.LeastPx, canvas.Sans, theme.Black, v.a)
+	}
+}
+
+// sensorTile shows the pixels of a detector, darker where less light fell.
+func (s *sheet) sensorTile(r image.Rectangle) {
+	const across, down, edge = 6, 4, 4
+	side := min(r.Dx()/across, r.Dy()/down)
+	at := r.Min.Add(image.Pt((r.Dx()-side*across)/2, (r.Dy()-side*down)/2))
+	for i, cell := range atlas.Grid(image.Rectangle{Min: at, Max: at.Add(image.Pt(side*across, side*down))}, across, down, 0) {
+		const wide, midX, midY = 5., 2, 1.4
+		x, y := float64(i%across)-midX, float64(i/across)-midY
+		s.Panel(cell, 0, edge, theme.Shade(math.Exp(-(x*x+y*y)/wide)), theme.Black)
 	}
 }

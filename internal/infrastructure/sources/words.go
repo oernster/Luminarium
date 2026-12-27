@@ -61,7 +61,7 @@ func Words(all packed.All) (out []Told) {
 		}
 	}
 	for _, b := range all.Spectrum.All() {
-		add(b.ID, b.Is, b.Made, b.Detected, b.Used, b.Air, b.Harm, b.Found)
+		add(b.ID, b.Is, b.Made, b.Used, b.Air, b.Harm, b.Found)
 		found(b.ID, b.Firsts)
 	}
 	for _, f := range all.Lasers.All() {
@@ -70,6 +70,15 @@ func Words(all packed.All) (out []Told) {
 	}
 	for _, v := range all.Lasers.Talk.All() {
 		add(v.ID, v.Words)
+	}
+	for _, p := range all.Optics.All() {
+		add(p.ID, p.Words)
+	}
+	for _, f := range all.Detectors.All() {
+		add(f.ID, f.Words)
+	}
+	for _, s := range all.Detectors.Said.All() {
+		add(s.ID, s.Words)
 	}
 	for _, m := range all.Moments.All() {
 		add(m.ID, m.Words)

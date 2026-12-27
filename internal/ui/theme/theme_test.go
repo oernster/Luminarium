@@ -7,6 +7,17 @@ import (
 	"testing"
 )
 
+// NFR-COLOUR-001: a share of the light is a grey, from black to white.
+func TestShade(t *testing.T) {
+	t.Parallel()
+	const half = 128
+	for share, want := range map[float64]color.RGBA{0: Black, .5: {half, half, half, 255}, 1: White} {
+		if got := Shade(share); got != want {
+			t.Errorf("%v is %v, not %v", share, got, want)
+		}
+	}
+}
+
 // NFR-COLOUR-001: whatever the app draws is black, white, a grey or one of the seven pure hues; no
 // two parts of one drawing that lie side by side share one.
 func TestOnlyPureHuesAndGreys(t *testing.T) {
@@ -15,7 +26,7 @@ func TestOnlyPureHuesAndGreys(t *testing.T) {
 	for what, of := range map[string][]color.RGBA{
 		"the page": {White, Black, Grey}, "a line of time": {White, Black, Dated}, "a border": {White, Black, Glass, Comes, Back, GoesOn},
 		"a photon and an atom": {White, Black, Photon, Atom},
-		"light by its waves":   append([]color.RGBA{White, Black, Grey}, LightHues...), "how far a source reaches": {White, Black, Rule, Extent},
+		"light by its waves":   append([]color.RGBA{White, Black, Grey}, LightHues...), "false colours": append([]color.RGBA{White, Black}, FalseColours...), "how far a source reaches": {White, Black, Rule, Extent},
 	} {
 		var seen []string
 		for _, c := range of {

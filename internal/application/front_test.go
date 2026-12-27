@@ -17,6 +17,7 @@ import (
 	"luminarium/internal/domain/lasers"
 	"luminarium/internal/domain/mechanisms"
 	"luminarium/internal/domain/moments"
+	"luminarium/internal/domain/optics"
 	"luminarium/internal/domain/people"
 	"luminarium/internal/domain/pixels"
 	"luminarium/internal/domain/science"
@@ -35,7 +36,7 @@ func overPeople(own *testkit.Own, all ...people.Person) *Desk { return holding(o
 func holding(own *testkit.Own, lives []people.Person, objects []collection.Object) *Desk {
 	return Open(Sources{
 		Kinds: kinds.New(nil, nil), Collection: collection.New(nil, objects), Mechanisms: mechanisms.New(nil, nil), Pixels: pixels.New(nil), Spectrum: spectrum.New(nil, nil, nil),
-		Lasers: lasers.New(nil, nil), Moments: moments.New(nil, nil), People: people.New(lives), Science: science.New(nil, nil),
+		Lasers: lasers.New(nil, nil), Moments: moments.New(nil, nil), People: people.New(lives), Science: science.New(nil, nil), Optics: optics.New(nil), Detectors: optics.NewDetectors(nil, nil),
 	}, own.Kept(), &commonkit.Kept[atlas.State[Page]]{}, &commonkit.Notebooks[string]{}, &commonkit.Log{})
 }
 

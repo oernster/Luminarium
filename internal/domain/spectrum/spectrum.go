@@ -66,12 +66,12 @@ type Event struct {
 // through, what harm it may do and how it was found. People and Moments are the IDs of those that a
 // reader is led to (FR-032).
 type Band struct {
-	ID, Name, Range                            string
-	Is, Made, Detected, Used, Air, Harm, Found []cited.Words
-	Firsts                                     []Event
-	Article                                    string
-	People, Moments                            []string
-	Axis                                       Axis // where the app draws it, by the borders of the first source
+	ID, Name, Range                  string
+	Is, Made, Used, Air, Harm, Found []cited.Words
+	Firsts                           []Event
+	Article                          string
+	People, Moments                  []string
+	Axis                             Axis // where the app draws it, by the borders of the first source
 }
 
 // Border is what one source calls a band. An end that the source leaves open is 0.

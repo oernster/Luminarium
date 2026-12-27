@@ -18,17 +18,25 @@ import (
 // (FR-070).
 func (s *sheet) cards(of application.LaboratoryPage) {
 	const (
-		aside, down, foot, inside = 36, 34, 200, 15
-		nameUp, namesPx           = 88, 54
-		askUp, asksPx             = 34, atlas.KeyPx
+		aside, down, inside, tall = 30, 24, 15, 300
+		lying, standing           = 176, 214 // what the words take of the foot
+		nameUp, namesPx           = 82, 50
+		askUp, askStep            = 30, 44
 	)
 	for i, card := range of.Cards {
 		r := s.g.Laboratory.Cards[i]
 		s.Card(r)
-		s.card(image.Rect(r.Min.X+aside, r.Min.Y+down, r.Max.X-aside, r.Max.Y-foot+down), card.View, of.Tiles)
+		asks, foot := []string{card.Asks}, lying
+		if !s.g.Wide() {
+			asks, foot = s.Broken(card.Asks, r.Dx()-aside, atlas.AsidePx, canvas.Sans), standing
+		}
+		spare := max(0, r.Dy()-foot-tall) / 2
+		s.card(image.Rect(r.Min.X+aside, r.Min.Y+down+spare, r.Max.X-aside, r.Max.Y-foot+down-spare), card.View, of.Tiles)
 		middle, room := (r.Min.X+r.Max.X)/2, r.Dx()-inside-inside
-		s.Shrunk(card.Name, image.Pt(middle, r.Max.Y-nameUp), room, canvas.SansBold, canvas.Middle, namesPx, atlas.LongPx)
-		s.Shrunk(card.Asks, image.Pt(middle, r.Max.Y-askUp), room, canvas.Sans, canvas.Middle, asksPx, atlas.AxisPx)
+		s.Shrunk(card.Name, image.Pt(middle, r.Max.Y-foot+lying-nameUp), room, canvas.SansBold, canvas.Middle, namesPx, atlas.LongPx)
+		for k, l := range asks {
+			s.Shrunk(l, image.Pt(middle, r.Max.Y-foot+lying-askUp+k*askStep), room, canvas.Sans, canvas.Middle, atlas.AsidePx, atlas.AxisPx)
+		}
 		s.Spot(r, SeeExperiment, int(card.View))
 	}
 }
@@ -47,6 +55,12 @@ func (s *sheet) card(r image.Rectangle, v application.LaboratoryView, of applica
 		s.surfaceCard(r)
 	case application.DisplaySize:
 		s.sizeCard(r)
+	case application.OneSlit:
+		s.slitsCard(r, of.Slits, of.Reach)
+	case application.Polarisers:
+		s.polarisersCard(r, of.Turn)
+	case application.Fibre:
+		s.component(opticFibre, r)
 	}
 }
 

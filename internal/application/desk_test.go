@@ -39,7 +39,7 @@ func same[T comparable](t *testing.T, what string, got, want T) {
 	}
 }
 
-// FR-001: nine subjects, each opened by its own tile, in the order of the drawings, with the
+// FR-001: eleven subjects, each opened by its own tile, in the order of the drawings, with the
 // lines the drawings have.
 func TestTheSubjects(t *testing.T) {
 	t.Parallel()
@@ -56,7 +56,7 @@ func TestTheSubjects(t *testing.T) {
 		same(t, "its title", d.Head().Title, title)
 		said = append(said, s.String()+": "+of.Under[i])
 	}
-	same(t, "the tiles", strings.Join(said, "; "), "Light sources: 59 kinds; Displays: 39 kinds; Spectrum: 8 bands; Masers and lasers: 18 families; Collection: 207 objects; Timeline: 110 moments; People: 45 lives, 10 institutions; Science: 50 principles; Laboratory: 6 experiments")
+	same(t, "the tiles", strings.Join(said, "; "), "Light sources: 59 kinds; Displays: 39 kinds; Spectrum: 8 bands; Optics: 24 components; Detectors: 20 kinds; Masers and lasers: 18 families; Collection: 207 objects; Timeline: 110 moments; People: 45 lives, 10 institutions; Science: 50 principles; Laboratory: 9 experiments")
 }
 
 // FR-009: every start shows the front page; the first has the settings every experiment starts
@@ -78,7 +78,7 @@ func TestEachSubjectsPage(t *testing.T) {
 	t.Parallel()
 	d := opened()
 	for s, kind := range map[Subject]string{
-		Light: "Sources", Displays: "Sources", Spectrum: "Worked out", Lasers: "Sources", Collection: "Sources", Timeline: "Sources", People: "Sources", Science: "Schematic", Laboratory: "Worked out",
+		Light: "Sources", Displays: "Sources", Spectrum: "Worked out", Lasers: "Sources", Collection: "Sources", Timeline: "Sources", People: "Sources", Science: "Schematic", Laboratory: "Worked out", Optics: "Schematic", Detectors: "Sources",
 	} {
 		d.Show(s)
 		same(t, s.String(), d.Head().Kind, kind)
@@ -124,6 +124,7 @@ func TestAboutTheseFigures(t *testing.T) {
 var first = LaboratoryAt{
 	Photon: laboratory.FirstPhoton, Body: laboratory.FirstBody, Border: laboratory.FirstBorder, Mixing: laboratory.FirstMixing,
 	Matrix: laboratory.FirstMatrix, Surface: laboratory.FirstSurface, Size: laboratory.FirstSize,
+	Slits: laboratory.FirstSlits, Turned: laboratory.FirstPolariser, Fibre: laboratory.FirstFibre,
 }
 
 // FR-006, FR-072: a kept experiment has its settings; one that is past a limit has those of the
@@ -145,6 +146,9 @@ func TestAKeptExperiment(t *testing.T) {
 		"a lamp off the board":      func(at *LaboratoryAt) { at.Matrix.Column = laboratory.Columns },
 		"a surface at no distance":  func(at *LaboratoryAt) { at.Surface.Distance = 0 },
 		"a display of no pixels":    func(at *LaboratoryAt) { at.Size.Across = 0 },
+		"slits that overlap":        func(at *LaboratoryAt) { at.Slits.Width, at.Slits.Apart = 50, 10 },
+		"no polariser":              func(at *LaboratoryAt) { at.Turned.Set = false },
+		"a fibre of no glass":       func(at *LaboratoryAt) { at.Fibre.Core = 0 },
 		"a page there is none of":   func(at *LaboratoryAt) { at.View = 99 },
 	} {
 		own := testkit.NewOwn()
@@ -207,7 +211,7 @@ func TestABookmarkOfNothing(t *testing.T) {
 	t.Parallel()
 	const far = 99
 	view := func(p Page) int {
-		return int(p.Light.View) + int(p.Displays.View) + int(p.Spectrum.View) + int(p.Lasers.View) + int(p.Collection.View) + int(p.Timeline.View) + int(p.People.View) + int(p.Science.View) + int(p.Laboratory.View)
+		return int(p.Light.View) + int(p.Displays.View) + int(p.Spectrum.View) + int(p.Lasers.View) + int(p.Collection.View) + int(p.Timeline.View) + int(p.People.View) + int(p.Science.View) + int(p.Laboratory.View) + int(p.Optics.View) + int(p.Detectors.View)
 	}
 	for _, p := range []Page{
 		{Subject: Light, Light: KindsAt{View: far}}, {Subject: Light, Light: KindsAt{View: OneFamily, Family: "none"}}, {Subject: Light, Light: KindsAt{View: OneFamily, Family: "projection"}},
@@ -220,6 +224,8 @@ func TestABookmarkOfNothing(t *testing.T) {
 		{Subject: People, People: PeopleAt{View: far}}, {Subject: People, People: PeopleAt{View: OnePerson, Person: "none"}},
 		{Subject: Science, Science: ScienceAt{View: far}}, {Subject: Science, Science: ScienceAt{View: OnePrinciple, Principle: "none"}},
 		{Subject: Laboratory, Laboratory: LaboratoryAt{View: far}},
+		{Subject: Optics, Optics: OpticsAt{View: far}}, {Subject: Optics, Optics: OpticsAt{View: OneOptic, Part: "none"}},
+		{Subject: Detectors, Detectors: DetectorsAt{View: far}}, {Subject: Detectors, Detectors: DetectorsAt{View: OneDetector, Detector: "none"}},
 	} {
 		d := opened(p)
 		d.Return(0)

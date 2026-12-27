@@ -99,6 +99,7 @@ type PrinciplePage struct {
 // tries are the buttons to the experiments, by the name that a principle gives one.
 var tries = map[string]string{
 	"photon": "Try one photon", "body": "Try a glowing body", "refraction": "Try refraction", "size": "Try the size of a display", "matrix": "Try the LED matrix", "surface": "Try light on a surface",
+	"slits": "Try the slits", "polarisers": "Try the polarisers", "fibre": "Try an optical fibre",
 }
 
 // ThePrinciple is that page.
@@ -109,17 +110,23 @@ func (d *Desk) ThePrinciple() PrinciplePage {
 		page.Told = append(page.Told, w.Sentences...)
 	}
 	if f := p.Formula; f != nil {
-		page.Formula = &FormulaPage{Of: f.Parts(), Units: p.Group == science.Measuring}
-		for _, l := range f.Letters {
-			of := LetterPage{l.Parts(), l.Means, l.Unit}
-			if of.Unit == isUnit {
-				of.Unit = ""
-			}
-			page.Formula.Letters = append(page.Formula.Letters, of)
-		}
+		page.Formula = formulaPage(f, p.Group == science.Measuring)
 	}
 	if p.ID == totalReflection {
 		page.Total, page.Told = reflectionPage(page.Told)
+	}
+	return page
+}
+
+// formulaPage is a formula as a page has it; units says that it tells what each letter is measured in.
+func formulaPage(f *science.Formula, units bool) *FormulaPage {
+	page := &FormulaPage{Of: f.Parts(), Units: units}
+	for _, l := range f.Letters {
+		of := LetterPage{l.Parts(), l.Means, l.Unit}
+		if of.Unit == isUnit {
+			of.Unit = ""
+		}
+		page.Letters = append(page.Letters, of)
 	}
 	return page
 }

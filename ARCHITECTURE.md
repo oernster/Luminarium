@@ -34,6 +34,7 @@ internal/domain/
   moments                   the moments by part of the world and by sort of event; the stories
   people                    the lives, the institutions and their portraits
   science                   the principles by group; the figures with their conditions
+  optics                    the optical components; the detectors with the bands they serve
   laboratory                every formula, with the limits of each setting
 internal/application        what the app does: Desk (the page of each subject and every word
                             it shows) over the shared desk; files for each subject
@@ -70,7 +71,7 @@ once, at its start; `packed.Load` refuses data that points at something Luminari
 
 Light sources and Displays are two subjects over one list. In every layer the pages stand in files of
 their group's name: `kinds`, `pixels`, `spectrum`, `lasers`, `collection`, `object`, `timeline`,
-`people`, `science`, `laboratory` and `matrix`. What joins them is `application/desk.go`,
+`people`, `science`, `optics`, `detectors`, `laboratory` and `matrix`. What joins them is `application/desk.go`,
 `application/page.go`, `application/see.go` (the ways from one subject into another),
 `layout/layout.go`, `paint/acts.go`, `paint/front.go` and `app/app.go`.
 
@@ -80,14 +81,20 @@ their group's name: `kinds`, `pixels`, `spectrum`, `lasers`, `collection`, `obje
 are. Nothing is worked out on the tablet. `paint/stage.go` draws any of them, each surface in its colour
 and in a pattern of its own. A mechanism with no such file shows its words alone.
 
-### 3.4 The loop
+### 3.4 A component or a detector
+
+Its words are data; its drawing is code. `paint/optics_sketch.go` and `paint/detectors.go` hold a drawing under
+the name of each, with the same one small on the list and large on its page. The key under it is data, which
+`packed.Load` asks for. The orders of the grating are worked out by `domain/laboratory`.
+
+### 3.5 The loop
 
 One goroutine, the shared `ui/atlas/loop`, owns the desk and the screen. A page records the
 places on it that answer a tap as it draws them, so what is drawn and what answers cannot
 differ. A subject's acts are numbered in a block of its own (`paint/acts.go`), by which a
 tap finds its way to the subject.
 
-### 3.5 What is kept
+### 3.6 What is kept
 
 | File | Holds |
 |---|---|
@@ -125,6 +132,7 @@ cannot be read are moved aside and kept.
 | Its shapes | outlines made beforehand | outlines worked out on the tablet | each stage was tested part against part before it was built in |
 | What tells two surfaces apart | a pattern and a colour | a colour alone | colour alone tells nothing to some eyes and little on this panel |
 | A mechanism not set out in stages | its words alone | a still drawing nobody has compared | a wrong drawing teaches whatever is written under it |
+| The detectors of a band | read from the detectors | sentences on the band's page | one list, so the two pages cannot disagree |
 | The two branches of the kinds | one list, one set of pages | a list for each | a laser and an OLED panel are told in the same way |
 | The counts on the front page | counted from the data | written down | a kind left out would make them wrong |
 | Somebody without a usable portrait | words that say so | a likeness of doubtful standing | a picture of somebody else is a wrong statement |
