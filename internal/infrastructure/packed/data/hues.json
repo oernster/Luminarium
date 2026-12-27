@@ -1,0 +1,9 @@
+[
+{"Name": "violet", "Colour": "8000ff", "From": 380, "To": 435},
+{"Name": "blue", "Colour": "0000ff", "From": 435, "To": 482},
+{"Name": "blue-green", "Colour": "00ffff", "From": 482, "To": 497},
+{"Name": "green", "Colour": "00ff00", "From": 497, "To": 571},
+{"Name": "yellow", "Colour": "ffff00", "From": 571, "To": 580},
+{"Name": "orange", "Colour": "ff8000", "From": 580, "To": 621},
+{"Name": "red", "Colour": "ff0000", "From": 621, "To": 780}
+]

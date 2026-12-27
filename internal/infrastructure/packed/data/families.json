@@ -1,0 +1,21 @@
+[
+{"ID": "flame-and-fuel", "Name": "Flame and fuel", "Gives": "soot that glows in a flame", "Object": "the-metropolitan-museum-of-1982-439-7"},
+{"ID": "heated-solids", "Name": "Heated solids", "Gives": "a solid that a flame heats", "Object": "commons-commons-16921061"},
+{"ID": "electric-arc", "Name": "Electric arc", "Gives": "a current across a gap", "Object": "national-museum-of-american-em-251231"},
+{"ID": "glowing-filament", "Name": "Glowing filament", "Gives": "a thread that a current heats", "Object": "national-museum-of-american-em-181797"},
+{"ID": "discharge-in-a-gas", "Name": "Discharge in a gas", "Gives": "atoms of a gas, excited", "Object": "mus-e-d-histoire-des-scienc-1945"},
+{"ID": "with-a-phosphor", "Name": "With a phosphor", "Gives": "a phosphor lit by ultraviolet", "Object": "national-museum-of-american-1992-0466-01"},
+{"ID": "light-from-solids", "Name": "Light from solids", "Gives": "electricity in a solid", "Object": "commons-commons-15320572"},
+{"ID": "laser", "Name": "Laser", "Gives": "stimulated emission", "Object": "museo-nazionale-della-scien-13538"},
+{"ID": "maser", "Name": "Maser", "Gives": "microwaves, not light", "Object": "mit-museum-commons-189564473"},
+{"ID": "cold-light", "Name": "Cold light", "Gives": "light without a hot body", "Kind": "fluorescence"},
+{"ID": "light-in-nature", "Name": "Light in nature", "Gives": "Sun, sky and fast particles", "Kind": "sunlight"},
+{"ID": "tubes", "Name": "Tubes", "Gives": "electrons or a gas in a tube", "Branch": 1, "Way": 1, "Object": "museo-nazionale-della-scien-10327"},
+{"ID": "light-emitting-diodes", "Name": "Light-emitting diodes", "Gives": "diodes that light up", "Branch": 1, "Way": 1, "Object": "commons-commons-124773889"},
+{"ID": "gas-and-field-panels", "Name": "Gas and field panels", "Gives": "small cells of gas or a film", "Branch": 1, "Way": 1, "Object": "commons-commons-112420275"},
+{"ID": "liquid-crystal", "Name": "Liquid crystal", "Gives": "light from behind or outside", "Branch": 1, "Way": 2, "Object": "commons-commons-109379377"},
+{"ID": "characters-and-signs", "Name": "Characters and signs", "Gives": "discs, leaves or dots", "Branch": 1, "Way": 3, "Object": "commons-commons-1245564"},
+{"ID": "paper-like", "Name": "Paper-like", "Gives": "daylight on moving pigment", "Branch": 1, "Way": 3, "Object": "commons-commons-9925864"},
+{"ID": "projection", "Name": "Projection", "Gives": "a picture thrown on a screen", "Branch": 1, "Way": 4, "Object": "cooper-hewitt-smithsonian-1923-12-1-a-f"},
+{"ID": "near-the-eye-in-depth", "Name": "Near the eye, in depth", "Gives": "in front of the eye or in space", "Branch": 1, "Way": 4, "Kind": "hud"}
+]

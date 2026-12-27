@@ -1,2 +1,158 @@
 # Luminarium
-History and evolution of scientific and technological advancements in light for an eInk reMarkable Paper Pro
+
+![The front page in landscape: the object of the day beside the nine subjects](cmd/screenshot/testdata/luminarium-front-landscape.png)
+
+*The app's own screens, drawn by `cmd/screenshot`. Held the other way round, the
+tablet shows the [portrait page](cmd/screenshot/testdata/luminarium-front-portrait.png).
+Grey boxes stand where the app shows photographs.*
+
+A gallery of light for the reMarkable Paper Pro: how it is made, from the oil lamp to the laser, with
+how displays make their pictures. Its words, records and photographs are built in, so they need no network.
+
+> **Commercial licences available.** Luminarium is free and open source under
+> GPL-3.0. If those terms do not suit what you are building, such as a
+> closed-source product, a commercial licence can be bought from me separately.
+> It covers my own code; third-party libraries, the museums' and
+> Wikipedia's words and the photographs keep their own licences. See
+> [commercial licensing](https://ernster.dev/commercial-licensing.html).
+
+## Who it is for
+
+Anyone with a reMarkable Paper Pro in developer mode, with xovi and AppLoad, who
+wonders how a lamp glows, what a laser does that a lamp does not or how a screen makes its colours.
+
+## Who it is not for
+
+- An unmodified tablet.
+- Anyone who wants to build, open or point a laser, a high voltage lamp or a source of radiation.
+- Anyone who wants a limit of safe exposure: the app says that such limits exist but gives none.
+- Anyone who wants to choose a lamp to buy, light a room or calibrate a display.
+- Anyone who wants to judge a colour or a brightness: this panel shows neither as it is.
+
+## What it does
+
+- **Light sources:** 59 kinds in 11 families, from the flame to the maser, with cold light and light
+  in nature.
+- **Displays:** 39 kinds in 8 families by how the picture reaches the eye. A liquid crystal display
+  lit by LEDs is not called an LED display. Eight layouts of pixels, each part told by its letter.
+- **Mechanisms:** 32 of them. Fifteen are drawn stage by stage: tap from one to the next.
+- **Spectrum:** 8 bands on one axis, the visible part at its true width. Where sources put the
+  borders in different places, each is shown with who says so.
+- **Masers and lasers:** 18 families. What a wavelength no source gives is said to be not known.
+- **Collection:** 207 objects from open museum collections and Wikimedia Commons, each with its
+  photograph. Choose them by family, part of the world, century, museum or kind; put two or three side
+  by side. What is a model or no museum's piece says so.
+- **Timeline:** 110 moments, with four stories to follow: the light nobody sees, the maser before the
+  laser, the electric lamp and the displays.
+- **People:** 45 lives and 10 institutions. No one of them is called the only inventor of what many made.
+- **Science:** 50 principles, 23 of them formulas.
+- **Laboratory:** a photon, a glowing body, a ray at a border with a prism, a matrix of coloured LEDs,
+  light on a surface and the size of a display. Set the figures and see the answer.
+- **Object of the day** on the front page.
+- **Find** any of them by name, accents or not.
+- **Notes by hand** about any one of them.
+- **Read about it** opens the Wikipedia article with its pictures. It needs Wi-Fi
+  the first time; after that it is kept on the tablet.
+- **Bookmarks** keep a page to come back to.
+- **Turns with the tablet** between a landscape and a portrait layout.
+
+Every page says what stands behind it: Sources, Worked out or Schematic. What no source gives is
+written "not known". A figure of a lamp keeps the conditions its source gives. The objects are what open
+collections hold, so they do not stand for the whole world. The laboratory is of ideal bodies, lamps and
+panels.
+
+It asks for no account and uses no AI. Nothing leaves the tablet but the
+requests for an article you ask to read. Each names the app, its version and
+this page, as Wikipedia asks.
+
+## Built with
+
+| Part | With |
+|---|---|
+| Language | Go 1.26, one binary with no C code |
+| Screen | AppLoad's qtfb, through [reMarkablePro-common](https://github.com/oernster/reMarkablePro-common) |
+| Objects and their photographs | the open collections of [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection), the [Smithsonian](https://www.si.edu/openaccess), the [Rijksmuseum](https://www.rijksmuseum.nl/en), the [Cleveland Museum of Art](https://www.clevelandart.org/open-access) and the [J. Paul Getty Museum](https://www.getty.edu/projects/open-content-program/); [Wikimedia Commons](https://commons.wikimedia.org). [SOURCES.md](SOURCES.md) names each maker |
+| Kinds, mechanisms, bands, lasers, moments, people and principles | sentences of [Wikipedia](https://en.wikipedia.org), each at a recorded revision; NASA; the US Department of Energy; the Encyclopaedia Britannica of 1911 |
+| Figures of lamps and displays | the US Department of Energy, ENERGY STAR and the National Bureau of Standards |
+| Glasses of the prism | [refractiveindex.info](https://refractiveindex.info) |
+| The LED board | the driver [Pimoroni](https://github.com/pimoroni/pimoroni-pico) publishes |
+| Articles | Wikipedia's MediaWiki API and Wikimedia Commons |
+| Fonts | DejaVu Sans and DejaVu Serif, embedded |
+
+## Install
+
+1. Back up your documents first: turning on developer mode erases the tablet.
+   [Keep your documents](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md#before-you-start-keep-your-documents)
+   shows how to back them up and restore them afterwards.
+2. Prepare the tablet with
+   [SETUP.md](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md):
+   developer mode, SSH, then xovi and AppLoad.
+3. Clone this repository and run its build and deploy scripts. The shared module
+   is fetched beside it automatically the first time.
+
+With Go 1.26 installed and the tablet prepared:
+
+```powershell
+git clone https://github.com/oernster/Luminarium.git
+```
+
+```powershell
+Set-Location Luminarium
+```
+
+```powershell
+.\build.ps1
+```
+
+```powershell
+.\deploy.ps1 -Tablet <tablet address>
+```
+
+On macOS and Linux:
+
+```sh
+git clone https://github.com/oernster/Luminarium.git
+cd Luminarium
+./build.sh
+./deploy.sh <tablet address>
+```
+
+Then start Luminarium from AppLoad. After a reMarkable software update, AppLoad
+does not come back until xovi is set up again:
+[After a reMarkable software update](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md#after-a-remarkable-software-update)
+gives the steps.
+
+## Test
+
+```powershell
+.\test.ps1
+```
+
+```sh
+./test.sh
+```
+
+## Documents
+
+- [REQUIREMENTS.md](REQUIREMENTS.md): what it does and the test behind each rule
+- [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the decisions
+- [TESTING.md](TESTING.md): the gate and what each suite proves
+- [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
+
+## Supporting the project
+
+Luminarium is free and stays free. There is no paid tier, no licence key and no
+feature held back behind a donation.
+
+<a href="https://www.paypal.com/ncp/payment/M7XJUDDW6MMA8"><img src="assets/donate.png" alt="Donate to Luminarium" width="120"></a>
+
+## Licence
+
+© Oliver Ernster. Luminarium's own code is free software under the GNU General
+Public License, version 3 (GPL-3.0); see [LICENSE](LICENSE). A commercial licence
+for my own code is also available, separately from the open-source licence: see
+[commercial licensing](https://ernster.dev/commercial-licensing.html).
+
+The words, the records and the photographs built in are other people's work and keep their own terms.
+So do the `golang.org/x` libraries (BSD 3-Clause) and the DejaVu fonts.
+[NOTICE.md](NOTICE.md) says what each licence covers.

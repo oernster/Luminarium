@@ -1,0 +1,8 @@
+{
+  "id": "luminarium",
+  "name": "Luminarium",
+  "description": "A gallery of light: lamps, masers, lasers and displays, how each works, the spectrum, objects from open collections, the people and the moments, with a laboratory of light.",
+  "application": "luminarium",
+  "qtfb": true,
+  "supportsRotation": true
+}
