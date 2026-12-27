@@ -15,7 +15,6 @@ import (
 	"remarkablepro-common/infrastructure/awake"
 	"remarkablepro-common/infrastructure/clock"
 	"remarkablepro-common/infrastructure/launch"
-	"remarkablepro-common/infrastructure/notebooks"
 	"remarkablepro-common/infrastructure/shelf"
 	"remarkablepro-common/infrastructure/statefile"
 	"remarkablepro-common/ui/atlas"
@@ -35,7 +34,6 @@ const (
 	appName         = "luminarium"
 	stateFile       = "state.json"
 	experimentsFile = "experiments.json"
-	notesDir        = "notes"
 	// stateFormat versions the state file and that of the experiments.
 	stateFormat = 1
 )
@@ -83,7 +81,7 @@ func run() int {
 		},
 		Desk: application.Open(application.Sources(all), application.Own{Today: clock.Today, Experiments: statefile.New[application.LaboratoryAt](filepath.Join(session.Config, experimentsFile), stateFormat)},
 			statefile.New[worded.State[application.Page]](filepath.Join(session.Config, stateFile), stateFormat),
-			notebooks.In(filepath.Join(session.Config, notesDir), log), log),
+			session.Notebooks(), log),
 		Painters: loop.Painters[app.Painter]{
 			Landscape: paint.New(layout.Landscape, fonts, info.About).Showing(pictures), Portrait: paint.New(layout.Portrait, fonts, info.About).Showing(pictures),
 		},
