@@ -3,6 +3,8 @@ package application_test
 import (
 	"testing"
 
+	"remarkablepro-common/application/atlas"
+
 	. "luminarium/internal/application"
 )
 
@@ -29,11 +31,13 @@ func TestTheWaysFromOneToAnother(t *testing.T) {
 		"what is given":       {func() { d.SeeWhatIsGiven() }, func(p *Page) { p.Subject, p.Detectors.View = Detectors, WhatIsGiven }},
 		"an object":           {func() { d.SeeObject("a") }, func(p *Page) { p.Subject, p.Collection = Collection, CollectionAt{View: OneObject, Object: "a"} }},
 		"some objects":        {func() { d.SeeObjectsOf(Choice{Kind: "a"}) }, func(p *Page) { p.Subject, p.Collection = Collection, CollectionAt{Choice: Choice{Kind: "a"}} }},
-		"a moment":            {func() { d.SeeMoment("a") }, func(p *Page) { p.Subject, p.Timeline = Timeline, TimelineAt{View: OneMoment, Moment: "a"} }},
-		"a story":             {func() { d.SeeStory("a", 2) }, func(p *Page) { p.Subject, p.Timeline = Timeline, TimelineAt{View: OneStory, Story: "a", Step: 2} }},
-		"a person":            {func() { d.SeePerson("a") }, func(p *Page) { p.Subject, p.People = People, PeopleAt{View: OnePerson, Person: "a"} }},
-		"a principle":         {func() { d.SeePrinciple("a") }, func(p *Page) { p.Subject, p.Science = Science, ScienceAt{View: OnePrinciple, Principle: "a"} }},
-		"an experiment":       {func() { d.SeeExperiment(ThePrism) }, func(p *Page) { p.Subject, p.Laboratory.View = Laboratory, ThePrism }},
+		"a moment": {func() { d.SeeMoment("a") }, func(p *Page) {
+			p.Subject, p.Timeline = Timeline, TimelineAt{View: OneMoment, TimesAt: atlas.TimesAt{Moment: "a"}}
+		}},
+		"a story":       {func() { d.SeeStory("a", 2) }, func(p *Page) { p.Subject, p.Timeline = Timeline, TimelineAt{View: OneStory, Story: "a", Step: 2} }},
+		"a person":      {func() { d.SeePerson("a") }, func(p *Page) { p.Subject, p.People = People, PeopleAt{View: OnePerson, Person: "a"} }},
+		"a principle":   {func() { d.SeePrinciple("a") }, func(p *Page) { p.Subject, p.Science = Science, ScienceAt{View: OnePrinciple, Principle: "a"} }},
+		"an experiment": {func() { d.SeeExperiment(ThePrism) }, func(p *Page) { p.Subject, p.Laboratory.View = Laboratory, ThePrism }},
 	} {
 		d = opened()
 		want := d.Page()
@@ -58,7 +62,7 @@ func TestWhatStaysWithAnotherPage(t *testing.T) {
 	theirs := KindsAt{Family: "F", Kind: "K", Mechanism: "M", Stage: 1, Beside: [MostBeside]string{"B"}, Place: 1}
 	other := Page{
 		Light: theirs, Displays: theirs, Collection: CollectionAt{Object: "O", Beside: [MostBeside]string{"B"}, Place: 1, Choice: Choice{Kind: "K"}}, Laboratory: first,
-		Spectrum: SpectrumAt{Marked: 1, Place: 2e6}, Lasers: LasersAt{Laser: "L"}, Timeline: TimelineAt{Moment: "M"}, People: PeopleAt{Person: "P"}, Science: ScienceAt{Principle: "P"}, Optics: OpticsAt{Part: "P"}, Detectors: DetectorsAt{Detector: "D"},
+		Spectrum: SpectrumAt{Marked: 1, Place: 2e6}, Lasers: LasersAt{Laser: "L"}, Timeline: TimelineAt{TimesAt: atlas.TimesAt{Moment: "M"}}, People: PeopleAt{Person: "P"}, Science: ScienceAt{Principle: "P"}, Optics: OpticsAt{Part: "P"}, Detectors: DetectorsAt{Detector: "D"},
 	}
 	for v, change := range map[KindsView]func(*KindsAt){
 		AllFamilies: func(*KindsAt) {}, OneFamily: func(at *KindsAt) { at.Family = "F" }, OneKind: func(at *KindsAt) { at.Kind = "K" }, OneMechanism: func(at *KindsAt) { at.Mechanism, at.Stage = "M", 1 },

@@ -6,6 +6,7 @@ import (
 	"slices"
 
 	"remarkablepro-common/domain/outlines"
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
@@ -73,20 +74,6 @@ func mapped(of []outlines.Point, at func(outlines.Point) [2]float64) (out points
 	return out
 }
 
-// crossings are where a level line crosses the rings, from the left.
-func crossings(rings []points, y float64) (out []float64) {
-	for _, ring := range rings {
-		for i, a := range ring {
-			b := ring[(i+1)%len(ring)]
-			if (a[1] > y) != (b[1] > y) {
-				out = append(out, a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]))
-			}
-		}
-	}
-	slices.Sort(out)
-	return out
-}
-
 // shaped fills a shape but for its holes and draws a line round it and round them.
 func shaped(c canvas.Canvas, of outlines.Shape, at func(outlines.Point) [2]float64, fill func(x, y float64) color.RGBA, edge float64) {
 	rings := []points{mapped(of.Outline, at)}
@@ -97,7 +84,7 @@ func shaped(c canvas.Canvas, of outlines.Shape, at func(outlines.Point) [2]float
 	level, across := math.NaN(), []float64(nil)
 	c.Paint(canvas.Bounds(rings[0]), func(x, y float64) (color.RGBA, bool) {
 		if y != level {
-			level, across = y, crossings(rings, y)
+			level, across = y, atlas.Crossings(rings, y)
 		}
 		left, _ := slices.BinarySearch(across, x)
 		return fill(x, y), left%2 == 1

@@ -49,7 +49,7 @@ func (d *Desk) TheStory() StoryPage {
 	s, m := d.story(), d.storyStep()
 	page := StoryPage{Name: s.Name, Step: d.page.Timeline.Step, Now: momentTold(m), Article: m.Article != ""}
 	for _, id := range s.Moments {
-		page.Steps = append(page.Steps, d.happenedAt(d.Moments.One(id)))
+		page.Steps = append(page.Steps, d.momentRow(d.Moments.One(id)))
 	}
 	if page.Now.Over == twoFigures { // its words give their dates
 		for i := range page.Now.Told {

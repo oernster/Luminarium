@@ -2,7 +2,6 @@ package application
 
 import (
 	"slices"
-	"strings"
 
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/application/credits"
@@ -45,7 +44,8 @@ func (t objectTopic) Credits() string {
 	case PickObject:
 		return "Names and dates: each museum's record." + creditedOnItsPage
 	}
-	return objectCredit(t.object())
+	o := t.object()
+	return credits.Object{Words: o.Words, Page: o.Page, Museum: o.Museum, Record: o.Record, Picture: o.Picture}.Credit()
 }
 
 // Lead goes from picking an object back to where that was asked for, from any other of these
@@ -237,38 +237,3 @@ func (d *Desk) storiesOf(some []*moments.Moment) (out []toldAt) {
 
 // FollowObject opens the page in place i of those the object showing leads to.
 func (d *Desk) FollowObject(i int) { d.objectWays(d.object())[i].See() }
-
-// Where a photograph stands that somebody shared with everyone, not a museum: how its page's
-// address starts and how a source of words from there does.
-const (
-	commons      = "Wikimedia Commons"
-	onCommons    = "https://commons.wikimedia.org/"
-	fromUploader = commons + ": "
-)
-
-// objectCredit names whoever gives an object's words, its record and its photograph with their
-// licences, each once (FR-003). Words from Commons are their uploader's.
-func objectCredit(o *collection.Object) string {
-	var of []credits.Share
-	if o.Words != nil {
-		who := o.Words.From.Name
-		if name, ok := strings.CutPrefix(who, fromUploader); ok {
-			who = credits.Maker(name) + ", " + commons
-		}
-		of = append(of, credits.Share{What: "words", From: who, Licence: o.Words.From.Licence})
-	}
-	shared := strings.HasPrefix(o.Page, onCommons)
-	record := credits.Share{What: "record", From: or(o.Museum, noMuseumKnown), Licence: o.Record}
-	if shared {
-		record.From = commons
-	}
-	of = append(of, record)
-	if p := o.Picture; p != nil {
-		who := credits.Maker(p.Maker)
-		if shared {
-			who += ", " + commons
-		}
-		of = append(of, credits.Share{What: "photograph", From: who, Licence: p.Licence})
-	}
-	return credits.Shared(of...)
-}

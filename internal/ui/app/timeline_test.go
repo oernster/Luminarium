@@ -5,6 +5,7 @@ import (
 
 	worded "remarkablepro-common/application/atlas"
 	"remarkablepro-common/domain/surface"
+	"remarkablepro-common/testkit/atlaskit"
 	"remarkablepro-common/ui/atlas"
 
 	"luminarium/internal/application"
@@ -35,7 +36,7 @@ func TestTimelineOpens(t *testing.T) {
 	r.Sees("front")
 }
 
-// FR-048: a line lists its own moments from their start; the lines stand for places or for events.
+// FR-048: a line lists its own moments; the lines stand for places or for events.
 func TestTheLinesOfTime(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Timeline)
@@ -43,12 +44,13 @@ func TestTheLinesOfTime(t *testing.T) {
 	r.Does(atlas.Turn, 1)
 	r.Sees("timeline: page 1")
 	r.Does(paint.ChooseLine, 1)
-	r.Sees("timeline: page 0 of 9 under 4")
+	r.Sees("timeline: page -1 of 9 under 4")
 	r.Does(paint.LayOut, paint.ByEvent)
-	r.Sees("timeline: page 0 of 110 under 12")
+	r.Sees("timeline: page -1 of 110 under 12")
 	r.Does(paint.LayOut, paint.ByPlace)
-	r.Sees("timeline: page 0 of 110 under 4")
-	r.Does(paint.OpenMoment, 0)
+	r.Sees("timeline: page -1 of 110 under 4")
+	one, _ := r.Places.Page.First(paint.OpenMoment)
+	r.Does(paint.OpenMoment, one)
 	r.Sees("moment: ")
 	r.Does(atlas.Go, atlas.NavFirst)
 	r.Sees("timeline: page -1")
@@ -77,4 +79,15 @@ func TestAStoryLeadsOn(t *testing.T) {
 	r.Sees("story: The light nobody sees 1")
 	r.Does(paint.OpenStoryName, 0)
 	r.Sees("person: william-herschel")
+}
+
+// FR-048: the list stays at the dates it was turned to when its lines change.
+func TestTheDatesStayWhenTheLinesChange(t *testing.T) {
+	t.Parallel()
+	const europe = 0
+	r := opened(t, application.Timeline)
+	r.DatesStay(paint.OpenMoment,
+		atlaskit.Retimed{Act: paint.LayOut, At: paint.ByEvent, All: true, Say: "110 under 12"}, atlaskit.Retimed{Act: paint.LayOut, At: paint.ByPlace, All: true, Say: "110 under 4"},
+		atlaskit.Retimed{Act: paint.ChooseLine, At: europe, Say: "timeline: "}, atlaskit.Retimed{Act: paint.ChooseLine, At: europe, All: true, Say: "110 under 4"},
+	)
 }

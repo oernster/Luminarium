@@ -221,7 +221,7 @@ func TestABookmarkOfNothing(t *testing.T) {
 		{Subject: Spectrum, Spectrum: SpectrumAt{View: far, Marked: far}}, {Subject: Spectrum, Spectrum: SpectrumAt{View: OneBand, Band: "none"}},
 		{Subject: Lasers, Lasers: LasersAt{View: far}}, {Subject: Lasers, Lasers: LasersAt{View: OneLaser, Laser: "none"}},
 		{Subject: Collection, Collection: CollectionAt{View: far}}, {Subject: Collection, Collection: CollectionAt{View: OneObject, Object: "none"}},
-		{Subject: Timeline, Timeline: TimelineAt{View: far, Sort: "dreamt"}}, {Subject: Timeline, Timeline: TimelineAt{View: OneMoment, Moment: "none"}}, {Subject: Timeline, Timeline: TimelineAt{View: OneStory, Story: "none", Step: 1}},
+		{Subject: Timeline, Timeline: TimelineAt{View: far, TimesAt: atlas.TimesAt{Sort: "dreamt"}}}, {Subject: Timeline, Timeline: TimelineAt{View: OneMoment, TimesAt: atlas.TimesAt{Moment: "none"}}}, {Subject: Timeline, Timeline: TimelineAt{View: OneStory, Story: "none", Step: 1}},
 		{Subject: People, People: PeopleAt{View: far}}, {Subject: People, People: PeopleAt{View: OnePerson, Person: "none"}},
 		{Subject: Science, Science: ScienceAt{View: far}}, {Subject: Science, Science: ScienceAt{View: OnePrinciple, Principle: "none"}},
 		{Subject: Laboratory, Laboratory: LaboratoryAt{View: far}},

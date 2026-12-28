@@ -240,7 +240,7 @@ func (d *Desk) ThePerson() PersonPage {
 		page.Disputed, page.Credit = NotSettled, []ToldBy{{Words: p.Disputed}}
 	}
 	for _, m := range d.Moments.With(p.ID) {
-		page.Moments = append(page.Moments, d.happenedAt(m))
+		page.Moments = append(page.Moments, d.momentRow(m))
 	}
 	return page
 }

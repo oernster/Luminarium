@@ -90,7 +90,7 @@ func (g *Geometry) timeline() {
 		Line: image.Rect(line.Min.X, y+10, line.Max.X, y+88),
 	}
 	y = t.stories(g, y+toLarger)
-	t.ByPlace.Cells, t.ByPlace.Two = nil, true
+	t.ByPlace.Cells, t.ByPlace.Two, t.ByPlace.Plain = nil, true, true
 	across := 2
 	if !g.Wide() {
 		across = 1
@@ -148,7 +148,7 @@ func (s *Story) place(g *Geometry) {
 		widePortrait, tallPortait = 150, 116
 	)
 	x, w := g.Across()
-	all := g.page(atlas.PageTop)
+	all := g.Page(atlas.PageTop)
 	*s = Story{Steps: all, Told: all, StepMost: most, StepLeast: least, InRows: true, Names: tallNames, Across: tallAcross, Portrait: tallPortait}
 	if g.Wide() {
 		*s = Story{Steps: rect(x, all.Min.Y, list, all.Dy()), Told: image.Rect(toldX, all.Min.Y, x+w, all.Max.Y), StepMost: wideMost, Names: wideNames, Across: wideAcross, Portrait: widePortrait}

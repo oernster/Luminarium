@@ -3,35 +3,27 @@
 package sources
 
 import (
-	"fmt"
-	"strings"
-
 	"remarkablepro-common/domain/cited"
 	"remarkablepro-common/domain/passage"
+	"remarkablepro-common/infrastructure/sources"
 
 	"luminarium/internal/domain/spectrum"
 	"luminarium/internal/infrastructure/packed"
 )
 
-// Told is some words with what they are of.
-type Told struct {
-	Of string
-	cited.Words
-}
-
 // Words are all the sentences built in, wherever they stand.
-func Words(all packed.All) (out []Told) {
+func Words(all packed.All) (out []sources.Told) {
 	add := func(of string, groups ...[]cited.Words) {
 		for _, g := range groups {
 			for _, w := range g {
-				out = append(out, Told{of, w})
+				out = append(out, sources.Told{Of: of, Words: w})
 			}
 		}
 	}
 	// A date of another source may have its address alone.
 	one := func(of string, w *cited.Words) {
 		if w != nil && len(w.Sentences) > 0 {
-			out = append(out, Told{of, *w})
+			out = append(out, sources.Told{Of: of, Words: *w})
 		}
 	}
 	for _, k := range all.Kinds.Kinds.All() {
@@ -98,14 +90,5 @@ func Words(all packed.All) (out []Told) {
 // Passages are the sentences built in, by what each is of: those of Wikipedia's articles, then
 // those of other pages.
 func Passages(all packed.All) (articles map[string]passage.Passage, pages map[string]cited.Words) {
-	articles, pages = map[string]passage.Passage{}, map[string]cited.Words{}
-	for i, w := range Words(all) {
-		key := fmt.Sprintf("%s (%d)", w.Of, i)
-		if title, ok := strings.CutPrefix(w.From.Name, cited.FromWiki); ok {
-			articles[key] = passage.Passage{Article: title, Revision: w.From.Revision, Sentences: w.Sentences}
-		} else {
-			pages[key] = w.Words
-		}
-	}
-	return articles, pages
+	return sources.Passages(Words(all))
 }

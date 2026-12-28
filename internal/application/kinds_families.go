@@ -6,6 +6,7 @@ import (
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/application/credits"
 	"remarkablepro-common/domain/keyed"
+	"remarkablepro-common/domain/text"
 
 	"luminarium/internal/domain/collection"
 	"luminarium/internal/domain/kinds"
@@ -129,7 +130,7 @@ func ownPhoto(k *kinds.Kind) *KindPhoto {
 	if k == nil || k.Picture == nil {
 		return nil
 	}
-	return &KindPhoto{Key: k.Photograph(), Notice: NotAPiece, Name: capital(k.Shows), Under: credits.Picture("Photograph", k.Picture)}
+	return &KindPhoto{Key: k.Photograph(), Notice: NotAPiece, Name: text.Capital(k.Shows), Under: credits.Picture("Photograph", k.Picture)}
 }
 
 // familyPhoto is that of a family's object, else of one of its kinds.

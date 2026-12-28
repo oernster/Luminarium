@@ -90,7 +90,7 @@ func TestTheCreditsNameEverySource(t *testing.T) {
 	text := Credits(all)
 	for _, want := range []string{
 		`| A candle | [A\|b.jpg](https://commons.wikimedia.org/wiki/File:A) | Somebody | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |`,
-		"| Loud |", "| Somebody | Public domain |", "| Lamp: one that is lit |", "- [Pen](" + wikiAt + ")\n", "- [Snell's law](", "| [ENERGY STAR](https://energystar.gov/) | Public domain |", "| [NASA](https://nasa.gov/) |", "| [US 2](", "| [BK7: SCHOTT](",
+		"| Loud |", "| Somebody | Public domain, cropped |", "| Lamp: one that is lit |", "- [Pen](" + wikiAt + ")\n", "- [Snell's law](", "| [ENERGY STAR](https://energystar.gov/) | Public domain |", "| [NASA](https://nasa.gov/) |", "| [US 2](", "| [BK7: SCHOTT](",
 	} {
 		if !strings.Contains(text, want) {
 			t.Errorf("the credits lack %q", want)

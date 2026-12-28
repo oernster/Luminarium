@@ -129,9 +129,7 @@ go run ./cmd/packluminarium -only photographs
 
 It counts what is left for an eye to read: some museums' pages answer no program.
 
-A photograph that cannot be had stops it. While they are still being fetched, `-lacking` names each
-one missing in `build\lacking.txt` and goes on without it; the tests then let those alone pass. Never
-release from such a copy: run it once more without `-lacking`, which takes that file away.
+A photograph that cannot be had stops it.
 
 The files of `geometry` hold every stage of a mechanism. No command makes them; the tests hold them
 to their rules.

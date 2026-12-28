@@ -5,8 +5,9 @@ agree. [NOTICE.md](NOTICE.md) says what each licence covers.
 
 ## Photographs
 
-Each is made smaller and is otherwise unchanged. Each is linked to the page that publishes it and to
-its licence. A picture in the public domain has no licence to link: its page says why it is free.
+Each is made smaller and is otherwise unchanged; one marked "cropped" shows a part of the picture
+alone. Each is linked to the page that publishes it and to its licence. A picture in the public
+domain has no licence to link: its page says why it is free.
 What is not listed has no photograph here.
 
 | What | Picture | Maker | Licence |
@@ -264,7 +265,7 @@ What is not listed has no photograph here.
 | Humphry Davy | [Sir Humphry Davy, Bt by Thomas Phillips.jpg](https://commons.wikimedia.org/wiki/File:Sir_Humphry_Davy,_Bt_by_Thomas_Phillips.jpg) | Thomas Phillips | Public domain |
 | Michael Faraday | [M Faraday Th Phillips oil 1842.jpg](https://commons.wikimedia.org/wiki/File:M_Faraday_Th_Phillips_oil_1842.jpg) | Thomas Phillips | Public domain |
 | Warren De la Rue | [Portrait of Warren de la Rue Wellcome L0018919.jpg](https://commons.wikimedia.org/wiki/File:Portrait_of_Warren_de_la_Rue_Wellcome_L0018919.jpg) | Ernest Edwards, by the keywords on the page | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Joseph Swan | [Joseph Wilson Swan (HeidICON 33578).jpg](https://commons.wikimedia.org/wiki/File:Joseph_Wilson_Swan_(HeidICON_33578).jpg) | Universitätsbibliothek Heidelberg | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Joseph Swan | [Joseph Wilson Swan (HeidICON 33578).jpg](https://commons.wikimedia.org/wiki/File:Joseph_Wilson_Swan_(HeidICON_33578).jpg) | Universitätsbibliothek Heidelberg | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped |
 | James Clerk Maxwell | [James-Clerk-Maxwell-1831-1879.jpg](https://commons.wikimedia.org/wiki/File:James-Clerk-Maxwell-1831-1879.jpg) | not known | Public domain |
 | Wilhelm Röntgen | [Wilhelm Conrad Röntgen (1888-1900), 88374 p.jpg](https://commons.wikimedia.org/wiki/File:Wilhelm_Conrad_R%C3%B6ntgen_(1888-1900),_88374_p.jpg) | Erwin Hanfstaengl | Public domain |
 | Thomas Edison | [Thomas Edison2-crop.jpg](https://commons.wikimedia.org/wiki/File:Thomas_Edison2-crop.jpg) | Louis Bachrach; restored by Michel Vuijlsteke | Public domain |

@@ -41,14 +41,10 @@ const (
 // magnified and the ways to the stories; twelve lines by event leave no room for those.
 func (p *Painter) Timeline(h worded.Head, of application.TimelinePage, page int) atlas.Drawn {
 	s := p.head(h)
-	at := s.g.Timeline.ByPlace
-	if of.ByEvent {
-		at = s.g.Timeline.ByEvent
-	}
+	at := p.times(of)
 	place := s.Times(at, of.Times, page, ChooseLine, OpenMoment)
 	s.yearsNamed(at, of)
 	if !of.ByEvent {
-		s.standsTwice(at, of, place)
 		s.larger(of.Rows[place.From:place.To])
 		for i := range of.Rows[place.From:place.To] {
 			c := at.Cells[i]
@@ -60,6 +56,19 @@ func (p *Painter) Timeline(h worded.Head, of application.TimelinePage, page int)
 	return s.Finish(h)
 }
 
+// times is where the lines of time and the list of a page sit.
+func (p *Painter) times(of application.TimelinePage) atlas.Times {
+	if of.ByEvent {
+		return p.g.Timeline.ByEvent
+	}
+	return p.g.Timeline.ByPlace
+}
+
+// FirstListed is the place among all the moments of the first on a page of the list.
+func (p *Painter) FirstListed(of application.TimelinePage, page int) int {
+	return p.times(of).FirstOn(of.Times, page)
+}
+
 // yearsNamed writes the round years of the last pace, which has most of the line.
 func (s *sheet) yearsNamed(at atlas.Times, of application.TimelinePage) {
 	const every, air, up = 50, 150, 14 // air is what the last year needs at the end
@@ -67,17 +76,6 @@ func (s *sheet) yearsNamed(at atlas.Times, of application.TimelinePage) {
 	x := func(year int) int { return box.Min.X + int(of.Pace.At(year)*float64(box.Dx())) }
 	for v := last.From + every; v < last.To && x(v)+air < box.Max.X; v += every {
 		s.Label(strconv.Itoa(v), image.Pt(x(v), box.Min.Y-up), every+every, atlas.LeastPx, canvas.SansBold, canvas.Middle)
-	}
-}
-
-// standsTwice marks a moment of two parts of the world on the second line too.
-func (s *sheet) standsTwice(at atlas.Times, of application.TimelinePage, place atlas.Place) {
-	const round = 13 // as on the first
-	for i := place.From; i < place.To; i++ {
-		if on := of.Second[i]; on >= 0 {
-			r := at.Rows[on]
-			s.Disced(at.Line, of.Pace, of.Rows[i].Year, r.Min.Y+r.Dy()/2, round)
-		}
 	}
 }
 

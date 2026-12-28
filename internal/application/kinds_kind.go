@@ -6,6 +6,7 @@ import (
 
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/domain/cited"
+	"remarkablepro-common/domain/text"
 
 	"luminarium/internal/domain/kinds"
 	"luminarium/internal/domain/moments"
@@ -99,7 +100,7 @@ func (d *Desk) kindFigures(k *kinds.Kind) (out []KindFigure) {
 	})
 	switch {
 	case !efficacy && !unseen:
-		return append(out, KindFigure{capital(science.Efficacy), NotKnown, noneGiven})
+		return append(out, KindFigure{text.Capital(science.Efficacy), NotKnown, noneGiven})
 	case len(out) == 0:
 		return []KindFigure{{theFigure, NotKnown, noneGiven}}
 	}
@@ -164,7 +165,7 @@ func figured(of []*science.Figure, kind string) KindFigure {
 	if f.Count > 0 {
 		terms = append(terms, atlas.Count(f.Count)+" counted")
 	}
-	return KindFigure{capital(f.Quantity), value, strings.Join(terms, "; ")}
+	return KindFigure{text.Capital(f.Quantity), value, strings.Join(terms, "; ")}
 }
 
 // withUnit is a value as printed with its unit, which some have within.
@@ -177,8 +178,6 @@ func withUnit(f *science.Figure) string {
 	}
 	return f.Value + " " + f.Unit
 }
-
-func capital(words string) string { return strings.ToUpper(words[:1]) + words[1:] }
 
 // kindWays are the pages a kind leads to: one of each sort, then the rest of them (FR-021).
 func (d *Desk) kindWays(k *kinds.Kind) atlas.Ways {

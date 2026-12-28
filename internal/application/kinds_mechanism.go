@@ -7,6 +7,7 @@ import (
 
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/domain/cited"
+	"remarkablepro-common/domain/text"
 
 	"luminarium/internal/domain/kinds"
 	"luminarium/internal/domain/mechanisms"
@@ -48,7 +49,7 @@ func (d *Desk) TheMechanism() MechanismPage {
 	of.Stage = d.page.kindsAt(d.branch()).Stage
 	of.Drawn, of.Title = &all[of.Stage], "The "+or(fewWords[len(all)], atlas.Count(len(all)))+" stages"
 	for _, s := range all {
-		of.Stages = append(of.Stages, capital(s.Name))
+		of.Stages = append(of.Stages, text.Capital(s.Name))
 	}
 	for _, s := range m.At(of.Stage + 1) {
 		of.Said = append(of.Said, s.Words.Sentences...)

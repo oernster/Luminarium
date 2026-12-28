@@ -3,10 +3,7 @@ package packed
 import (
 	"encoding/hex"
 	"errors"
-	"io/fs"
-	"os"
 	"slices"
-	"strings"
 	"testing"
 	"testing/fstest"
 
@@ -42,11 +39,7 @@ func TestWhatIsBuiltIn(t *testing.T) {
 			t.Errorf("%d %s, not %d", c.got, what, c.want)
 		}
 	}
-	waits := lacking(t)
 	photographed := func(key string, there bool) {
-		if waits[key] {
-			return
-		}
 		for _, small := range []bool{true, false} {
 			if _, err := Picture(key, small); there && err != nil {
 				t.Errorf("%s: %v", key, err)
@@ -65,25 +58,6 @@ func TestWhatIsBuiltIn(t *testing.T) {
 	if _, err := Picture("none", true); err == nil {
 		t.Error("a photograph of nothing")
 	}
-}
-
-// lacking are the photographs that a working copy still waits for, as packluminarium -lacking names
-// them in a folder no repository holds; there are none in a clone.
-func lacking(t *testing.T) map[string]bool {
-	t.Helper()
-	named, err := os.ReadFile("../../../build/lacking.txt")
-	if errors.Is(err, fs.ErrNotExist) {
-		return nil
-	}
-	if err != nil {
-		t.Fatal(err)
-	}
-	out := map[string]bool{}
-	for _, key := range strings.Fields(string(named)) {
-		out[key] = true
-	}
-	t.Logf("%d photographs are still waited for", len(out))
-	return out
 }
 
 // folder is a whole set of empty lists with one file in the place of its own.

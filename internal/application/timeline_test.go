@@ -77,8 +77,8 @@ func TestChoosingALine(t *testing.T) {
 	d.LayOut(false)
 	same(t, "nothing chosen is left", d.Page().Timeline.Sort, "")
 	second := 0
-	for i, r := range d.TheTimeline().Rows {
-		if on := d.TheTimeline().Second[i]; on >= 0 {
+	for _, r := range d.TheTimeline().Rows {
+		for _, on := range r.Others {
 			second++
 			same(t, r.Label+" stands on another line too", on != r.Line, true)
 		}
@@ -90,9 +90,9 @@ func TestChoosingALine(t *testing.T) {
 func TestATimelineKept(t *testing.T) {
 	t.Parallel()
 	for _, c := range []struct{ kept, want TimelineAt }{
-		{TimelineAt{Region: "Asia", Sort: "sale"}, TimelineAt{Region: "Asia"}},
-		{TimelineAt{Region: "Asia", Sort: "sale", ByEvent: true}, TimelineAt{Sort: "sale", ByEvent: true}},
-		{TimelineAt{Region: "Atlantis"}, TimelineAt{}},
+		{TimelineAt{TimesAt: atlas.TimesAt{Region: "Asia", Sort: "sale"}}, TimelineAt{TimesAt: atlas.TimesAt{Region: "Asia"}}},
+		{TimelineAt{TimesAt: atlas.TimesAt{Region: "Asia", Sort: "sale", ByEvent: true}}, TimelineAt{TimesAt: atlas.TimesAt{Sort: "sale", ByEvent: true}}},
+		{TimelineAt{TimesAt: atlas.TimesAt{Region: "Atlantis"}}, TimelineAt{}},
 		{TimelineAt{View: OneStory, Story: "displays", Step: 99}, TimelineAt{View: OneStory, Story: "displays"}},
 	} {
 		d := opened(Page{Subject: Timeline, Timeline: c.kept})

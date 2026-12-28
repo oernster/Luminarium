@@ -9,6 +9,7 @@ import (
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/application/credits"
 	"remarkablepro-common/domain/cited"
+	"remarkablepro-common/domain/text"
 
 	"luminarium/internal/domain/collection"
 	"luminarium/internal/domain/moments"
@@ -158,7 +159,7 @@ func recordInWords(r *moments.Record) string {
 		return ""
 	}
 	parts := []string{r.Number, strings.TrimSuffix(r.Title, "."), r.Date}
-	return lineCalled(r.Kind) + ": " + strings.Join(slices.DeleteFunc(parts, func(s string) bool { return s == "" }), ", ") + "."
+	return text.Capital(r.Kind) + ": " + strings.Join(slices.DeleteFunc(parts, func(s string) bool { return s == "" }), ", ") + "."
 }
 
 // momentLikeness is the portrait of the first person of a moment that one is held of, else the

@@ -37,7 +37,7 @@ func (g *Geometry) people() {
 		narrow, narrowTall         = 320, 432
 		left, aside, row, least    = 1250, 36, 78, 60
 	)
-	all := g.page(atlas.PageTop)
+	all := g.Page(atlas.PageTop)
 	all.Max.Y += over
 	x, w := g.Across()
 	p := People{All: all, Apart: apart, HouseRow: wideHouse, Portrait: widePortrait}

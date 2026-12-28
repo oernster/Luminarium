@@ -2,7 +2,8 @@ package application
 
 import (
 	"strconv"
-	"strings"
+
+	"remarkablepro-common/domain/text"
 
 	"luminarium/internal/domain/laboratory"
 	"luminarium/internal/domain/spectrum"
@@ -82,7 +83,7 @@ func (d *Desk) ledPage(of *LaboratoryPage) {
 	led := d.gapped(d.in(KnobGap), laboratory.GapHundredths.In(laboratory.GapHundredths.Most))
 	part, name := partOf(led.At, led.Hue), "none"
 	led.GapSays, led.Says = d.read(KnobGap), five(inNanometres(led.At))+" nm"
-	led.Sees = strings.ToUpper(part[:1]) + part[1:] + ": the eye sees no colour."
+	led.Sees = text.Capital(part) + ": the eye sees no colour."
 	if led.Hue != nil {
 		name = led.Hue.Name
 		led.Sees = "The eye sees " + name + "."

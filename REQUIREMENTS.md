@@ -425,7 +425,8 @@ Acceptance: a test finds the four names and the company; a person reads the stor
 **FR-048 Parts of the world side by side** (Must)
 Luminarium shall draw above the list one line of time for each part of the world with a mark for
 each moment, so that what happened at once in two places stands one above the other. The scale of
-the line is written on it.
+the line is written on it. The dates showing stay when the
+lines change. Marks with no room beside one another shall be drawn as one with their number.
 Acceptance: a tap on a line chooses that part of the world.
 
 **FR-049 One moment** (Must)
@@ -631,9 +632,6 @@ Acceptance: a kind with no figure shows "not known".
 
 | ID | Requirement | Measured by |
 |---|---|---|
-| FR-096 | `application`: `TestTheColourOfAnLED`, `TestTheGapsOfRealMaterials`; `domain/laboratory`: `TestTheLightOfABandGap`; `ui/app`: `TestTheExperimentsAnswerTaps`; `tests/fit`: `TestEveryStepOfTheExperimentsFits` |
-| FR-097 | `application`: `TestEveryResonatorHasItsScale`, `TestTheModesOfAResonator`; `domain/laboratory`: `TestTheModesOfAResonator`; `tests/fit`: `TestTheLimitsOfTheExperimentsFit` |
-| FR-098 | `application`: `TestEveryFigureHasItsConditions`, `TestKindsSideBySide`, `TestKindsSideBySideKept`, `TestTheFirstKindIsAskedFor`; `ui/app`: `TestComparingKinds`, `TestTheFirstKindIsPicked`; `tests/fit`: `TestKindsSideBySideFit`, `TestPickKindsFits` |
 | NFR-SPEED-001 | From a tap to the frame handed to AppLoad takes at most 2 seconds on every page; the panel's own redraw is not counted | A timing run on the tablet |
 | NFR-START-001 | A page shows within 5 seconds of launch | Stopwatch on the tablet |
 | NFR-ACCURATE-001 | Every built-in value equals its source's, digit for digit, unit conversions aside | Making the data again, which must give the same files |
@@ -789,7 +787,7 @@ None. Q-1, how much the sources give and which museums they come from, is answer
 | FR-045 | `application`: `TestTheMoments`, `TestTheWaysFromOneToAnother`, `TestTheYearsMagnified`; `infrastructure/packed`: `TestWhatIsBuiltIn`, `TestWhateverHasAPageIsToldOf`; `tests/fit`: `TestTimelineFits` |
 | FR-046 | `application`: `TestTheStories`; `domain/moments`: `TestTheMoments`; `infrastructure/packed`: `TestTheMoments`; `ui/app`: `TestAStoryLeadsOn`; `tests/fit`: `TestEveryStoryFits` |
 | FR-047 | `application`: `TestTheElectricLampHasFourNames`; `ui/app`: `TestAStoryLeadsOn`; `tests/fit`: `TestEveryCardHasItsPicture`, `TestEveryStoryFits` |
-| FR-048 | `application`: `TestATimelineKept`, `TestChoosingALine`; `domain/moments`: `TestTheMoments`; `infrastructure/packed`: `TestTheMoments`; `ui/app`: `TestTheLinesOfTime`; `tests/fit`: `TestTimelineFits` |
+| FR-048 | `application`: `TestATimelineKept`, `TestChoosingALine`; `domain/moments`: `TestTheMoments`; `infrastructure/packed`: `TestTheMoments`; `ui/app`: `TestTheDatesStayWhenTheLinesChange`, `TestTheLinesOfTime`; `tests/fit`: `TestTimelineFits` |
 | FR-049 | `application`: `TestAMomentsPage`; `domain/moments`: `TestTheMoments`; `ui/app`: `TestAStoryLeadsOn`; `tests/fit`: `TestEveryMomentFits`, `TestNoPictureBoxIsEmpty` |
 | FR-050 | `application`: `TestTwoDates`; `infrastructure/packed`: `TestTheMoments`; `tests/fit`: `TestEveryMomentFits` |
 | FR-051 | `application`: `TestTheMoments`; `infrastructure/packed`: `TestTheMoments`; `tests/fit`: `TestEveryMomentFits` |

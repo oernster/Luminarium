@@ -9,6 +9,7 @@ import (
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/application/credits"
 	"remarkablepro-common/domain/cited"
+	"remarkablepro-common/domain/text"
 
 	"luminarium/internal/domain/kinds"
 	"luminarium/internal/domain/lasers"
@@ -137,7 +138,7 @@ func (d *Desk) laserPage(f *lasers.Family) LaserPage {
 		of.Facts[1].Label = "Frequency"
 	}
 	for _, e := range f.Firsts {
-		of.Firsts = append(of.Firsts, atlas.Plain(strings.ToUpper(e.What[:1])+e.What[1:], e.Year))
+		of.Firsts = append(of.Firsts, atlas.Plain(text.Capital(e.What), e.Year))
 	}
 	of.Passages = []LaserPassage{{"Driven", d.laserDriven(f, laserPicked(all, says.drives))}, {"Served", or(strings.Join(laserPicked(all, says.serves), " "), NotKnown)}}
 	of.Harm = strings.Join(append([]string{f.Harm()}, laserLimits(d.laserTalk(lasers.Safety))...), " ")

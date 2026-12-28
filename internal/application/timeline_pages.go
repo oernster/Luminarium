@@ -1,12 +1,9 @@
 package application
 
 import (
-	"slices"
-	"strings"
-	"unicode/utf8"
-
 	"remarkablepro-common/application/atlas"
 	"remarkablepro-common/domain/dates"
+	"remarkablepro-common/domain/text"
 
 	"luminarium/internal/domain/moments"
 )
@@ -16,60 +13,31 @@ var timelinePace = dates.Pace{
 	{From: 1000, To: 1600, Step: 100, Share: 14}, {From: 1600, To: 1800, Step: 50, Share: 14}, {From: 1800, To: 2020, Step: 10, Share: 72},
 }
 
-// lineCalled is the name of a line of time as a heading has it.
-func lineCalled(name string) string {
-	_, n := utf8.DecodeRuneInString(name)
-	return strings.ToUpper(name[:n]) + name[n:]
-}
-
 // TimelinePage is the moments in their order under their lines of time (FR-045, FR-048), each line
-// for a part of the world, else for a sort of event where ByEvent says so. Second is the line that
-// a row stands on beside its first one, below 0 for none. Stories are the names of those there are.
+// for a part of the world, else for a sort of event where ByEvent says so. Stories are the names of those there are.
 type TimelinePage struct {
 	atlas.Times
-	Second  []int
 	ByEvent bool
 	Stories []string
 }
 
 // TheTimeline is that page.
 func (d *Desk) TheTimeline() TimelinePage {
-	at := d.page.Timeline
-	var years []int
-	for _, m := range d.Moments.All() {
-		years = append(years, m.Year)
-	}
-	page := TimelinePage{Times: atlas.Times{Pace: timelinePace.Holding(years)}, ByEvent: at.ByEvent}
-	for _, name := range at.lines() {
-		l := atlas.TimeLine{Name: lineCalled(name), On: name == at.chosen()}
-		for _, m := range d.onLine(name) {
-			l.Years = append(l.Years, m.Year)
-		}
-		page.Lines = append(page.Lines, l)
-	}
-	for i, m := range d.momentsChosen() {
-		if m.ID == at.Moment {
-			page.Chosen = i
-		}
-		second := -1
-		if on := at.linesOf(m); len(on) > 1 {
-			second = slices.Index(at.lines(), on[1])
-		}
-		page.Rows, page.Second = append(page.Rows, d.happenedAt(m)), append(page.Second, second)
-	}
+	at := d.page.Timeline.TimesAt
+	page := TimelinePage{Times: d.past().Times(at, timelinePace, text.Capital, momentListed), ByEvent: at.ByEvent}
 	for _, s := range d.Moments.Stories.All() {
 		page.Stories = append(page.Stories, s.Name)
 	}
 	return page
 }
 
-// happenedAt is a moment as a list has it.
-func (d *Desk) happenedAt(m *moments.Moment) atlas.Happened {
-	at := d.page.Timeline
-	return atlas.Happened{
-		At: d.Moments.Place(m.ID), Line: slices.Index(at.lines(), at.linesOf(m)[0]), Year: m.Year,
-		Date: or(m.Date, NotKnown), Sort: m.Sort, Label: m.Label, Place: or(m.Place, noPlaceKnown),
-	}
+// momentRow is a moment as a list has it, momentListed what that says of it.
+func (d *Desk) momentRow(m *moments.Moment) atlas.Happened {
+	return d.past().Row(d.page.Timeline.TimesAt, m, momentListed)
+}
+
+func momentListed(m *moments.Moment) atlas.Happened {
+	return atlas.Happened{Year: m.Year, Date: or(m.Date, NotKnown), Sort: m.Sort, Label: m.Label, Place: or(m.Place, noPlaceKnown)}
 }
 
 // noPlaceKnown stands for where a moment was where no source tells.
