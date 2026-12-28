@@ -83,9 +83,9 @@ func (s *sheet) criticalAngles(of *application.ReflectionPage, bar image.Rectang
 // glassFilled fills a box as glass: its colour with the dashes that tell it from what has none.
 func (s *sheet) glassFilled(r image.Rectangle) {
 	const grain = 1.4
-	dashed := marks["dashes"]
+	dashed := atlas.Inked("dashes", grain)
 	s.Paint(r, func(x, y float64) (color.RGBA, bool) {
-		if dashed(math.Mod(x, square*grain)/grain, math.Mod(y, square*grain)/grain) {
+		if dashed(x, y) {
 			return theme.Blue, true
 		}
 		return theme.Glass, true

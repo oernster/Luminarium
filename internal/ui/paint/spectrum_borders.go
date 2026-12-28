@@ -136,8 +136,9 @@ func (c bandColumn) markedEach(of *application.BordersPage, r image.Rectangle) (
 
 // bandHatched draws the stretch in which sources differ.
 func (s *sheet) bandHatched(r image.Rectangle) {
+	inked := atlas.Inked("up", 1)
 	s.Paint(r, func(x, y float64) (color.RGBA, bool) {
-		return theme.Rule, up(math.Mod(x, square), math.Mod(y, square))
+		return theme.Rule, inked(x, y)
 	})
 }
 

@@ -5,6 +5,7 @@ import (
 	"image/color"
 	"math"
 
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
@@ -19,7 +20,7 @@ type points = [][2]float64
 const hundred = 100
 
 // closed is a line that comes back to where it starts.
-func closed(of points) points { return append(of[:len(of):len(of)], of[0]) }
+func closed(of points) points { return atlas.Closed(of) }
 
 // framed is a line round a box, along its edge; what is in it stays.
 func framed(c canvas.Canvas, r image.Rectangle, width float64) {
@@ -34,17 +35,12 @@ func edged(c canvas.Canvas, of points, fill color.Color, width float64) {
 }
 
 // along is the way from a to b: its direction and how long it is.
-func along(a, b [2]float64) (cos, sin, long float64) {
-	long = math.Hypot(b[0]-a[0], b[1]-a[1])
-	return (b[0] - a[0]) / long, (b[1] - a[1]) / long, long
-}
+func along(a, b [2]float64) (cos, sin, long float64) { return atlas.Along(a, b) }
 
 // headed is the head of an arrow whose point is at b, so long and broad times that to each side;
 // base is where its line ends.
 func headed(a, b [2]float64, long, broad float64) (head points, base [2]float64) {
-	cos, sin, _ := along(a, b)
-	base = [2]float64{b[0] - long*cos, b[1] - long*sin}
-	return points{b, {base[0] - long*broad*sin, base[1] + long*broad*cos}, {base[0] + long*broad*sin, base[1] - long*broad*cos}}, base
+	return atlas.Tipped(a, b, long, broad)
 }
 
 // pointed is a line with a head at its end.
@@ -56,15 +52,8 @@ func pointed(c canvas.Canvas, a, b [2]float64, width, head float64, col color.Co
 }
 
 // waving is the way from a to b as a wave of so many turns that swings so far to each side.
-func waving(a, b [2]float64, swing float64, turns int) (out points) {
-	const each = 14 // points to a turn
-	cos, sin, long := along(a, b)
-	for i := range turns*each + 1 {
-		gone := float64(i) / float64(turns*each)
-		off := swing * math.Sin(2*math.Pi*float64(turns)*gone)
-		out = append(out, [2]float64{a[0] + cos*long*gone - sin*off, a[1] + sin*long*gone + cos*off})
-	}
-	return out
+func waving(a, b [2]float64, swing float64, turns int) points {
+	return atlas.Waving(a, b, swing, turns)
 }
 
 // photon draws light on its way: a wave with the head of an arrow.

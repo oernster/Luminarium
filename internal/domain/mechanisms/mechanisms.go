@@ -6,8 +6,8 @@ import (
 	"slices"
 
 	"remarkablepro-common/domain/cited"
+	"remarkablepro-common/domain/cutaway"
 	"remarkablepro-common/domain/keyed"
-	"remarkablepro-common/domain/outlines"
 )
 
 // Part is one of a mechanism's with what it does.
@@ -45,82 +45,32 @@ func (m *Mechanism) At(stage int) (out []Step) {
 	return out
 }
 
-// Pattern is what tells a surface apart without its colour (NFR-004); Style how a line is drawn.
+// The parts of a drawing are the shared ones.
 type (
-	Pattern string
-	Style   string
+	Pattern = cutaway.Pattern
+	Style   = cutaway.Style
+	Surface = cutaway.Surface
+	Line    = cutaway.Line
+	Label   = cutaway.Label
+	Stage   = cutaway.Stage
 )
 
 // Patterns and Styles are all that the drawings use.
 var (
-	Patterns = []Pattern{"plain", "up", "down", "cross", "level", "upright", "grid", "dots", "dashes", "waves", "wide_up", "checks"}
+	Patterns = cutaway.Patterns
 	Styles   = []Style{Wire, Thin, Light, Hidden, Charge, Current}
 )
 
 // The styles: a wire or an edge, a help line, light on its way, light that nobody sees, a charge
 // that moves and a current.
 const (
-	Wire    Style = "wire"
-	Thin    Style = "thin"
+	Wire          = cutaway.Wire
+	Thin          = cutaway.Thin
 	Light   Style = "light"
 	Hidden  Style = "hidden"
 	Charge  Style = "charge"
 	Current Style = "current"
 )
-
-// Moves says that a line of the style ends in an arrow.
-func (s Style) Moves() bool { return s != Wire && s != Thin }
-
-// Surface is a part as it is drawn at one stage. Its colour is six hexadecimal digits.
-type Surface struct {
-	Name, Colour string
-	Pattern      Pattern
-	Shapes       []outlines.Shape
-}
-
-// Line goes along its points.
-type Line struct {
-	Name, Colour string
-	Style        Style
-	Points       []outlines.Point
-}
-
-// Label is what stands at one side of a drawing with a line to a place on it.
-type Label struct {
-	Words string
-	Right bool
-	To    outlines.Point
-}
-
-// Stage is one of the drawings of a mechanism: across to the right and down, in its own units.
-type Stage struct {
-	Name     string
-	Surfaces []Surface
-	Lines    []Line
-	Labels   []Label
-}
-
-// Box is the room that the surfaces and the lines take: left, top, right and foot.
-func (s Stage) Box() (box [4]float64) {
-	first := true
-	take := func(points []outlines.Point) {
-		for _, p := range points {
-			if first {
-				box, first = [4]float64{p[0], p[1], p[0], p[1]}, false
-			}
-			box = [4]float64{min(box[0], p[0]), min(box[1], p[1]), max(box[2], p[0]), max(box[3], p[1])}
-		}
-	}
-	for _, v := range s.Surfaces {
-		for _, g := range v.Shapes {
-			take(g.Outline)
-		}
-	}
-	for _, l := range s.Lines {
-		take(l.Points)
-	}
-	return box
-}
 
 // List is the mechanisms with their drawings, each by the ID of its own.
 type List struct {

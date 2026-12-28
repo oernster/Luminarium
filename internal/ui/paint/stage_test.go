@@ -4,6 +4,7 @@ import (
 	"image"
 	"testing"
 
+	"remarkablepro-common/ui/atlas"
 	"remarkablepro-common/ui/canvas"
 	"remarkablepro-common/ui/screens"
 
@@ -73,8 +74,8 @@ func TestEveryPatternIsItsOwn(t *testing.T) {
 	seen := map[string]mechanisms.Pattern{}
 	for _, of := range mechanisms.Patterns {
 		fill, looks := patterned("ffff00", of, 1), ""
-		for y := range square {
-			for x := range square {
+		for y := range atlas.PatternSquare {
+			for x := range atlas.PatternSquare {
 				looks += map[bool]string{true: "#", false: "."}[fill(float64(x)+.5, float64(y)+.5) == theme.Black]
 			}
 		}
@@ -84,7 +85,7 @@ func TestEveryPatternIsItsOwn(t *testing.T) {
 		seen[looks] = of
 	}
 	for _, of := range mechanisms.Styles {
-		if as := styles[of]; as.width == 0 || of.Moves() != (as.casing > 0) {
+		if as := styles[of]; as.Width == 0 || of.Moves() != (as.Casing > 0) {
 			t.Errorf("%s is drawn as %+v", of, as)
 		}
 	}
