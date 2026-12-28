@@ -269,3 +269,15 @@ func TestAboutTheMoments(t *testing.T) {
 	d.Look(d.Find("ammonia maser").Rows[0].At)
 	same(t, "something of its name", strings.Contains(strings.ToLower(d.Head().Title), "ammonia maser"), true)
 }
+
+// FR-048: when the lines change, the list stays at the moment it was at.
+func TestTheListStaysWhereItWas(t *testing.T) {
+	t.Parallel()
+	d := opened()
+	d.Show(Timeline)
+	last := len(d.Moments.All()) - 1
+	d.StayAt(last)
+	d.LayOut(true)
+	page := d.TheTimeline()
+	same(t, "the last moment is still the one listed", page.Rows[page.Chosen].At, last)
+}
