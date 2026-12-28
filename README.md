@@ -1,10 +1,9 @@
 # Luminarium
 
-![The front page in landscape: the object of the day beside the eleven subjects](cmd/screenshot/testdata/luminarium-front-landscape.png)
+![The front page in landscape: the object of the day beside the eleven subjects](docs/luminarium-front-landscape.png)
 
 *The app's own screens, drawn by `cmd/screenshot`. Held the other way round, the
-tablet shows the [portrait page](cmd/screenshot/testdata/luminarium-front-portrait.png).
-Grey boxes stand where the app shows photographs.*
+tablet shows the [portrait page](docs/luminarium-front-portrait.png).*
 
 A gallery of light for the reMarkable Paper Pro: how it is made, from the oil lamp to the laser, with
 how displays make their pictures. Its words, records and photographs are built in, so they need no network.
