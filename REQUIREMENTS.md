@@ -32,7 +32,7 @@ Won't this time:
 
 - Newer data by download: newer data comes with a new version of the app.
 - A list of what was read lately: Bookmarks serve that.
-- Links to InkMatter, InkGem or Chronarium: none of them has to be there.
+- Links to Chronarium, InkGem or InkMatter: none of them has to be there.
 
 Out of scope (decided, not deferred):
 
@@ -85,8 +85,8 @@ Out of scope (decided, not deferred):
 
 ### 2.1 Product perspective
 
-An AppLoad application beside InkBoard, Inkquirer, CurioVault, InkEpoch, WildFolio, InkCosmos,
-InkMatter, InkGem, InkFromage, Chronarium and Scribarium, sharing their code through the
+An AppLoad application beside Chronarium, CurioVault, InkBoard, InkCosmos, InkEpoch, InkFromage,
+InkGem, InkMatter, Inkquirer, Scribarium and WildFolio, sharing their code through the
 `reMarkablePro-common` module.
 
 ### 2.2 User classes
