@@ -56,7 +56,7 @@ func TestTheSubjects(t *testing.T) {
 		same(t, "its title", d.Head().Title, title)
 		said = append(said, s.String()+": "+of.Under[i])
 	}
-	same(t, "the tiles", strings.Join(said, "; "), "Light sources: 59 kinds; Displays: 39 kinds; Spectrum: 8 bands; Optics: 24 components; Detectors: 20 kinds; Masers and lasers: 18 families; Collection: 207 objects; Timeline: 110 moments; People: 45 lives, 10 institutions; Science: 50 principles; Laboratory: 9 experiments")
+	same(t, "the tiles", strings.Join(said, "; "), "Light sources: 59 kinds; Displays: 39 kinds; Spectrum: 8 bands; Optics: 24 components; Detectors: 20 kinds; Masers and lasers: 18 families; Collection: 207 objects; Timeline: 110 moments; People: 45 lives, 10 institutions; Science: 50 principles; Laboratory: 11 experiments")
 }
 
 // FR-009: every start shows the front page; the first has the settings every experiment starts
@@ -125,6 +125,7 @@ var first = LaboratoryAt{
 	Photon: laboratory.FirstPhoton, Body: laboratory.FirstBody, Border: laboratory.FirstBorder, Mixing: laboratory.FirstMixing,
 	Matrix: laboratory.FirstMatrix, Surface: laboratory.FirstSurface, Size: laboratory.FirstSize,
 	Slits: laboratory.FirstSlits, Turned: laboratory.FirstPolariser, Fibre: laboratory.FirstFibre,
+	LED: laboratory.FirstLED, Modes: laboratory.FirstResonator,
 }
 
 // FR-006, FR-072: a kept experiment has its settings; one that is past a limit has those of the

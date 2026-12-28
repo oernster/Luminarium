@@ -50,7 +50,7 @@ func (d *Desk) under() (out [subjects]string) {
 		Timeline:   fmt.Sprintf("%d moments", len(d.Moments.All())),
 		People:     fmt.Sprintf("%d lives, %d institutions", len(d.People.Houses(false)), len(d.People.Houses(true))),
 		Science:    fmt.Sprintf("%d principles", len(d.Science.All())),
-		Laboratory: fmt.Sprintf("%d experiments", len(experiments)),
+		Laboratory: howMany(),
 		Optics:     fmt.Sprintf("%d components", len(d.Optics.All())),
 		Detectors:  fmt.Sprintf("%d kinds", len(d.Detectors.All())),
 	}

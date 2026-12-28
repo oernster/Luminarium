@@ -19,18 +19,23 @@ const (
 	OneFamily
 	OneKind
 	OneMechanism
-	PixelLayouts // of the displays alone
+	PixelLayouts // of the displays alone, as the next two
+	SideBySideKinds
+	PickKind // asks which kind stands beside the others
 	kindsViews
 )
 
 // KindsAt is where the reader is among the kinds of one of the two. Family, Kind and Mechanism
 // are the IDs of those last looked at; Stage is the one of the mechanism's showing, from 0. Layout is
-// the ID of the layout of pixels last shown, empty for the first.
+// the ID of the layout of pixels last shown, empty for the first. Beside are the IDs of the displays side by
+// side, empty for none; Place is the one that another is being picked for.
 type KindsAt struct {
 	View                    KindsView
 	Family, Kind, Mechanism string
 	Stage                   int
 	Layout                  string
+	Beside                  [MostBeside]string
+	Place                   int
 }
 
 // with is at gone to the page from is on: what that page does not show stays as the reader left
@@ -46,6 +51,8 @@ func (at KindsAt) with(from KindsAt) KindsAt {
 		at.Mechanism, at.Stage = from.Mechanism, from.Stage
 	case PixelLayouts:
 		at.Layout = from.Layout
+	case SideBySideKinds, PickKind:
+		at.Beside, at.Place = from.Beside, from.Place
 	}
 	return at
 }
@@ -117,6 +124,10 @@ func (t kindsTopic) about() aboutKinds {
 	case OneMechanism:
 		m := t.Mechanisms.One(at.Mechanism)
 		return aboutKinds{m.Name, m.Article, ofMechanism + m.ID, aMechanism}
+	case SideBySideKinds:
+		return aboutKinds{name: "Side by side"}
+	case PickKind:
+		return aboutKinds{name: "Pick a kind"}
 	}
 	return aboutKinds{name: t.of.String()}
 }
@@ -128,6 +139,8 @@ func (t kindsTopic) Reading() string { return t.about().article }
 func (t kindsTopic) Called() string {
 	if at := t.at(); at.View == OneMechanism && len(t.staged(at.Mechanism)) > 0 {
 		return fmt.Sprintf("%s, stage %d", t.Heading(), at.Stage+1)
+	} else if at.View == SideBySideKinds {
+		return t.Heading() + ": " + namesOfKinds(t.besideKinds())
 	}
 	return t.Heading()
 }
@@ -156,7 +169,7 @@ func (t kindsTopic) Mend(p *Page) {
 	case OneMechanism:
 		m := t.Mechanisms.One(at.Mechanism)
 		there = m != nil && m.Display == (b == kinds.Displays)
-	case PixelLayouts:
+	case PixelLayouts, SideBySideKinds, PickKind:
 		there = b == kinds.Displays
 	}
 	if !there {
@@ -168,10 +181,23 @@ func (t kindsTopic) Mend(p *Page) {
 	if t.Pixels.One(at.Layout) == nil {
 		at.Layout = ""
 	}
+	to := together
+	if at.View == PickKind {
+		to = picking
+	}
+	t.sidesOfKinds(at).mend(to, at.View == SideBySideKinds || at.View == PickKind)
 }
 
 func (t kindsTopic) Enter() { t.at().View = AllFamilies }
-func (t kindsTopic) Lead()  { t.Enter() }
+
+// Lead goes from picking a kind back to where that was asked for, from any other page to all of them.
+func (t kindsTopic) Lead() {
+	if t.at().View == PickKind {
+		t.KindsBeside().Back()
+		return
+	}
+	t.Enter()
+}
 
 // Step goes to the family, the kind or the stage so many on; the last leads to the first (FR-023).
 func (t kindsTopic) Step(n int) {

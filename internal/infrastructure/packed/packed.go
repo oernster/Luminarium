@@ -69,7 +69,7 @@ var files embed.FS
 var ErrData = errors.New("not the data of Luminarium")
 
 // Experiments are the IDs of those of the laboratory, in the order they are listed.
-var Experiments = []string{"photon", "body", "refraction", "matrix", "surface", "size", "slits", "polarisers", "fibre"}
+var Experiments = []string{"photon", "body", "refraction", "matrix", "surface", "size", "slits", "polarisers", "fibre", "led", "resonator"}
 
 // All is everything built in but the photographs.
 type All struct {

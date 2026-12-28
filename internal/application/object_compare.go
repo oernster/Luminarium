@@ -4,21 +4,8 @@ import (
 	"slices"
 
 	"remarkablepro-common/application/atlas"
-	"remarkablepro-common/domain/keyed"
 
 	"luminarium/internal/domain/collection"
-)
-
-// leastCompared is how few objects can stand side by side (FR-044).
-const leastCompared = 2
-
-// Asking is what a tap on one of the objects side by side answers.
-type Asking int
-
-const (
-	NothingAsked Asking = iota // it opens the object
-	WhichChanges               // another takes its place
-	WhichGoes
 )
 
 // BesideObject is one of the objects side by side or one to pick. Notice is the word for what is
@@ -28,49 +15,44 @@ type BesideObject struct {
 	Held                    bool // that there is a photograph of it
 }
 
-// ComparePage is two or three objects side by side. Rows say the same things of them, in fewer
-// words from one to the next, for a page with no room for more.
-type ComparePage struct {
-	Of   []BesideObject
-	Rows [][]atlas.Compared
-	Asks string // the question a tap on one of them answers; empty for none
-	// More and Fewer say that one can be added and one taken out.
-	More, Fewer bool
-}
+// ObjectsCompared are the objects side by side; ObjectsToPick those to pick from, by date.
+type (
+	ObjectsCompared = ComparePage[BesideObject]
+	ObjectsToPick   = PickPage[BesideObject]
+)
 
 // headLetters is how many letters of a name have room over a column.
 const headLetters = 60
 
-// cellLetters are how much of a long record a cell may hold: more than any has, then less where
-// the page has no room.
-var cellLetters = []int{1000, 200, 140, 90, 60, 40}
+// ObjectsBeside are the objects side by side (FR-044).
+func (d *Desk) ObjectsBeside() Sides { return d.sidesOfObjects(&d.page.Collection) }
 
-// TheCompare is that page while a is asked.
-func (d *Desk) TheCompare(a Asking) ComparePage {
-	of := d.beside()
-	page := ComparePage{More: len(of) < MostBeside, Fewer: len(of) > leastCompared}
-	switch a {
-	case WhichChanges:
-		page.Asks = "Which one gives way? Tap it."
-	case WhichGoes:
-		page.Asks = "Which one goes? Tap it."
+func (d *Desk) sidesOfObjects(at *CollectionAt) Sides {
+	return Sides{
+		of: &at.Beside, place: &at.Place,
+		there: func(id string) bool { return d.Collection.Objects.One(id) != nil },
+		show: func(to standing, id string) {
+			switch at.View = SideBySide; to {
+			case picking:
+				at.View = PickObject
+			case alone:
+				at.View, at.Object = OneObject, id
+			case gone:
+				at.View = AllObjects
+			}
+		},
 	}
-	for _, o := range of {
-		page.Of = append(page.Of, BesideObject{ID: o.ID, Name: objectInShort(o, headLetters), Notice: o.Notice, Held: o.Picture != nil})
-	}
-	for _, most := range cellLetters {
-		page.Rows = append(page.Rows, d.besideRows(of, most))
-	}
-	return page
 }
 
-// besideRows are the rows in the one order they stand in.
-func (d *Desk) besideRows(of []*collection.Object, most int) (rows []atlas.Compared) {
-	const rest = " (the rest is on its page)"
-	for _, r := range []struct {
-		name string
-		told func(*collection.Object) string
-	}{
+// StartCompare puts the object showing beside those chosen before.
+func (d *Desk) StartCompare() { d.ObjectsBeside().Start(d.page.Collection.Object) }
+
+// TheCompare is the page of the objects side by side while a is asked.
+func (d *Desk) TheCompare(a Asking) ObjectsCompared {
+	shown := func(o *collection.Object) BesideObject {
+		return BesideObject{ID: o.ID, Name: objectInShort(o, headLetters), Notice: o.Notice, Held: o.Picture != nil}
+	}
+	return sideBySide(d.beside(), a, shown, []besideRow[*collection.Object]{
 		{"Date", func(o *collection.Object) string { return o.Date }},
 		{"Made in", func(o *collection.Object) string { return o.Place }},
 		{"Maker", func(o *collection.Object) string { return o.Maker }},
@@ -78,19 +60,7 @@ func (d *Desk) besideRows(of []*collection.Object, most int) (rows []atlas.Compa
 		{"Materials", func(o *collection.Object) string { return o.Materials }},
 		{"Size", func(o *collection.Object) string { return o.Size }},
 		{"Museum", func(o *collection.Object) string { return o.Museum }},
-	} {
-		row := atlas.Compared{Name: r.name}
-		for _, o := range of {
-			whole := or(r.told(o), NotKnown)
-			cell := atlas.Shortened(whole, most)
-			if cell != whole {
-				cell += rest
-			}
-			row.Cells = append(row.Cells, cell)
-		}
-		rows = append(rows, row)
-	}
-	return rows
+	})
 }
 
 // besideCredit names the licence of the records where they share one.
@@ -103,22 +73,12 @@ func (d *Desk) besideCredit() string {
 	return figures + "." + creditedOnItsPage
 }
 
-// beside are the objects side by side; idsIn their IDs in at, each once, without those that are
-// not here.
+// beside are the objects side by side.
 func (d *Desk) beside() (of []*collection.Object) {
-	for _, id := range d.idsIn(&d.page.Collection) {
+	for _, id := range d.ObjectsBeside().ids() {
 		of = append(of, d.Collection.Objects.One(id))
 	}
 	return of
-}
-
-func (d *Desk) idsIn(at *CollectionAt) (ids []string) {
-	for _, id := range at.Beside {
-		if d.Collection.Objects.One(id) != nil && !slices.Contains(ids, id) {
-			ids = append(ids, id)
-		}
-	}
-	return ids
 }
 
 // namesBeside are their names in one line.
@@ -130,85 +90,10 @@ func (d *Desk) namesBeside() string {
 	return atlas.InARow(names)
 }
 
-func (at *CollectionAt) setBeside(ids []string) {
-	at.Beside = [MostBeside]string{}
-	copy(at.Beside[:], ids)
-}
-
-// StartCompare puts the object showing beside those chosen before; where there is no place left
-// the one that has stood there longest gives way. With none to stand beside it, it asks for one.
-func (d *Desk) StartCompare() {
-	at := &d.page.Collection
-	at.setBeside(keyed.Into(d.idsIn(at), at.Object, MostBeside, MostBeside))
-	if len(d.idsIn(at)) < leastCompared {
-		d.PickFor(MostBeside)
-		return
-	}
-	at.View = SideBySide
-}
-
-// BackToCompare shows the objects side by side; an object that stands alone on its own page.
-func (d *Desk) BackToCompare() { d.page.Collection.settle(d.idsIn(&d.page.Collection), SideBySide) }
-
-// settle goes to a view of the objects side by side where there are enough of them.
-func (at *CollectionAt) settle(ids []string, v CollectionView) {
-	switch at.View = v; {
-	case len(ids) >= leastCompared || v == PickObject && len(ids) > 0:
-	case len(ids) > 0:
-		at.View, at.Object = OneObject, ids[0]
-	default:
-		at.View = AllObjects
-	}
-}
-
-// TakeOut takes the one in place i from those side by side.
-func (d *Desk) TakeOut(i int) {
-	at := &d.page.Collection
-	at.setBeside(slices.Delete(d.idsIn(at), i, i+1))
-	d.BackToCompare()
-}
-
-// PickFor asks which object stands in place i; past the last one it is that of one more.
-func (d *Desk) PickFor(i int) {
-	at := &d.page.Collection
-	at.View, at.Place = PickObject, min(i, len(d.idsIn(at)))
-}
-
-// PickedObject puts an object where one was asked for.
-func (d *Desk) PickedObject(id string) {
-	at := &d.page.Collection
-	at.setBeside(keyed.Into(d.idsIn(at), id, at.Place, MostBeside))
-	d.BackToCompare()
-}
-
-// mendBeside puts back what a page kept from before has of these pages and no longer holds.
-func (d *Desk) mendBeside(at *CollectionAt) {
-	ids := d.idsIn(at)
-	at.setBeside(ids)
-	at.Place = min(max(0, at.Place), len(ids), MostBeside-1)
-	if at.View == SideBySide || at.View == PickObject {
-		at.settle(ids, at.View)
-	}
-}
-
-// PickGroup is the objects of a family to pick from, by date.
-type PickGroup struct {
-	Name string
-	Of   []BesideObject
-}
-
-// PickPage asks which object stands beside the others: every one that does not yet. Near is the
-// group of what is compared.
-type PickPage struct {
-	Asks   string
-	Groups []PickGroup
-	Near   int
-}
-
-// ThePick is that page.
-func (d *Desk) ThePick() PickPage {
+// ThePick is the page that asks which object stands beside the others, family by family.
+func (d *Desk) ThePick() ObjectsToPick {
 	of, place := d.beside(), d.page.Collection.Place
-	page, near := PickPage{Asks: "Which object stands beside " + d.namesBeside() + "?"}, of[0]
+	page, near := ObjectsToPick{Asks: "Which object stands beside " + d.namesBeside() + "?"}, of[0]
 	if place < len(of) {
 		near = of[place]
 		page.Asks = "Which object takes the place of " + objectInShort(near, objectLetters) + "?"
@@ -222,24 +107,7 @@ func (d *Desk) ThePick() PickPage {
 			}
 			some = append(some, BesideObject{ID: o.ID, Name: objectInShort(o, objectLetters), Notice: o.Notice, Under: atlas.Shortened(madeAndHeld(o), most), Held: o.Picture != nil})
 		}
-		if len(some) == 0 {
-			continue
-		}
-		if f.ID == near.Family {
-			page.Near = len(page.Groups)
-		}
-		page.Groups = append(page.Groups, PickGroup{f.Name, some})
+		page.add(f.Name, some, func(o BesideObject) string { return o.ID }, f.ID == near.Family)
 	}
 	return page
-}
-
-// ID is that of the object in place i among all of them.
-func (p PickPage) ID(i int) string {
-	for _, g := range p.Groups {
-		if i < len(g.Of) {
-			return g.Of[i].ID
-		}
-		i -= len(g.Of)
-	}
-	return ""
 }

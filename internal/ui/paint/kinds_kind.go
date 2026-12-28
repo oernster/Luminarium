@@ -60,6 +60,9 @@ func (p *Painter) Kind(h worded.Head, of application.KindPage, page int, says st
 	if of.Objects {
 		own = append(own, atlas.Button{Label: "Objects of this kind", Act: SeeKindPieces})
 	}
+	if of.Beside {
+		own = append(own, sideBySide)
+	}
 	s.Footed(own, of.Article, says)
 	return s.Finish(h)
 }

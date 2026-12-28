@@ -87,14 +87,21 @@ Its words are data; its drawing is code. `paint/optics_sketch.go` and `paint/det
 the name of each, with the same one small on the list and large on its page. The key under it is data, which
 `packed.Load` asks for. The orders of the grating are worked out by `domain/laboratory`.
 
-### 3.5 The loop
+### 3.5 Things side by side
+
+`application/beside.go` keeps up to three things side by side: which stand there, what is asked of them and
+what there is to pick from. The objects and the kinds of display are its two users, each with its own rows;
+`paint/beside.go` and `ui/app/beside.go` draw them and answer their taps in the same way. A kind is shown by
+the last stage of its drawing, else by its photograph; one with neither has no picture and no box for one.
+
+### 3.6 The loop
 
 One goroutine, the shared `ui/atlas/loop`, owns the desk and the screen. A page records the
 places on it that answer a tap as it draws them, so what is drawn and what answers cannot
 differ. A subject's acts are numbered in a block of its own (`paint/acts.go`), by which a
 tap finds its way to the subject.
 
-### 3.6 What is kept
+### 3.7 What is kept
 
 | File | Holds |
 |---|---|
@@ -133,6 +140,7 @@ cannot be read are moved aside and kept.
 | What tells two surfaces apart | a pattern and a colour | a colour alone | colour alone tells nothing to some eyes and little on this panel |
 | A mechanism not set out in stages | its words alone | a still drawing nobody has compared | a wrong drawing teaches whatever is written under it |
 | The detectors of a band | read from the detectors | sentences on the band's page | one list, so the two pages cannot disagree |
+| Kinds of display side by side | as they were picked | sorted by a figure | the sources measure different things under different conditions |
 | The two branches of the kinds | one list, one set of pages | a list for each | a laser and an OLED panel are told in the same way |
 | The counts on the front page | counted from the data | written down | a kind left out would make them wrong |
 | Somebody without a usable portrait | words that say so | a likeness of doubtful standing | a picture of somebody else is a wrong statement |

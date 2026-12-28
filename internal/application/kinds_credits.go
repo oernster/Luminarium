@@ -30,6 +30,10 @@ func (t kindsTopic) Credits() string {
 		return t.creditOfKind(t.Desk.Kinds.Kinds.One(at.Kind))
 	case OneMechanism:
 		return creditOfMechanism(t.Mechanisms.One(at.Mechanism), len(t.staged(at.Mechanism)) > 0)
+	case SideBySideKinds:
+		return t.creditOfKinds()
+	case PickKind:
+		return pickCredit + pictured + allSchematic
 	}
 	return kindsCredit
 }

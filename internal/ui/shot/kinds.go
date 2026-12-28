@@ -12,7 +12,11 @@ const (
 	shownKind      = "oled"
 	shownMechanism = "twisted_nematic"
 	shownStage     = 1
+	pickFrom       = 3 // the page of the list to pick from: the liquid crystals
 )
+
+// besideKinds are the displays side by side of the approved drawings.
+var besideKinds = []string{shownKind, "tn-lcd", "electrophoretic"}
 
 // kindsShots are the pages of the light sources and of the displays.
 func kindsShots(add adds, p *paint.Painter, d *application.Desk) {
@@ -27,4 +31,12 @@ func kindsShots(add adds, p *paint.Painter, d *application.Desk) {
 	d.SeeMechanism(shownMechanism)
 	d.SeeStage(shownStage)
 	add("mechanism", p.Mechanism(d.Head(), d.TheMechanism(), 0, ""))
+	d.SeeKind(besideKinds[0])
+	d.CompareKinds()
+	add("kinds-pick", p.PickKinds(d.Head(), d.TheKindsToPick(), pickFrom))
+	for _, id := range besideKinds[1:] {
+		d.KindsBeside().PickFor(application.MostBeside)
+		d.KindsBeside().Picked(id)
+	}
+	add("kinds-compare", p.CompareKinds(d.Head(), d.TheKindsCompared(application.NothingAsked)))
 }

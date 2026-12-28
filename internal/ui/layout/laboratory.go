@@ -11,6 +11,8 @@ type Laboratory struct {
 	Cards                                      []image.Rectangle
 	Photon, Body, Border, Prism, Surface, Size Experiment
 	Slit, Slits, Polarisers, Fibre             Experiment
+	LED, Resonator                             Experiment
+	Words                                      image.Rectangle // what is said of the cards, after the last of them
 }
 
 // Experiment is where the parts of one sit; what one has none of is empty.
@@ -25,6 +27,8 @@ type Experiment struct {
 	Table    atlas.Column // what stands under the results
 	Told     Told
 	Note     atlas.Column // what is said of the chart
+	Remark   atlas.Column // what is to be known beside the results
+	Panel    atlas.Column // what no panel can show, where that has a place of its own
 }
 
 // Rows are the results: the first on the baseline TitleY, Step apart.
@@ -35,10 +39,12 @@ type Rows struct {
 }
 
 // Told is what stands behind an experiment: its formulas at a size. Where After is more than
-// nought it starts so far under the last of the results.
+// nought it starts so far under the last of the results, under the remark where there is one. Halves
+// says that it stands in two columns.
 type Told struct {
 	atlas.Column
 	Px, After int
+	Halves    bool
 }
 
 // What the pages of the experiments share.
@@ -65,17 +71,23 @@ func steppers(x, y, w, gap int, rows ...int) (out []image.Rectangle) {
 }
 
 func (g *Geometry) laboratory() {
-	const apart, three = 20, 3 // two cards; how many each way
+	const apart, few, many = 20, 3, 4 // two cards; how many each way
 	x, w := g.Across()
 	if g.Wide() {
 		const down = 96 // the cards reach where other pages have their buttons
 		g.Laboratory = labLying()
-		g.Laboratory.Cards = atlas.Grid(image.Rect(x, atlas.PageTop, x+w, g.End()+down), three, three, apart)
+		g.Laboratory.cards(atlas.Grid(image.Rect(x, atlas.PageTop, x+w, g.End()+down), many, few, apart))
 		return
 	}
 	const down = 80
 	g.Laboratory = labStanding()
-	g.Laboratory.Cards = atlas.Grid(image.Rect(x, atlas.PageTop, x+w, g.End()+down), three, three, apart)
+	g.Laboratory.cards(atlas.Grid(image.Rect(x, atlas.PageTop, x+w, g.End()+down), few, many, apart))
+}
+
+// cards takes the places of the cards; the last of them is for words.
+func (l *Laboratory) cards(at []image.Rectangle) {
+	last := len(at) - 1
+	l.Cards, l.Words = at[:last], at[last]
 }
 
 func labLying() Laboratory {
@@ -115,6 +127,14 @@ func labLying() Laboratory {
 			Drawing: rect(x, top, labWide, 600), Aside: rect(x, 806, labWide, 280), Chart: rect(160, 846, 500, 330), Title: column(x, labWide, 812), Settings: steppers(right, top, in, 14, 2, 1),
 			Rows: Rows{Column: column(right, in, 436), Step: 62, Px: 40}, Told: Told{Column: column(right, in, 0), Px: 42, After: 84}, Note: column(700, 340, 886),
 		},
+		LED: Experiment{
+			Drawing: rect(x, top, 900, 520), Aside: rect(960, top, 1160, 520), Panel: column(984, 1112, 634), Settings: steppers(x, 690, labWide, 0, 2),
+			Rows: Rows{Column: column(x, labWide, 844), Step: 52, Px: 36}, Table: column(x, labWide, 1024), Remark: column(right, in, 724), Told: Told{Column: column(right, in, 0), Px: 40, After: 16},
+		},
+		Resonator: Experiment{
+			Drawing: rect(x, top, 900, 520), Aside: rect(960, top, 1160, 520), Settings: steppers(x, 690, labWide, 14, 2, 1),
+			Rows: Rows{Column: column(x, labWide, 968), Step: 54, Px: 38}, Table: column(x, labWide, 1052), Remark: column(right, in, 724), Told: Told{Column: column(right, in, 0), Px: 40, After: 16},
+		},
 	}
 }
 
@@ -133,6 +153,7 @@ func slitsLying(rows ...int) Experiment {
 
 func labStanding() Laboratory {
 	const x, top, w, right, in = atlas.Side, atlas.PageTop, atlas.SideRoom, labNarrow, labNarrowIn
+	const lengths = 1060 // the settings of a length, which say more than that of an index
 	return Laboratory{
 		Photon: Experiment{
 			Drawing: rect(x, top, w, 510), Settings: steppers(x, 682, w, 0, 2),
@@ -167,6 +188,14 @@ func labStanding() Laboratory {
 		Fibre: Experiment{
 			Drawing: rect(x, top, w, 580), Aside: rect(x, 940, 700, 330), Chart: rect(170, 980, 560, 310), Title: column(x, 860, 940), Settings: steppers(x, 748, w, 0, 3),
 			Rows: Rows{Column: column(850, 710, 1006), Step: 66, Px: 40}, Told: Told{Column: column(x, w, 1396), Px: 40}, Note: column(850, 710, 1200),
+		},
+		LED: Experiment{
+			Drawing: rect(x, top, w, 306), Aside: rect(x, 472, w, 342), Settings: steppers(x, 832, w, 0, 2),
+			Rows: Rows{Column: column(x, w, 990), Step: 54, Px: 36, Halves: true}, Table: column(x, w, 1078), Remark: column(x, w, 1380), Told: Told{Column: column(x, w, 0), Px: 40, After: 18, Halves: true},
+		},
+		Resonator: Experiment{
+			Drawing: rect(x, top, w, 436), Aside: rect(x, 602, w, 330), Settings: append(steppers(x, 950, lengths, 0, 2), steppers(x+lengths+between, 950, w-lengths-between, 0, 1)...),
+			Rows: Rows{Column: column(x, w, 1112), Step: 54, Px: 36, Halves: true}, Table: column(x, w, 1150), Remark: column(x, w, 1404), Told: Told{Column: column(x, w, 0), Px: 40, After: 22, Halves: true},
 		},
 	}
 }

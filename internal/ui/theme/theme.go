@@ -73,6 +73,16 @@ var (
 	Lamps = []color.RGBA{shared.Red, shared.Green, shared.Cyan}
 )
 
+// Conduction and Valence are the bands of a semiconductor; Standing the waves in a resonator, each
+// named beside it; Apart the two modes that a distance is shown between and Others the rest.
+var (
+	Conduction = shared.Cyan
+	Valence    = shared.Line
+	Standing   = []color.RGBA{shared.Red, shared.Yellow, shared.Blue}
+	Apart      = shared.Red
+	Others     = shared.Blue
+)
+
 // Shade is a grey for a share of the light: nought is black and one is white.
 func Shade(share float64) color.RGBA {
 	const brightest = 255

@@ -1,7 +1,8 @@
 # Luminarium: Requirements
 
 Written on 2026-12-26 from the user's plan of the same day. The drawings of phase 1, 34 pages in
-both layouts, were approved on 2026-12-27; so were the 13 of phase 2.
+both layouts, were approved on 2026-12-27; so were the 13 of phase 2. The ten of phase 3 were approved on
+2026-12-28.
 
 ## 1. Introduction
 
@@ -489,7 +490,7 @@ Acceptance: a test finds no unit of the one on a quantity of the other.
 **FR-070 The experiments** (Must)
 Luminarium shall list the experiments of that release, each with a small drawing and one line on
 what it answers.
-Acceptance: 1.0.0 shows six, 1.1.0 nine.
+Acceptance: 1.0.0 shows six, 1.1.0 nine, 1.2.0 eleven.
 
 **FR-071 Every experiment** (Must)
 Luminarium shall show on every experiment its settings with their units, its result, a chart or a
@@ -630,6 +631,9 @@ Acceptance: a kind with no figure shows "not known".
 
 | ID | Requirement | Measured by |
 |---|---|---|
+| FR-096 | `application`: `TestTheColourOfAnLED`, `TestTheGapsOfRealMaterials`; `domain/laboratory`: `TestTheLightOfABandGap`; `ui/app`: `TestTheExperimentsAnswerTaps`; `tests/fit`: `TestEveryStepOfTheExperimentsFits` |
+| FR-097 | `application`: `TestEveryResonatorHasItsScale`, `TestTheModesOfAResonator`; `domain/laboratory`: `TestTheModesOfAResonator`; `tests/fit`: `TestTheLimitsOfTheExperimentsFit` |
+| FR-098 | `application`: `TestEveryFigureHasItsConditions`, `TestKindsSideBySide`, `TestKindsSideBySideKept`, `TestTheFirstKindIsAskedFor`; `ui/app`: `TestComparingKinds`, `TestTheFirstKindIsPicked`; `tests/fit`: `TestKindsSideBySideFit`, `TestPickKindsFits` |
 | NFR-SPEED-001 | From a tap to the frame handed to AppLoad takes at most 2 seconds on every page; the panel's own redraw is not counted | A timing run on the tablet |
 | NFR-START-001 | A page shows within 5 seconds of launch | Stopwatch on the tablet |
 | NFR-ACCURATE-001 | Every built-in value equals its source's, digit for digit, unit conversions aside | Making the data again, which must give the same files |
@@ -819,6 +823,9 @@ None. Q-1, how much the sources give and which museums they come from, is answer
 | FR-093 | `application`: `TestThePolarisersPage`; `domain/laboratory`: `TestThePolarisers` |
 | FR-094 | `application`: `TestTheFibrePage`; `domain/laboratory`: `TestAFibre` |
 | FR-095 | `application`: `TestNoFibre`; `domain/laboratory`: `TestAFibre`; `ui/app`: `TestABandLeadsToItsDetectors` |
+| FR-096 | `application`: `TestTheColourOfAnLED`, `TestTheGapsOfRealMaterials`; `domain/laboratory`: `TestTheLightOfABandGap`; `ui/app`: `TestTheExperimentsAnswerTaps`; `tests/fit`: `TestEveryStepOfTheExperimentsFits` |
+| FR-097 | `application`: `TestEveryResonatorHasItsScale`, `TestTheModesOfAResonator`; `domain/laboratory`: `TestTheModesOfAResonator`; `tests/fit`: `TestTheLimitsOfTheExperimentsFit` |
+| FR-098 | `application`: `TestEveryFigureHasItsConditions`, `TestKindsSideBySide`, `TestKindsSideBySideKept`, `TestTheFirstKindIsAskedFor`; `ui/app`: `TestComparingKinds`, `TestTheFirstKindIsPicked`; `tests/fit`: `TestKindsSideBySideFit`, `TestPickKindsFits` |
 | NFR-SPEED-001 | `tests/speed`, run on the tablet |
 | NFR-START-001 | by hand on the tablet |
 | NFR-ACCURATE-001 | `cmd/packluminarium` against the sources themselves |

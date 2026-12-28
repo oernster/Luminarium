@@ -198,10 +198,10 @@ func (s *sheet) throughPolarisers(r image.Rectangle, y int, row application.Pass
 
 // polarisersCard shows two sheets, one turned against the other.
 func (s *sheet) polarisersCard(r image.Rectangle, turn laboratory.Degrees) {
-	const tall, wide, dash = .46, .2, 5
+	const tall, wide, dash, left, right = .46, .17, 5, .28, .72 // the sheets clear of one another
 	round, y := min(float64(r.Dy())*tall, float64(r.Dx())*wide), float64(r.Min.Y+r.Max.Y)/2
 	at := func(share float64) [2]float64 { return [2]float64{float64(r.Min.X) + share*float64(r.Dx()), y} }
 	s.Dashed(points{at(0), at(1)}, dash, fine, theme.Grey)
-	passing(s.Canvas, at(.3), round, 0, theme.White)
-	passing(s.Canvas, at(.7), round, turn, theme.Glass)
+	passing(s.Canvas, at(left), round, 0, theme.White)
+	passing(s.Canvas, at(right), round, turn, theme.Glass)
 }

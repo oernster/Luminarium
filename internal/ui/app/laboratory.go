@@ -32,5 +32,7 @@ func (a *pages) laboratoryTap(_ Painter, s atlas.Spot, _ image.Point) {
 		a.desk.Reset()
 	case paint.ChooseGlass:
 		a.desk.ChooseGlass(s.At)
+	case paint.SeeOnward:
+		a.desk.SeeOnward()
 	}
 }

@@ -55,7 +55,7 @@ func TestCompareFits(t *testing.T) {
 				r.StartCompare()
 			}
 			fits(o.ID)
-			r.TakeOut(application.MostBeside - 1)
+			r.ObjectsBeside().TakeOut(application.MostBeside - 1)
 			fits(o.ID)
 		}
 	})

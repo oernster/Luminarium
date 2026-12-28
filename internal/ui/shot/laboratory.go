@@ -2,6 +2,7 @@ package shot
 
 import (
 	"luminarium/internal/application"
+	"luminarium/internal/domain/laboratory"
 	"luminarium/internal/ui/paint"
 )
 
@@ -24,6 +25,11 @@ func laboratoryShots(add adds, p *paint.Painter, d *application.Desk) {
 		{"size", application.DisplaySize, nil},
 		{"slit", application.OneSlit, nil}, {"slits", application.TwoSlits, nil},
 		{"polarisers", application.Polarisers, nil}, {"fibre", application.Fibre, nil},
+		{"led", application.LEDColour, nil},
+		// The least gap: its light is infrared.
+		{"led-unseen", application.LEDColour, func(at *application.LaboratoryAt) { at.LED.Gap = laboratory.GapHundredths.Least }},
+		{"resonator", application.Modes, nil},
+		{"resonator-short", application.Modes, func(at *application.LaboratoryAt) { at.Modes = laboratory.ResonatorSet{Length: 1, Group: 35} }},
 	} {
 		d.SeeExperiment(of.view)
 		if of.set != nil {

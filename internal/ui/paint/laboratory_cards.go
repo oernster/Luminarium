@@ -18,27 +18,30 @@ import (
 // (FR-070).
 func (s *sheet) cards(of application.LaboratoryPage) {
 	const (
-		aside, down, inside, tall = 30, 24, 15, 300
-		lying, standing           = 176, 214 // what the words take of the foot
-		nameUp, namesPx           = 82, 50
-		askUp, askStep            = 30, 44
+		aside, down, inside, tall = 26, 22, 12, 230
+		foot, nameUp, namesPx     = 206, 116, 48 // foot is what the words take
+		oneUp, twoUp, askStep     = 56, 68, 42   // the first line of what is asked, alone and over a second
 	)
 	for i, card := range of.Cards {
 		r := s.g.Laboratory.Cards[i]
 		s.Card(r)
-		asks, foot := []string{card.Asks}, lying
-		if !s.g.Wide() {
-			asks, foot = s.Broken(card.Asks, r.Dx()-aside, atlas.AsidePx, canvas.Sans), standing
+		asks, askUp := s.Broken(card.Asks, r.Dx()-inside-inside, atlas.AxisPx, canvas.Sans), oneUp
+		if len(asks) > 1 {
+			askUp = twoUp
 		}
 		spare := max(0, r.Dy()-foot-tall) / 2
 		s.card(image.Rect(r.Min.X+aside, r.Min.Y+down+spare, r.Max.X-aside, r.Max.Y-foot+down-spare), card.View, of.Tiles)
 		middle, room := (r.Min.X+r.Max.X)/2, r.Dx()-inside-inside
-		s.Shrunk(card.Name, image.Pt(middle, r.Max.Y-foot+lying-nameUp), room, canvas.SansBold, canvas.Middle, namesPx, atlas.LongPx)
+		s.Shrunk(card.Name, image.Pt(middle, r.Max.Y-nameUp), room, canvas.SansBold, canvas.Middle, namesPx, atlas.LongPx)
 		for k, l := range asks {
-			s.Shrunk(l, image.Pt(middle, r.Max.Y-foot+lying-askUp+k*askStep), room, canvas.Sans, canvas.Middle, atlas.AsidePx, atlas.AxisPx)
+			s.Label(l, image.Pt(middle, r.Max.Y-askUp+k*askStep), room, atlas.AxisPx, canvas.Sans, canvas.Middle)
 		}
 		s.Spot(r, SeeExperiment, int(card.View))
 	}
+	const wordsIn, manyDown, eachDown, eachStep, most = 14, 48, 104, 47, 6
+	r := s.g.Laboratory.Words
+	s.Label(of.Many, r.Min.Add(image.Pt(wordsIn, manyDown)), r.Dx()-wordsIn, atlas.LongPx, canvas.SansBold, canvas.Start)
+	s.Para(of.Each, r.Min.Add(image.Pt(wordsIn, eachDown)), r.Dx()-wordsIn, most, atlas.AsidePx, eachStep)
 }
 
 func (s *sheet) card(r image.Rectangle, v application.LaboratoryView, of application.CardDrawings) {
@@ -61,6 +64,10 @@ func (s *sheet) card(r image.Rectangle, v application.LaboratoryView, of applica
 		s.polarisersCard(r, of.Turn)
 	case application.Fibre:
 		s.component(opticFibre, r)
+	case application.LEDColour:
+		s.ledCard(r, of.LED)
+	case application.Modes:
+		s.resonatorCard(r, of.Halves)
 	}
 }
 

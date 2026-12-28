@@ -53,16 +53,30 @@ func angled(d laboratory.Degrees) string { return amount(float64(d)) + "°" }
 
 // length is a wavelength in the unit that leaves the fewest digits before its point.
 func length(m laboratory.Metres) string {
+	return inUnits(float64(m), []unit{{1e3, "km"}, {1, "m"}, {1e-3, "mm"}, {1e-6, "µm"}, {1e-9, "nm"}, {1e-12, "pm"}})
+}
+
+// unit is one of a quantity: how much of it one is and what it is called.
+type unit struct {
+	of   float64
+	name string
+}
+
+// inUnit is the largest of some units, the largest first, that v has one of; the last where it has
+// none.
+func inUnit(v float64, units []unit) unit {
 	const hair = 1e-9 // a wavelength in metres is not always held to the digit
-	units := []struct {
-		of   laboratory.Metres
-		name string
-	}{{1e3, "km"}, {1, "m"}, {laboratory.Millimetre, "mm"}, {laboratory.Micrometre, "µm"}, {laboratory.Nanometre, "nm"}, {1e-12, "pm"}}
 	i := 0
-	for i < len(units)-1 && m < units[i].of*(1-hair) {
+	for i < len(units)-1 && v < units[i].of*(1-hair) {
 		i++
 	}
-	return five(float64(m/units[i].of)) + " " + units[i].name
+	return units[i]
+}
+
+// inUnits is v in that unit.
+func inUnits(v float64, units []unit) string {
+	in := inUnit(v, units)
+	return five(v/in.of) + " " + in.name
 }
 
 // watts is a power of a square metre in the unit that suits it.

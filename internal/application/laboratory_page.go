@@ -1,6 +1,7 @@
 package application
 
 import (
+	"fmt"
 	"math"
 	"slices"
 
@@ -29,6 +30,8 @@ var experiments = []experiment{
 	{"slits", OneSlit, "What does light do behind a slit?"},
 	{"polarisers", Polarisers, "How much gets past two sheets?"},
 	{"fibre", Fibre, "What light does it keep in?"},
+	{"led", LEDColour, "What light goes with a band gap?"},
+	{"resonator", Modes, "How far apart do its modes lie?"},
 }
 
 // Card is an experiment on the page of them all.
@@ -50,11 +53,15 @@ type Explained struct {
 type LaboratoryPage struct {
 	View     LaboratoryView
 	Cards    []Card
+	Many     string // how many they are
+	Each     string // what is true of each of them
 	Settings []Setting
 	Rows     []atlas.Row
+	Remark   string // what is to be known beside the results, empty for none
 	Chart    Chart
 	Told     Explained
 	Beside   []LaboratoryView // where its buttons lead; one of them may be the page itself
+	Onward   string           // the button to a page of another subject, empty for none
 
 	Tiles   CardDrawings
 	Photon  PhotonDrawing
@@ -67,6 +74,8 @@ type LaboratoryPage struct {
 	Slits      SlitsDrawing
 	Polarisers PolarisersDrawing
 	Fibre      FibreDrawing
+	LED        LEDDrawing
+	Resonator  ResonatorDrawing
 }
 
 // CardDrawings are what the small drawings of the cards are made of.
@@ -80,6 +89,8 @@ type CardDrawings struct {
 	Slits  []Curve // two slits over one
 	Reach  float64 // how far those go to each side
 	Turn   laboratory.Degrees
+	LED    LEDDrawing
+	Halves []int // of the waves in a resonator
 }
 
 // What the small drawings show, as the approved ones have it.
@@ -91,6 +102,8 @@ const (
 	cardGlyphs = 3
 	cardAside  = 1.0 // degrees
 	cardTurn   = laboratory.Degrees(60)
+	cardGap    = 2. // electronvolts
+	cardMost   = 3. // where the scale of it ends
 )
 
 var (
@@ -101,7 +114,7 @@ var (
 // TheLaboratory is the page showing.
 func (d *Desk) TheLaboratory() LaboratoryPage {
 	at := d.page.Laboratory
-	of := LaboratoryPage{View: at.View, Beside: ofLaboratories[at.View].beside}
+	of := LaboratoryPage{View: at.View, Beside: ofLaboratories[at.View].beside, Onward: ofLaboratories[at.View].onward.name}
 	for _, k := range ofLaboratories[at.View].knobs {
 		of.Settings = append(of.Settings, d.setting(k))
 	}
@@ -124,6 +137,10 @@ func (d *Desk) TheLaboratory() LaboratoryPage {
 		d.polarisersPage(&of)
 	case Fibre:
 		d.fibrePage(&of)
+	case LEDColour:
+		d.ledPage(&of)
+	case Modes:
+		d.resonatorPage(&of)
 	default:
 		d.cardsPage(&of)
 	}
@@ -131,6 +148,8 @@ func (d *Desk) TheLaboratory() LaboratoryPage {
 }
 
 func (d *Desk) cardsPage(of *LaboratoryPage) {
+	of.Many = howMany()
+	of.Each = "Each works its figures out from a formula, says what it takes for granted and says what it leaves out."
 	for _, e := range experiments {
 		of.Cards = append(of.Cards, Card{e.view, e.view.String(), e.asks})
 	}
@@ -139,8 +158,12 @@ func (d *Desk) cardsPage(of *LaboratoryPage) {
 		Hues: d.Spectrum.Hues, Photon: cardPhoton, Border: cardBorder, Glyphs: laboratory.Glyphs[:cardGlyphs],
 		Body: d.underTheCurve(hot, 1), Glow: []Curve{glowing(hot, cardReach, 1), glowing(laboratory.Body{Temperature: cardCooler}, cardReach, 1)},
 		Slits: cardCurves(), Reach: cardAside, Turn: cardTurn,
+		LED: d.gapped(cardGap, cardMost), Halves: []int{3, 4},
 	}
 }
+
+// howMany says how many experiments there are.
+func howMany() string { return fmt.Sprintf("%d experiments", len(experiments)) }
 
 // cardCurves are those of two slits over that of one.
 func cardCurves() []Curve {

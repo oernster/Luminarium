@@ -34,6 +34,7 @@ The app names the source beside what it gave.
 
 `figures.json` holds figures as their sources print them, each with its conditions: the US Department of
 Energy and ENERGY STAR (public domain); the National Bureau of Standards as above; Wikipedia, as above.
+The band gaps of four materials, with whether each is direct, are as Wikipedia's articles have them.
 The constants of the laboratory are those of CODATA. Republished courtesy of the National Institute of
 Standards and Technology.
 

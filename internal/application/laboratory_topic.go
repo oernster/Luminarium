@@ -12,13 +12,20 @@ import (
 
 // ofLaboratory is what is said of a page of this subject: its name on a button and in a search, its
 // title, its line of credits, the pages its buttons lead to and the settings it has. again gives
-// those of the first start back.
+// those of the first start back; onward leads to a page of another subject.
 type ofLaboratory struct {
 	name, title, credit string
 	also                []string
 	beside              []LaboratoryView
 	knobs               []Knob
 	again               func(at *LaboratoryAt)
+	onward              onward
+}
+
+// onward is a button's name with where it leads.
+type onward struct {
+	name string
+	see  func(d *Desk)
 }
 
 // The credits of the pages (FR-003).
@@ -32,6 +39,8 @@ const (
 	slitsCredit   = "Formulas: Wikipedia, CC BY-SA 4.0; B. Crowell, Light and Matter, CC BY-SA."
 	turnedCredit  = "Formula: US National Bureau of Standards, Technical Note 910-3."
 	fibreCredit   = "Formulas: US NBS, Handbook 140; US Navy, NEETS Module 24."
+	ledCredit     = "Constants: CODATA 2022, NIST. Gaps: Wikipedia, CC BY-SA 4.0. Colours: K. L. Kelly, 1943."
+	modesCredit   = "Constant: CODATA 2022, NIST. Group index: NBS Handbook 140. Words: Wikipedia, CC BY-SA 4.0."
 )
 
 // theSlitsAgain and theBorderAgain are Reset of two pages that share their settings.
@@ -89,6 +98,16 @@ var ofLaboratories = [laboratoryViews]ofLaboratory{
 		name: "Optical fibre", title: "Optical fibre", credit: fibreCredit, also: []string{"numerical aperture", "acceptance angle", "core and cladding"},
 		knobs: []Knob{KnobCore, KnobCladding, KnobOutside}, again: func(at *LaboratoryAt) { at.Fibre = laboratory.FirstFibre },
 	},
+	LEDColour: {
+		name: "Colour of an LED", title: "Colour of an LED", credit: ledCredit, also: []string{"band gap", "light-emitting diode", "semiconductor", "electronvolt"},
+		beside: []LaboratoryView{OnePhoton}, knobs: []Knob{KnobGap, KnobGapCoarse}, again: func(at *LaboratoryAt) { at.LED = laboratory.FirstLED },
+		onward: onward{"How an LED works", func(d *Desk) { d.SeeMechanism("led") }},
+	},
+	Modes: {
+		name: "Resonator", title: "Modes of a resonator", credit: modesCredit, also: []string{"longitudinal modes", "optical cavity", "free spectral range", "group index"},
+		knobs: []Knob{KnobLength, KnobLengthCoarse, KnobGroup}, again: func(at *LaboratoryAt) { at.Modes = laboratory.FirstResonator },
+		onward: onward{Lasers.String(), func(d *Desk) { d.Show(Lasers) }},
+	},
 }
 
 // String is what a button to the page says.
@@ -121,7 +140,7 @@ func (t laboratoryTopic) Called() string {
 	t.here().again(&first)
 	var changed []string
 	for _, k := range t.here().knobs {
-		if of := knobs[k]; of.at(at) != of.at(first) && len(changed) < most {
+		if of := knobs[k]; !of.again && of.at(at) != of.at(first) && len(changed) < most {
 			plain, _, _ := strings.Cut(of.says(at), ", ") // 1.333 for "1.333, water"
 			changed = append(changed, plain)
 		}
@@ -154,6 +173,9 @@ const (
 	ofWikipedia = "CC BY-SA 4.0"
 )
 
+// atRevision is the address of an article of Wikipedia as it stood at a revision.
+const atRevision = "https://en.wikipedia.org/w/index.php?oldid="
+
 // laboratorySources are those of the formulas, the constants and the rules of every experiment
 // (FR-004). Those of the glasses and the bands are with the data.
 var laboratorySources = []cited.Source{
@@ -168,9 +190,18 @@ var laboratorySources = []cited.Source{
 	{Name: "Light on a surface: NIST SP 250-37, Photometric Calibrations", Licence: ofTheBureau, Address: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication250-37.pdf"},
 	{Name: "The inch: NIST SP 811", Licence: ofTheBureau, Address: "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"},
 	{Name: "The ideal lens: B. Crowell, Light and Matter", Licence: ofCrowell, Address: "https://www.lightandmatter.com/"},
-	{Name: "One slit: " + cited.FromWiki + "Diffraction", Licence: ofWikipedia, Address: "https://en.wikipedia.org/w/index.php?oldid=1388589684"},
-	{Name: "Two slits: " + cited.FromWiki + "Double-slit experiment", Licence: ofWikipedia, Address: "https://en.wikipedia.org/w/index.php?oldid=1393604763"},
+	{Name: "One slit: " + cited.FromWiki + "Diffraction", Licence: ofWikipedia, Address: atRevision + "1388589684"},
+	{Name: "Two slits: " + cited.FromWiki + "Double-slit experiment", Licence: ofWikipedia, Address: atRevision + "1393604763"},
 	{Name: "Polarisers: NBS Technical Note 910-3", Licence: ofTheBureau, Address: "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote910-3.pdf"},
+	{Name: "The photon of an LED: " + cited.FromWiki + "Light-emitting diode", Licence: ofWikipedia, Address: atRevision + "1393398829"},
+	{Name: "Direct and indirect gaps: " + cited.FromWiki + "Direct and indirect band gaps", Licence: ofWikipedia, Address: atRevision + "1321770910"},
+	{Name: "The gap of silicon: " + cited.FromWiki + "Band gap", Licence: ofWikipedia, Address: atRevision + "1392651299"},
+	{Name: "The gap of gallium nitride: " + cited.FromWiki + "Gallium nitride", Licence: ofWikipedia, Address: atRevision + "1393165106"},
+	{Name: "The gap of gallium phosphide: " + cited.FromWiki + "Gallium phosphide", Licence: ofWikipedia, Address: atRevision + "1302582287"},
+	{Name: "The gap of gallium arsenide: " + cited.FromWiki + "Gallium arsenide", Licence: ofWikipedia, Address: atRevision + "1392066399"},
+	{Name: "The modes of a resonator: " + cited.FromWiki + "Longitudinal mode", Licence: ofWikipedia, Address: atRevision + "1188400375"},
+	{Name: "Waves between two ends: " + cited.FromWiki + "Optical cavity", Licence: ofWikipedia, Address: atRevision + "1388513544"},
+	{Name: "The group index in a resonator: " + cited.FromWiki + "Free spectral range", Licence: ofWikipedia, Address: atRevision + "1311458060"},
 }
 
 const behindTheLaboratory = "Every result is worked out on the tablet from the settings, by formulas and constants that stand in these sources. A result has five digits at most. The drawings are Luminarium's own."

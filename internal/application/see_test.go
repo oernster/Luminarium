@@ -45,23 +45,24 @@ func TestTheWaysFromOneToAnother(t *testing.T) {
 		_, ok := Experiment(p.Experiment)
 		same(t, "what "+p.ID+" leads to", ok, p.Experiment != "")
 	}
-	v, _ := Experiment("fibre")
-	same(t, "the last of them", v, Fibre)
+	v, _ := Experiment("resonator")
+	same(t, "the last of them", v, Modes)
 }
 
 // FR-009: a page kept or found changes where the reader is in its own subject and nothing that it
 // does not show: the settings of the other experiments stay.
 func TestWhatStaysWithAnotherPage(t *testing.T) {
 	t.Parallel()
-	at := KindsAt{Family: "f", Kind: "k", Mechanism: "m"}
+	at := KindsAt{Family: "f", Kind: "k", Mechanism: "m", Beside: [MostBeside]string{"b"}}
 	mine := Page{Light: at, Displays: at, Collection: CollectionAt{Object: "o", Beside: [MostBeside]string{"b"}, Choice: Choice{Kind: "k"}}}
-	theirs := KindsAt{Family: "F", Kind: "K", Mechanism: "M", Stage: 1}
+	theirs := KindsAt{Family: "F", Kind: "K", Mechanism: "M", Stage: 1, Beside: [MostBeside]string{"B"}, Place: 1}
 	other := Page{
 		Light: theirs, Displays: theirs, Collection: CollectionAt{Object: "O", Beside: [MostBeside]string{"B"}, Place: 1, Choice: Choice{Kind: "K"}}, Laboratory: first,
 		Spectrum: SpectrumAt{Marked: 1, Place: 2e6}, Lasers: LasersAt{Laser: "L"}, Timeline: TimelineAt{Moment: "M"}, People: PeopleAt{Person: "P"}, Science: ScienceAt{Principle: "P"}, Optics: OpticsAt{Part: "P"}, Detectors: DetectorsAt{Detector: "D"},
 	}
 	for v, change := range map[KindsView]func(*KindsAt){
 		AllFamilies: func(*KindsAt) {}, OneFamily: func(at *KindsAt) { at.Family = "F" }, OneKind: func(at *KindsAt) { at.Kind = "K" }, OneMechanism: func(at *KindsAt) { at.Mechanism, at.Stage = "M", 1 },
+		SideBySideKinds: func(at *KindsAt) { at.Beside, at.Place = theirs.Beside, 1 }, PickKind: func(at *KindsAt) { at.Beside, at.Place = theirs.Beside, 1 },
 	} {
 		for _, s := range []Subject{Light, Displays} {
 			from, want := other.At(s), mine.At(s)
@@ -90,6 +91,7 @@ func TestWhatStaysWithAnotherPage(t *testing.T) {
 		TheMatrix: func(at *LaboratoryAt) { at.Matrix = first.Matrix }, RowByRow: func(at *LaboratoryAt) { at.Matrix = first.Matrix }, OnASurface: func(at *LaboratoryAt) { at.Surface = first.Surface },
 		DisplaySize: func(at *LaboratoryAt) { at.Size = first.Size },
 		OneSlit:     func(at *LaboratoryAt) { at.Slits = first.Slits }, TwoSlits: func(at *LaboratoryAt) { at.Slits = first.Slits }, Polarisers: func(at *LaboratoryAt) { at.Turned = first.Turned }, Fibre: func(at *LaboratoryAt) { at.Fibre = first.Fibre },
+		LEDColour: func(at *LaboratoryAt) { at.LED = first.LED }, Modes: func(at *LaboratoryAt) { at.Modes = first.Modes },
 	} {
 		from, want := other.At(Laboratory), mine.At(Laboratory)
 		from.Laboratory.View, want.Laboratory.View = v, v

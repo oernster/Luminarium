@@ -18,7 +18,7 @@ func (p drawn) Object(h worded.Head, of application.ObjectPage) atlas.Drawn {
 	return p.Said(p.Painter.Object(h, of), "object: %s", of.ID)
 }
 
-func (p drawn) Compare(h worded.Head, of application.ComparePage) atlas.Drawn {
+func (p drawn) Compare(h worded.Head, of application.ObjectsCompared) atlas.Drawn {
 	var ids []string
 	for _, o := range of.Of {
 		ids = append(ids, o.ID)
@@ -26,7 +26,7 @@ func (p drawn) Compare(h worded.Head, of application.ComparePage) atlas.Drawn {
 	return p.Said(p.Painter.Compare(h, of), "beside: %s; %s", strings.Join(ids, " "), of.Asks)
 }
 
-func (p drawn) Pick(h worded.Head, of application.PickPage, page int) atlas.Drawn {
+func (p drawn) Pick(h worded.Head, of application.ObjectsToPick, page int) atlas.Drawn {
 	return p.Said(p.Painter.Pick(h, of, page), "pick page %d: %s", page, of.Asks)
 }
 

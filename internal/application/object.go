@@ -52,7 +52,7 @@ func (t objectTopic) Credits() string {
 // pages to the list of the objects.
 func (t objectTopic) Lead() {
 	if t.at().View == PickObject {
-		t.BackToCompare()
+		t.ObjectsBeside().Back()
 		return
 	}
 	t.at().View = AllObjects

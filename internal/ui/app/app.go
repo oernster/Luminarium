@@ -49,7 +49,7 @@ type Deps struct {
 // with what each subject keeps of its own, beside its pages.
 type view struct {
 	page    int
-	object  objectView
+	asks    application.Asking // the question asked of the things side by side
 	science scienceView
 	optics  opticsView
 }

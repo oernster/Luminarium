@@ -1,6 +1,6 @@
 // Package laboratory is the sums of the experiments: photons, a glowing body, a border and a prism,
-// light in three channels, an ideal matrix with what is counted of a real one, light on a surface
-// and the size of a display. Every quantity is held in the unit its type names (C-10).
+// light in three channels, an ideal matrix with what is counted of a real one, light on a surface,
+// the size of a display, slits, polarisers, a fibre, a band gap and a resonator. Every quantity is held in the unit its type names (C-10).
 package laboratory
 
 // The units.
@@ -16,6 +16,7 @@ type (
 	Lux           float64
 	Inches        float64
 	Microseconds  float64
+	Seconds       float64
 	// WattsPerSquare is of a square metre.
 	WattsPerSquare float64
 	// Radiance is in watts of a square metre into a steradian for each metre of wavelength.

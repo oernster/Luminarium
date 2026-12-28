@@ -22,6 +22,7 @@ type KindPage struct {
 	Ways    []string
 	Objects bool
 	Article bool // there is one to read
+	Beside  bool // it can stand side by side with others of its subject
 	Panel   string
 }
 
@@ -39,7 +40,7 @@ func (d *Desk) TheKind() KindPage {
 	of := KindPage{
 		Picture: d.kindPicture(k), Facts: append(lightOf(k), atlas.Row{Label: firstKnown, Value: firstOf(k, NotKnown)}),
 		Said: sentences(k.Words), Figures: d.kindFigures(k), Ways: d.kindWays(k).Names(), Objects: len(d.Collection.OfKind(k.ID)) > 0, Panel: panel,
-		Article: k.Article != "",
+		Article: k.Article != "", Beside: d.branch() == kinds.Displays,
 	}
 	if !of.Objects {
 		of.Facts = append(of.Facts, atlas.Row{Label: theObjects, Value: NotAnObject})
@@ -87,18 +88,9 @@ const (
 // kind for which no source gives how much light a watt makes says so (FR-026); what gives nothing
 // that eyes see has no such figure to miss.
 func (d *Desk) kindFigures(k *kinds.Kind) (out []KindFigure) {
-	var all [][]*science.Figure
 	efficacy := false
-	for _, id := range k.Figures {
-		f := d.Science.Figures.One(id)
-		efficacy = efficacy || strings.HasPrefix(f.Quantity, science.Efficacy)
-		if last := len(all) - 1; last >= 0 && alike(all[last][0], f) {
-			all[last] = append(all[last], f)
-			continue
-		}
-		all = append(all, []*science.Figure{f})
-	}
-	for _, of := range all {
+	for _, of := range d.alikeOf(k) {
+		efficacy = efficacy || strings.HasPrefix(of[0].Quantity, science.Efficacy)
 		out = append(out, figured(of, k.Name))
 	}
 	unseen := slices.ContainsFunc(k.Lasers, func(id string) bool {
@@ -112,6 +104,29 @@ func (d *Desk) kindFigures(k *kinds.Kind) (out []KindFigure) {
 		return []KindFigure{{theFigure, NotKnown, noneGiven}}
 	}
 	return out
+}
+
+// alikeOf are the figures of a kind, those that are alike together.
+func (d *Desk) alikeOf(k *kinds.Kind) (all [][]*science.Figure) {
+	for _, id := range k.Figures {
+		f := d.Science.Figures.One(id)
+		if last := len(all) - 1; last >= 0 && alike(all[last][0], f) {
+			all[last] = append(all[last], f)
+			continue
+		}
+		all = append(all, []*science.Figure{f})
+	}
+	return all
+}
+
+// eachOf are the values of some that are alike, each after what tells it from the others.
+func eachOf(of []*science.Figure) string {
+	var each []string
+	for _, one := range of {
+		_, which := parted(one.Thing)
+		each = append(each, which+" "+withUnit(one))
+	}
+	return strings.Join(each, ", ")
 }
 
 // parted is what a figure is of, with what tells it from another of the same, as its colour.
@@ -135,13 +150,8 @@ func figured(of []*science.Figure, kind string) KindFigure {
 	f := of[0]
 	thing, value := f.Thing, withUnit(f)
 	if len(of) > 1 {
-		var each []string
-		for _, one := range of {
-			_, which := parted(one.Thing)
-			each = append(each, which+" "+withUnit(one))
-		}
 		thing, _ = parted(f.Thing)
-		value = strings.Join(each, ", ")
+		value = eachOf(of)
 	}
 	given := f.Given
 	if given == "" || given == asPrinted {

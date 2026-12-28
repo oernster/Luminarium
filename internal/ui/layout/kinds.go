@@ -4,6 +4,8 @@ import (
 	"image"
 
 	"remarkablepro-common/ui/atlas"
+
+	"luminarium/internal/application"
 )
 
 // Kinds is where the parts of the pages of the light sources and of the displays sit.
@@ -12,6 +14,16 @@ type Kinds struct {
 	GivesY               int // the baseline of how a family gives light
 	Kind                 Kind
 	Mechanism            Mechanism
+	Beside               KindsBeside
+	Pick                 atlas.Picking
+}
+
+// KindsBeside is where the kinds side by side stand: Lines of a drawing's name have room under it; Says is
+// the sentence under the rows.
+type KindsBeside struct {
+	atlas.Abreast
+	Lines int
+	Says  atlas.Column
 }
 
 // Kind is the page of one kind: the box of its picture, which is another where that has both a
@@ -47,10 +59,14 @@ type Mechanism struct {
 	NamesL, NamesR int // the longest line of a name on each side
 }
 
+// displayFamilies is how many families there are to pick from.
+const displayFamilies = 8
+
 func (g *Geometry) kinds() {
 	x, w := g.Across()
 	k := &g.Kinds
 	k.GivesY = 194
+	k.beside(*g)
 	if g.Wide() {
 		k.Across, k.FamilyAcross = 4, 4
 		k.Kind = Kind{
@@ -77,6 +93,36 @@ func (g *Geometry) kinds() {
 		Plate: rect(x, atlas.PageTop, w, 1040), Side: atlas.Column{X: x, Room: w, TitleY: 1206},
 		Stages: 2, Ways: 2, WayRows: 2, Split: 700, Left: 380, Right: 330, NamesL: 285, NamesR: 200,
 	}
+}
+
+// beside sets the kinds side by side and those to pick from. The names of their families, with how many
+// each has, ask for more room than a fifth of a page or a third.
+func (k *Kinds) beside(g Geometry) {
+	x, w := g.Across()
+	photo, air, lines, across := 266, 24, 1, 4
+	says := 62 // from the end of the rows to that of the page
+	if !g.Wide() {
+		photo, air, lines, across, says = 414, 40, 2, 2, 104
+	}
+	const down, tall, wider = 44, 96, 16 // wider: the longest name of a row has one line
+	k.Beside = KindsBeside{Abreast: g.Abreast(application.MostBeside, photo, air), Lines: lines}
+	k.Beside.Foot -= says
+	k.Beside.Side.Max.X += wider
+	k.Beside.Heads = atlas.Grid(rect(k.Beside.Side.Max.X, atlas.PageTop, x+w-k.Beside.Side.Max.X, photo), application.MostBeside, 1, 0)
+	k.Beside.Says = atlas.Column{X: x, Room: w, TitleY: k.Beside.Foot + down}
+	k.Pick = g.Picking(displayFamilies)
+	rows := (displayFamilies + across - 1) / across
+	groups := rect(x, k.Pick.Groups[0].Min.Y, w, rows*(tall+TileGap)-TileGap)
+	k.Pick.Groups = atlas.Grid(groups, across, rows, TileGap)
+	cards, last := k.Pick.Cards[0].Union(k.Pick.Cards[len(k.Pick.Cards)-1]), groups.Max.Y+TileGap+TileGap/2
+	abreast := 0
+	for _, c := range k.Pick.Cards {
+		if c.Min.Y == cards.Min.Y {
+			abreast++
+		}
+	}
+	cards.Min.Y = last
+	k.Pick.Cards = atlas.Grid(cards, abreast, len(k.Pick.Cards)/abreast, TileGap)
 }
 
 // TileGap is the space between two tiles.

@@ -24,7 +24,17 @@ const (
 	SeeKindDrawing                     // the mechanism that the drawing is of
 	FollowKind                         // the way's place among those of the page
 	SeeStage                           // the stage's place
+	CompareKind                        // the display showing, else those chosen before
+	TapKind                            // the kind in this place of those side by side
+	AddKind                            // one more
+	ChangeKind                         // which one another takes the place of
+	TakeKindOut                        // which one goes
+	BackToKinds                        // out of a question
+	PickKind                           // the place among those to pick from
 )
+
+// sideBySide is the button that puts displays side by side.
+var sideBySide = atlas.Button{Label: "Side by side", Act: CompareKind}
 
 // Kinds draws the families that the light sources or the displays open on (FR-020).
 func (p *Painter) Kinds(h worded.Head, of application.KindsPage) atlas.Drawn {
@@ -52,7 +62,7 @@ func (p *Painter) Kinds(h worded.Head, of application.KindsPage) atlas.Drawn {
 	}
 	own := []atlas.Button{{Label: of.Story, Act: SeeKindsStory}}
 	if of.Pixels {
-		own = append(own, atlas.Button{Label: "Layouts of pixels", Act: SeeLayouts})
+		own = append(own, atlas.Button{Label: "Layouts of pixels", Act: SeeLayouts}, sideBySide)
 	}
 	s.Pressed(s.g.Along(len(own)), own...)
 	return s.Finish(h)

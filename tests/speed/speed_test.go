@@ -77,7 +77,18 @@ func BenchmarkPages(b *testing.B) {
 		}, func(p *paint.Painter) atlas.Drawn {
 			return afresh(p).Compare(d.Head(), d.TheCompare(application.NothingAsked))
 		}},
-		{"pick, the first time", func() { d.PickFor(0) }, func(p *paint.Painter) atlas.Drawn { return afresh(p).Pick(d.Head(), d.ThePick(), 0) }},
+		{"pick, the first time", func() { d.ObjectsBeside().PickFor(0) }, func(p *paint.Painter) atlas.Drawn { return afresh(p).Pick(d.Head(), d.ThePick(), 0) }},
+		{"kinds side by side, the first time", func() {
+			d.SeeKind("oled")
+			d.CompareKinds()
+			for _, id := range []string{"tn-lcd", "electrophoretic"} {
+				d.KindsBeside().PickFor(application.MostBeside)
+				d.KindsBeside().Picked(id)
+			}
+		}, func(p *paint.Painter) atlas.Drawn {
+			return afresh(p).CompareKinds(d.Head(), d.TheKindsCompared(application.NothingAsked))
+		}},
+		{"kinds to pick from, the first time", func() { d.KindsBeside().PickFor(0) }, func(p *paint.Painter) atlas.Drawn { return afresh(p).PickKinds(d.Head(), d.TheKindsToPick(), 3) }},
 		{"story, the first time", func() { d.SeeStory("electric-lighting", 5) }, func(p *paint.Painter) atlas.Drawn { return afresh(p).StoryStep(d.Head(), d.TheStory(), "") }},
 		{"moment, the first time", func() { d.SeeMoment("first-ammonia-maser") }, func(p *paint.Painter) atlas.Drawn { return afresh(p).Moment(d.Head(), d.TheMoment(), "") }},
 		{"person, the first time", func() { d.SeePerson("townes") }, func(p *paint.Painter) atlas.Drawn { return afresh(p).Person(d.Head(), d.ThePerson(), "") }},

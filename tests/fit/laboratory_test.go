@@ -34,7 +34,7 @@ func TestLaboratoryFits(t *testing.T) {
 }
 
 // labViews are the experiments that are this part's, by their page.
-var labViews = []application.LaboratoryView{application.OnePhoton, application.GlowingBody, application.Refraction, application.ThePrism, application.OnASurface, application.DisplaySize, application.OneSlit, application.TwoSlits, application.Polarisers, application.Fibre}
+var labViews = []application.LaboratoryView{application.OnePhoton, application.GlowingBody, application.Refraction, application.ThePrism, application.OnASurface, application.DisplaySize, application.OneSlit, application.TwoSlits, application.Polarisers, application.Fibre, application.LEDColour, application.Modes}
 
 // FR-071, FR-072: each experiment holds its words, its drawing and its chart at every step of every
 // setting that has no more than some hundreds, at some of the others' and at both their limits.
@@ -138,6 +138,13 @@ func TestTheLimitsOfTheExperimentsFit(t *testing.T) {
 		for _, of.Opening = range ends(laboratory.OpeningMillimetres) {
 			for _, of.Wavelength = range ends(laboratory.LensNanometres) {
 				each(application.DisplaySize, func(at *application.LaboratoryAt) { at.Size = of })
+			}
+		}
+		for _, length := range ends(laboratory.LengthMillimetres) {
+			for _, group := range ends(laboratory.GroupTenths) {
+				each(application.Modes, func(at *application.LaboratoryAt) {
+					at.Modes = laboratory.ResonatorSet{Length: length, Group: group}
+				})
 			}
 		}
 		if n == 0 {

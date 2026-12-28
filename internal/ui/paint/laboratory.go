@@ -21,6 +21,7 @@ const (
 	StepMore                                //
 	ResetExperiment                         //
 	ChooseGlass                             // at is its place in the list
+	SeeOnward                               // to a page of another subject
 )
 
 // The sizes and steps of what stands behind an experiment.
@@ -37,6 +38,7 @@ func (p *Painter) Laboratory(h worded.Head, of application.LaboratoryPage) atlas
 		application.OnePhoton: (*sheet).photonPage, application.GlowingBody: (*sheet).bodyPage, application.Refraction: (*sheet).borderPage,
 		application.ThePrism: (*sheet).prismPage, application.OnASurface: (*sheet).surfacePage, application.DisplaySize: (*sheet).sizePage,
 		application.OneSlit: (*sheet).slitsPage, application.TwoSlits: (*sheet).slitsPage, application.Polarisers: (*sheet).polarisersPage, application.Fibre: (*sheet).fibrePage,
+		application.LEDColour: (*sheet).ledPage, application.Modes: (*sheet).resonatorPage,
 	} {
 		if v == of.View {
 			return p.experiment(h, of, draw)
@@ -68,6 +70,10 @@ func placed(g layout.Laboratory, v application.LaboratoryView) layout.Experiment
 		return g.Polarisers
 	case application.Fibre:
 		return g.Fibre
+	case application.LEDColour:
+		return g.LED
+	case application.Modes:
+		return g.Resonator
 	}
 	return g.Size
 }
@@ -75,19 +81,34 @@ func placed(g layout.Laboratory, v application.LaboratoryView) layout.Experiment
 // experiment draws what all of them have round the drawing of one: its settings, its results, what
 // stands behind it and its buttons (FR-071).
 func (p *Painter) experiment(h worded.Head, of application.LaboratoryPage, draw func(*sheet, layout.Experiment, application.LaboratoryPage)) atlas.Drawn {
+	g := placed(p.g.Laboratory, of.View)
+	alone := of.Told.Panel
+	if g.Panel.Room > 0 {
+		of.Told.Panel = ""
+	}
 	h, of.Told = p.credited(h, of.Told)
-	s, g := p.head(h), placed(p.g.Laboratory, of.View)
+	s := p.head(h)
 	draw(s, g, of)
+	if g.Panel.Room > 0 {
+		s.Label(alone, image.Pt(g.Panel.X, g.Panel.TitleY), g.Panel.Room, atlas.LeastPx, canvas.Sans, canvas.Start)
+	}
 	for i, v := range of.Settings {
 		at := int(v.Knob)
 		s.Stepper(g.Settings[i], v.Stepper, atlas.Asks{Act: StepLess, At: at}, atlas.Asks{Act: StepMore, At: at})
 	}
 	s.results(of.Rows, g.Rows)
-	if g.Told.After > 0 {
+	switch {
+	case of.Remark != "":
+		const most, px, step = 3, atlas.AsidePx, 46
+		g.Told.TitleY = s.Para(of.Remark, image.Pt(g.Remark.X, g.Remark.TitleY), g.Remark.Room, most, px, step) + g.Told.After
+	case g.Told.After > 0:
 		g.Told.TitleY = g.Rows.TitleY + (len(of.Rows)-1)*g.Rows.Step + g.Told.After
 	}
 	s.explained(of.Told, g.Told)
 	var strip []atlas.Button
+	if of.Onward != "" {
+		strip = append(strip, atlas.Button{Label: of.Onward, Act: SeeOnward})
+	}
 	for _, v := range of.Beside {
 		strip = append(strip, atlas.Button{Label: of.Button(v), Act: SeeExperiment, At: int(v), On: v == of.View})
 	}
@@ -113,10 +134,9 @@ func (p *Painter) credited(h worded.Head, of application.Explained) (worded.Head
 // results draws the figures; a note that would push a figure off its line is left out.
 func (s *sheet) results(rows []worded.Row, at layout.Rows) {
 	if at.Halves {
-		const between = 50
-		at.Halves, at.Room = false, (at.Room-between)/2
 		beside := at
-		beside.X += at.Room + between
+		at.Column, beside.Column = halved(at.Column)
+		at.Halves, beside.Halves = false, false
 		var left, right []worded.Row
 		for i, r := range rows {
 			if i%2 == 0 {
@@ -138,13 +158,26 @@ func (s *sheet) results(rows []worded.Row, at layout.Rows) {
 		out = append(out, r)
 	}
 	const rule = 22
-	s.Rows(out, at.Column, at.TitleY, at.Step, at.TitleY+(len(rows)-1)*at.Step+rule, at.Px)
+	s.Rows(out, at.Column, at.TitleY, at.Step, at.TitleY+max(1, len(rows)-1)*at.Step+rule, at.Px)
+}
+
+// halved is a column as two abreast.
+func halved(of atlas.Column) (left, right atlas.Column) {
+	const between = 50
+	of.Room = (of.Room - between) / 2
+	left, right = of, of
+	right.X += of.Room + between
+	return left, right
 }
 
 // explained draws the formulas, what their letters stand for, what is taken for granted and what
 // the page leaves out.
 func (s *sheet) explained(of application.Explained, at layout.Told) {
 	const toFormula, toLetters, toWords, after = 10, -4, 44, 12
+	beside := at.Column
+	if at.Halves {
+		at.Column, beside = halved(at.Column)
+	}
 	x, y := at.X, at.TitleY
 	s.Label("Formula", image.Pt(x, y), at.Room, namePx, canvas.SansBold, canvas.Start)
 	y += at.Px + toFormula
@@ -156,11 +189,15 @@ func (s *sheet) explained(of application.Explained, at layout.Told) {
 	}
 	y += at.Px + underPiece + toLetters
 	y = s.passage(of.Letters, image.Pt(at.X, y), at.Room) + after
-	for _, part := range []struct{ name, words string }{{"Taken for granted", of.Granted}, {"What it leaves out", of.Leaves}} {
-		s.Label(part.name, image.Pt(at.X, y), at.Room, namePx, canvas.SansBold, canvas.Start)
-		y = s.passage(part.words, image.Pt(at.X, y+toWords), at.Room) + after
+	lowest := 0
+	if at.Halves {
+		lowest, y = y, at.TitleY
 	}
-	if last := y - after - toldStep; last > s.g.End() {
+	for _, part := range []struct{ name, words string }{{"Taken for granted", of.Granted}, {"What it leaves out", of.Leaves}} {
+		s.Label(part.name, image.Pt(beside.X, y), beside.Room, namePx, canvas.SansBold, canvas.Start)
+		y = s.passage(part.words, image.Pt(beside.X, y+toWords), beside.Room) + after
+	}
+	if last := max(y, lowest) - after - toldStep; last > s.g.End() {
 		s.Cut = append(s.Cut, fmt.Sprintf("the end of what stands behind it, at %d of %d", last, s.g.End()))
 	}
 }

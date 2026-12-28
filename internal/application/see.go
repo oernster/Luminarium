@@ -88,6 +88,13 @@ func (d *Desk) SeeExperiment(v LaboratoryView) {
 	d.page.Subject, d.page.Laboratory.View = Laboratory, v
 }
 
+// SeeOnward follows the button of an experiment to another subject, where it has one.
+func (d *Desk) SeeOnward() {
+	if see := ofLaboratories[d.page.Laboratory.View].onward.see; see != nil {
+		see(d)
+	}
+}
+
 // Experiment is the page of the one that a principle names; false for none.
 func Experiment(id string) (LaboratoryView, bool) {
 	for _, e := range experiments {

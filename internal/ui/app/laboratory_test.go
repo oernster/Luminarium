@@ -66,4 +66,10 @@ func TestTheExperimentsAnswerTaps(t *testing.T) {
 	r.Sees("laboratory: Laboratory")
 	see(application.GlowingBody)
 	r.Sees("laboratory: Glowing body, 3,100 K, 550 nm")
+	r.Does(atlas.Go, atlas.NavFirst)
+	r.Sees("laboratory: Laboratory")
+	see(application.LEDColour)
+	r.Sees("laboratory: Colour of an LED, 2.00 eV, 2.00 eV")
+	r.Does(paint.StepLess, int(application.KnobGapCoarse))
+	r.Sees("laboratory: Colour of an LED, 1.50 eV, 1.50 eV")
 }

@@ -21,9 +21,6 @@ const (
 	collectionViews
 )
 
-// MostBeside is how many objects stand side by side.
-const MostBeside = 3
-
 // Choice is what the objects are chosen by: the values taken under each heading, none of a
 // heading for all of them (FR-039).
 type Choice struct{ Family, Region, Century, Museum, Kind keyed.Names }
@@ -84,7 +81,11 @@ func (t collectionTopic) Mend(p *Page) {
 		at.View = AllObjects
 	}
 	at.Choice = t.mendedChoice(at.Choice)
-	t.mendBeside(at)
+	to := together
+	if at.View == PickObject {
+		to = picking
+	}
+	t.sidesOfObjects(at).mend(to, at.View == SideBySide || at.View == PickObject)
 }
 
 func (t collectionTopic) Enter() { t.at().View = AllObjects }

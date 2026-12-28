@@ -34,7 +34,8 @@ wonders how a lamp glows, what a laser does that a lamp does not or how a screen
 - **Light sources:** 59 kinds in 11 families, from the flame to the maser, with cold light and light
   in nature.
 - **Displays:** 39 kinds in 8 families by how the picture reaches the eye. A liquid crystal display
-  lit by LEDs is not called an LED display. Eight layouts of pixels, each part told by its letter.
+  lit by LEDs is not called an LED display. Eight layouts of pixels, each part told by its letter. Put two
+  or three kinds side by side: what no source gives is "not known" and none is called the best.
 - **Mechanisms:** 32 of them. Fifteen are drawn stage by stage: tap from one to the next.
 - **Spectrum:** 8 bands on one axis, the visible part at its true width. Where sources put the
   borders in different places, each is shown with who says so.
@@ -51,8 +52,8 @@ wonders how a lamp glows, what a laser does that a lamp does not or how a screen
 - **Detectors:** 20 of them, from the photographic plate to the counter of single photons, each drawn step by
   step with the bands it serves. One page tells a reading, a finished picture and false colour apart.
 - **Laboratory:** a photon, a glowing body, a ray at a border with a prism, a matrix of coloured LEDs,
-  light on a surface, the size of a display, one slit and two, a pair of polarisers and an optical fibre. Set
-  the figures and see the answer.
+  light on a surface, the size of a display, one slit and two, a pair of polarisers, an optical fibre, the
+  colour of an LED and the modes of a resonator. Set the figures and see the answer.
 - **Object of the day** on the front page.
 - **Find** any of them by name, accents or not.
 - **Notes by hand** about any one of them.
@@ -64,7 +65,7 @@ wonders how a lamp glows, what a laser does that a lamp does not or how a screen
 Every page says what stands behind it: Sources, Worked out, Schematic or Made up. What no source gives is
 written "not known". A figure of a lamp keeps the conditions its source gives. The objects are what open
 collections hold, so they do not stand for the whole world. The laboratory is of ideal bodies, lamps,
-panels, slits, polarisers and fibres.
+panels, slits, polarisers, fibres, diodes and resonators.
 
 It asks for no account and uses no AI. Nothing leaves the tablet but the
 requests for an article you ask to read. Each names the app, its version and

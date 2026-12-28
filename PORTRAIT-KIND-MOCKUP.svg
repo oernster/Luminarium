@@ -112,8 +112,8 @@
 <text x="1480" y="495.334" font-size="32" text-anchor="end" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">light</text>
 <text x="810" y="594" font-size="34" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Schematic: light leaves through the clear side</text>
 <text x="810" y="634" font-size="30" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans'">This panel shows neither the true colour nor the brightness of light.</text>
-<text x="60" y="696" font-size="38" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Picture</text>
-<text x="360" y="696" font-size="38" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">the films give light themselves</text>
+<text x="60" y="696" font-size="38" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Light from</text>
+<text x="360" y="696" font-size="38" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">the films themselves</text>
 <path d="M60 714L1560 714" stroke="#aaaaaa" stroke-width="2" fill="none"/>
 <text x="60" y="758" font-size="38" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Driven by</text>
 <text x="360" y="758" font-size="38" text-anchor="start" fill="#000000" style="font-family:'DejaVu Sans'">a direct current through thin organic films</text>
@@ -166,8 +166,10 @@
 <path d="M90.04 1890L139.96 1858.32L139.96 1921.68Z" fill="#000000" stroke="none" stroke-width="4"/>
 <rect x="1450" y="1842" width="110" height="96" fill="#ffffff" stroke="#000000" stroke-width="4"/>
 <path d="M1529.96 1890L1480.04 1858.32L1480.04 1921.68Z" fill="#000000" stroke="none" stroke-width="4"/>
-<rect x="186" y="1842" width="616" height="96" fill="#ffffff" stroke="#000000" stroke-width="4"/>
-<text x="494" y="1905.84" font-size="44" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Objects of this kind</text>
-<rect x="818" y="1842" width="616" height="96" fill="#ffffff" stroke="#000000" stroke-width="4"/>
-<text x="1126" y="1905.84" font-size="44" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Read about it</text>
+<rect x="186" y="1842" width="405.333" height="96" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="388.667" y="1902.24" font-size="34" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Objects of this kind</text>
+<rect x="607.333" y="1842" width="405.333" height="96" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="810" y="1905.84" font-size="44" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Side by side</text>
+<rect x="1028.67" y="1842" width="405.333" height="96" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+<text x="1231.33" y="1905.84" font-size="44" text-anchor="middle" fill="#000000" style="font-family:'DejaVu Sans';font-weight:bold">Read about it</text>
 </svg>

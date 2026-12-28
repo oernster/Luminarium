@@ -39,6 +39,11 @@ const (
 	KnobCore
 	KnobCladding
 	KnobOutside
+	KnobGap
+	KnobGapCoarse // the same gap, further at a tap
+	KnobLength
+	KnobLengthCoarse
+	KnobGroup
 	Knobs // how many there are
 )
 
@@ -51,7 +56,7 @@ type Setting struct {
 
 // knob is what is known of one. of is where its setting is kept; number how a setting reads
 // without its unit; next the one a tap away, where the steps are not all alike; turned what else
-// a tap changes.
+// a tap changes; again says that another knob of the page turns the same setting.
 type knob struct {
 	label, unit string
 	dial        laboratory.Dial
@@ -60,6 +65,7 @@ type knob struct {
 	next        func(at LaboratoryAt, n int) int
 	turned      func(at *LaboratoryAt)
 	named       func(v int) string // the material of an index
+	again       bool
 }
 
 // at is a knob's setting.
@@ -106,6 +112,9 @@ func nextIndex(of func(at *LaboratoryAt) *int) func(LaboratoryAt, int) int {
 func above(at *LaboratoryAt) *int { return &at.Border.From }
 func below(at *LaboratoryAt) *int { return &at.Border.Beyond }
 
+func gap(at *LaboratoryAt) *int  { return &at.LED.Gap }
+func long(at *LaboratoryAt) *int { return &at.Modes.Length }
+
 var knobs = [Knobs]knob{
 	KnobSeen: {
 		label: "Visible part", unit: " nm", dial: laboratory.SeenNanometres, number: whole, of: func(at *LaboratoryAt) *int { return &at.Photon.Seen },
@@ -134,12 +143,17 @@ var knobs = [Knobs]knob{
 		label: "Slit width", unit: " mm", dial: laboratory.SlitHundredths, number: toPlaces(hundredths, 2), of: func(at *LaboratoryAt) *int { return &at.Slits.Width },
 		turned: func(at *LaboratoryAt) { at.Slits.Apart = laboratory.ApartFrom(at.Slits.Width).To(at.Slits.Apart) },
 	},
-	KnobApart:     {label: "Between middles", unit: " mm", dial: laboratory.ApartHundredths, number: toPlaces(hundredths, 2), of: func(at *LaboratoryAt) *int { return &at.Slits.Apart }},
-	KnobSlitLight: {label: "Wavelength", unit: " nm", dial: laboratory.SlitNanometres, number: whole, of: func(at *LaboratoryAt) *int { return &at.Slits.Wavelength }},
-	KnobTurn:      {label: "Second polariser turned by", unit: "°", dial: laboratory.TurnDegrees, number: whole, of: func(at *LaboratoryAt) *int { return &at.Turned.Turn }},
-	KnobCore:      {label: "Core", dial: laboratory.CoreThousandths, number: toPlaces(inThousandths, 3), of: func(at *LaboratoryAt) *int { return &at.Fibre.Core }},
-	KnobCladding:  {label: "Cladding", dial: laboratory.CladdingThousandths, number: toPlaces(inThousandths, 3), of: func(at *LaboratoryAt) *int { return &at.Fibre.Cladding }},
-	KnobOutside:   {label: "Outside", dial: laboratory.OutsideThousandths, number: toPlaces(inThousandths, 3), named: named, of: func(at *LaboratoryAt) *int { return &at.Fibre.Outside }},
+	KnobApart:        {label: "Between middles", unit: " mm", dial: laboratory.ApartHundredths, number: toPlaces(hundredths, 2), of: func(at *LaboratoryAt) *int { return &at.Slits.Apart }},
+	KnobSlitLight:    {label: "Wavelength", unit: " nm", dial: laboratory.SlitNanometres, number: whole, of: func(at *LaboratoryAt) *int { return &at.Slits.Wavelength }},
+	KnobTurn:         {label: "Second polariser turned by", unit: "°", dial: laboratory.TurnDegrees, number: whole, of: func(at *LaboratoryAt) *int { return &at.Turned.Turn }},
+	KnobCore:         {label: "Core", dial: laboratory.CoreThousandths, number: toPlaces(inThousandths, 3), of: func(at *LaboratoryAt) *int { return &at.Fibre.Core }},
+	KnobCladding:     {label: "Cladding", dial: laboratory.CladdingThousandths, number: toPlaces(inThousandths, 3), of: func(at *LaboratoryAt) *int { return &at.Fibre.Cladding }},
+	KnobOutside:      {label: "Outside", dial: laboratory.OutsideThousandths, number: toPlaces(inThousandths, 3), named: named, of: func(at *LaboratoryAt) *int { return &at.Fibre.Outside }},
+	KnobGap:          {label: "Gap ±0.05 eV", unit: " eV", dial: laboratory.GapHundredths, number: toPlaces(hundredths, 2), of: gap},
+	KnobGapCoarse:    {label: "Gap ±0.50 eV", unit: " eV", dial: laboratory.GapCoarse, number: toPlaces(hundredths, 2), of: gap, again: true},
+	KnobLength:       {label: "Length ±1 mm", unit: " mm", dial: laboratory.LengthMillimetres, number: whole, of: long},
+	KnobLengthCoarse: {label: "Length ±100 mm", unit: " mm", dial: laboratory.LengthCoarse, number: whole, of: long, again: true},
+	KnobGroup:        {label: "Group index", dial: laboratory.GroupTenths, number: toPlaces(laboratory.GroupTenths.Per, 1), of: func(at *LaboratoryAt) *int { return &at.Modes.Group }},
 }
 
 // quarters is the wavelength at so many quarters of a power of ten.

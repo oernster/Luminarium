@@ -25,6 +25,8 @@ const (
 	TwoSlits
 	Polarisers
 	Fibre
+	LEDColour
+	Modes
 	laboratoryViews
 )
 
@@ -41,6 +43,8 @@ type LaboratoryAt struct {
 	Slits   laboratory.SlitSet
 	Turned  laboratory.PolariserSet
 	Fibre   laboratory.FibreSet
+	LED     laboratory.LEDSet
+	Modes   laboratory.ResonatorSet
 }
 
 // mended is at with the first settings in the place of a set that is past a limit or of a glass that
@@ -77,6 +81,12 @@ func (at LaboratoryAt) mended(glasses []laboratory.Glass) LaboratoryAt {
 	if !at.Fibre.Holds() {
 		at.Fibre = laboratory.FirstFibre
 	}
+	if !at.LED.Holds() {
+		at.LED = laboratory.FirstLED
+	}
+	if !at.Modes.Holds() {
+		at.Modes = laboratory.FirstResonator
+	}
 	if at.View < 0 || at.View >= laboratoryViews {
 		at.View = AllExperiments
 	}
@@ -108,6 +118,10 @@ func (at LaboratoryAt) with(from LaboratoryAt) LaboratoryAt {
 		at.Turned = cmp.Or(from.Turned, at.Turned)
 	case Fibre:
 		at.Fibre = cmp.Or(from.Fibre, at.Fibre)
+	case LEDColour:
+		at.LED = cmp.Or(from.LED, at.LED)
+	case Modes:
+		at.Modes = cmp.Or(from.Modes, at.Modes)
 	}
 	return at
 }
