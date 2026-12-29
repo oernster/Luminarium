@@ -11,7 +11,7 @@ import (
 	"luminarium/testkit"
 )
 
-// FR-060, NFR-CORRECT-009: every principle has a drawing.
+// FR-060, FR-061: every principle has a drawing.
 func TestEveryPrincipleHasADrawing(t *testing.T) {
 	t.Parallel()
 	var ids []string

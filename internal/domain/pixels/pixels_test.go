@@ -6,7 +6,7 @@ import (
 	"remarkablepro-common/domain/outlines"
 )
 
-// FR-029, NFR-004: a layout names each of its colours once; a letter tells each.
+// FR-029, NFR-COLOUR-004: a layout names each of its colours once; a letter tells each.
 func TestTheColoursOfALayout(t *testing.T) {
 	t.Parallel()
 	l := New([]Layout{{ID: "pentile", Parts: []Part{{Name: "red"}, {Name: "green"}, {Name: "blue"}, {Name: "green"}}}}).One("pentile")

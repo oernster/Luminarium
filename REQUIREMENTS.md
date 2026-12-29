@@ -796,7 +796,7 @@ None. Q-1, how much the sources give and which museums they come from, is answer
 | FR-054 | `application`: `TestTheFaceOfABand`, `TestWhatIsSaidOfAPortrait`; `tests/fit`: `TestEverybodyFits`, `TestPeopleFits` |
 | FR-055 | `application`: `TestWhatIsDisputed`; `infrastructure/packed`: `TestWhatIsNotHeld`; `tests/fit`: `TestEverybodyFits` |
 | FR-060 | `application`: `TestTheScience`; `domain/science`: `TestThePrinciples`; `infrastructure/packed`: `TestWhatIsBuiltIn`, `TestWhateverHasAPageIsToldOf`; `ui/app`: `TestAPrincipleOpens`; `ui/paint`: `TestEveryPrincipleHasADrawing`; `tests/fit`: `TestScienceFits` |
-| FR-061 | `application`: `TestEachPrinciple`, `TestTheWaysFromOneToAnother`, `TestTotalInternalReflection`, `TestWhoAndWhatAPrincipleLeadsTo`; `domain/science`: `TestAFormulaInItsPieces`, `TestThePrinciples`; `ui/app`: `TestAPrincipleOpens`; `tests/fit`: `TestThePrinciplesFit` |
+| FR-061 | `application`: `TestEachPrinciple`, `TestTheWaysFromOneToAnother`, `TestTotalInternalReflection`, `TestWhoAndWhatAPrincipleLeadsTo`; `domain/science`: `TestAFormulaInItsPieces`, `TestThePrinciples`; `ui/app`: `TestAPrincipleOpens`; `ui/paint`: `TestEveryPrincipleHasADrawing`; `tests/fit`: `TestThePrinciplesFit` |
 | FR-062 | `application`: `TestWattsAreNotLumens`; `infrastructure/packed`: `TestAFigureIsNeverAlone`; `tests/fit`: `TestThePrinciplesFit` |
 | FR-070 | `application`: `TestTheCardsOfTheLaboratory`, `TestTheWaysFromOneToAnother`; `ui/app`: `TestTheExperimentsAnswerTaps`; `tests/fit`: `TestLaboratoryFits` |
 | FR-071 | `application`: `TestHowASettingOfAnExperimentReads`, `TestResetOfAnExperiment`, `TestTheMatrixPagesSayWhatTheyRestOn`, `TestWhatEveryExperimentShows`; `domain/laboratory`: `TestResettingOneOfTheTwo`, `TestTheSettings`; `ui/app`: `TestEveryButtonOfTheMatrix`, `TestMatrixOpens`, `TestTheExperimentsAnswerTaps`; `tests/fit`: `TestEveryStepOfTheExperimentsFits`, `TestMixingFits` |
@@ -834,7 +834,7 @@ None. Q-1, how much the sources give and which museums they come from, is answer
 | NFR-COLOUR-001 | `ui/theme`: `TestOnlyPureHuesAndGreys`, `TestShade` |
 | NFR-COLOUR-002 | the `ui/theme` tests, in reMarkablePro-common (`TestTextOnAHueIsTheOneThatReadsBest`) |
 | NFR-COLOUR-003 | the `qtfb` tests, in reMarkablePro-common |
-| NFR-COLOUR-004 | `cmd/screenshot`: `TestTheScreensMatchTheirGoldens`; `ui/paint`: `TestEveryPatternIsItsOwn`; `cmd/screenshot`: `TestTheScreensMatchTheirGoldens` |
+| NFR-COLOUR-004 | `cmd/screenshot`: `TestTheScreensMatchTheirGoldens`; `ui/paint`: `TestEveryPatternIsItsOwn`; `cmd/screenshot`: `TestTheScreensMatchTheirGoldens`; `domain/mechanisms`: `TestADrawing`; `domain/pixels`: `TestTheColoursOfALayout` |
 | NFR-LEGIBLE-001 | the golden images |
 | NFR-NET-001 | the `ui/atlas/loop` tests, in reMarkablePro-common |
 | NFR-AWAKE-001 | the `awake` tests, in reMarkablePro-common |

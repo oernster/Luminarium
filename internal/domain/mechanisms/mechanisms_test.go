@@ -24,7 +24,7 @@ func TestAMechanism(t *testing.T) {
 	}
 }
 
-// NFR-004: a style of its own tells what moves; the box of a drawing holds its surfaces and lines.
+// NFR-COLOUR-004: a style of its own tells what moves; the box of a drawing holds its surfaces and lines.
 func TestADrawing(t *testing.T) {
 	t.Parallel()
 	moving := 0
