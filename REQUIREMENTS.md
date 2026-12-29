@@ -198,8 +198,8 @@ the Collection and the settings of each experiment stay as they were left.
 Acceptance: set the glowing body to 4,000 K, go to the front page, open it: it is still 4,000 K.
 
 **FR-010 Corner menu** (Must, phase 1)
-Luminarium shall offer in the shared corner menu: About these figures, About, Licence, Close
-Luminarium and Back.
+Luminarium shall offer in the shared corner menu, which opens over the page showing: Back, About these figures, About,
+Licence and Close Luminarium.
 Acceptance: Close returns to the tablet's interface.
 
 **FR-011 Words shown** (Must, phase 1)
