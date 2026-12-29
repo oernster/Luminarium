@@ -87,7 +87,7 @@ this page, as Wikipedia asks.
 
 ## Install
 
-On Windows or a Mac with Apple Silicon, [InkFoundry](https://ernster.dev/InkFoundry/) does it:
+On Windows, a Mac with Apple Silicon or 64-bit Linux, [InkFoundry](https://ernster.dev/InkFoundry/) does it:
 
 1. Keep your documents first: the apps need developer mode and turning it on
    erases the tablet. [How to back up](https://ernster.dev/Luminarium/backup.html).
@@ -96,7 +96,7 @@ On Windows or a Mac with Apple Silicon, [InkFoundry](https://ernster.dev/InkFoun
 3. Tick Luminarium and press Install.
 4. Open AppLoad on the tablet and start Luminarium.
 
-### On Linux, else from source
+### From source
 
 Prepare the tablet once with the
 [setup guide](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md).
