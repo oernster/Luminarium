@@ -9,9 +9,8 @@ The files are in `internal/infrastructure/packed/data`.
 
 ## Kinds, mechanisms, bands, lasers, moments, people, principles, optics and detectors
 
-`families.json`, `kinds.json`, `mechanisms.json`, `pixels.json`, `bands.json`, `borders.json`, `lasers.json`,
-`talk.json`, `moments.json`, `stories.json`, `people.json`, `principles.json`, `optics.json`, `detectors.json` and
-`given.json` hold whole sentences of Wikipedia's articles, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+`kinds.json`, `mechanisms.json`, `pixels.json`, `bands.json`, `lasers.json`, `talk.json`, `moments.json`,
+`people.json`, `principles.json`, `optics.json`, `detectors.json` and `given.json` hold whole sentences of Wikipedia's articles, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 - **By:** Wikipedia's contributors. The files name each article with the number of the
   revision used; the article's history names who wrote it.
@@ -29,6 +28,9 @@ below, which keep their own terms.
 - **Encyclopaedia Britannica, 1911:** out of copyright.
 
 The app names the source beside what it gave.
+
+`families.json` and `stories.json` hold names and orders made for Luminarium. `borders.json` holds the borders of
+the bands as the pages it names give them.
 
 ## Figures and constants
 

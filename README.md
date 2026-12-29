@@ -35,7 +35,7 @@ wonders how a lamp glows, what a laser does that a lamp does not or how a screen
 - **Displays:** 39 kinds in 8 families by how the picture reaches the eye. A liquid crystal display
   lit by LEDs is not called an LED display. Eight layouts of pixels, each part told by its letter. Put two
   or three kinds side by side: what no source gives is "not known" and none is called the best.
-- **Mechanisms:** 32 of them. Fifteen are drawn stage by stage: tap from one to the next.
+- **Mechanisms:** 32 of them. Fourteen are drawn stage by stage: tap from one to the next.
 - **Spectrum:** 8 bands on one axis, the visible part at its true width. Where sources put the
   borders in different places, each is shown with who says so.
 - **Masers and lasers:** 18 families. What a wavelength no source gives is said to be not known.
@@ -79,7 +79,7 @@ this page, as Wikipedia asks.
 | Objects and their photographs | the open collections of [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection), the [Smithsonian](https://www.si.edu/openaccess), the [Rijksmuseum](https://www.rijksmuseum.nl/en), the [Cleveland Museum of Art](https://www.clevelandart.org/open-access) and the [J. Paul Getty Museum](https://www.getty.edu/projects/open-content-program/); [Wikimedia Commons](https://commons.wikimedia.org). [SOURCES.md](SOURCES.md) names each maker |
 | Kinds, mechanisms, bands, lasers, moments, people, principles, optics and detectors | sentences of [Wikipedia](https://en.wikipedia.org), each at a recorded revision; NASA; the US Department of Energy; the Encyclopaedia Britannica of 1911 |
 | Polarisers and the fibre | the National Bureau of Standards and the US Navy |
-| Figures of lamps and displays | the US Department of Energy, ENERGY STAR and the National Bureau of Standards |
+| Figures of lamps and displays | the US Department of Energy, ENERGY STAR, the National Bureau of Standards, Optica and Wikipedia |
 | Glasses of the prism | [refractiveindex.info](https://refractiveindex.info) |
 | The LED board | the driver [Pimoroni](https://github.com/pimoroni/pimoroni-pico) publishes |
 | Articles | Wikipedia's MediaWiki API and Wikimedia Commons |
@@ -100,7 +100,7 @@ On Windows, [InkFoundry](https://ernster.dev/InkFoundry/) does it:
 
 Prepare the tablet once with the
 [setup guide](https://github.com/oernster/reMarkablePro-common/blob/main/SETUP.md).
-Then, with Go 1.26 installed:
+Then, with Go 1.26 installed and the computer online:
 
 ```powershell
 git clone https://github.com/oernster/Luminarium.git
@@ -133,6 +133,7 @@ After a reMarkable software update, AppLoad has to be
 
 - [REQUIREMENTS.md](REQUIREMENTS.md): what it does and the test behind each rule
 - [ARCHITECTURE.md](ARCHITECTURE.md): the layers and the decisions
+- [DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md): what was chosen, what it costs and why
 - [TESTING.md](TESTING.md): the gate and what each suite proves
 - [DEVELOPMENT.md](DEVELOPMENT.md): working on it from source
 

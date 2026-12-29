@@ -19,7 +19,7 @@ are the golden images in `cmd/screenshot/testdata`, one for each layout.
 | I-10 | A sentence stands unchanged with its source beside it | `TestTheWordsAreClean` in `internal/infrastructure/sources`; `cmd/packluminarium` against the sources themselves |
 | I-11 | What is no original says so; whatever is said to be photographed is | `TestWhatIsBuiltIn` and the tests of clean data in `internal/infrastructure/packed` |
 | I-12 | The laboratory's formulas agree with values worked out apart from the app | the tests of `internal/domain/laboratory` |
-| I-13 | A photograph that cannot be had stops the packing of a release | `TestALackingPhotograph` in `cmd/packluminarium` |
+| I-13 | A photograph that is not the one recorded stops the packing of a release | `TestEachPartFindsItsFault` in `cmd/packluminarium`; `TestTheFilesOfThePhotographs` in the shared `infrastructure/sources` |
 
 ## 2. Layers
 
@@ -79,7 +79,8 @@ their group's name: `kinds`, `pixels`, `spectrum`, `lasers`, `collection`, `obje
 
 `packed/data/geometry` holds each stage of a mechanism as surfaces, lines and names, already where they
 are. Nothing is worked out on the tablet. `paint/stage.go` draws any of them, each surface in its colour
-and in a pattern of its own. A mechanism with no such file shows its words alone.
+and in a pattern of its own. A mechanism with no such file shows its words alone; so
+does one whose stages no source has a sentence for.
 
 ### 3.4 A component or a detector
 
@@ -127,6 +128,7 @@ cannot be read are moved aside and kept.
 | `domain/surface`, `infrastructure/qtfb` | the screen: turns, taps, the pen and parts shown again |
 | `ui/canvas`, `ui/theme`, `ui/screens` | drawing, the pure hues, the menu, About and the licence |
 | `testkit`, `testkit/atlaskit`, `archtest` | golden images, the fake screen, an app under test, the guards |
+| `domain/cutaway`, `domain/outlines` | the drawings in stages and the layouts of pixels |
 | `gate.ps1`, `build-app.ps1`, `deploy-app.ps1` and their `.sh` twins | what the scripts here run |
 
 ## 5. Design decisions
@@ -147,6 +149,9 @@ cannot be read are moved aside and kept.
 | Borders of the bands | each source's own, side by side | one set chosen here | the sources do not agree |
 | The settings of the experiments | a file of their own | the bookmarks' file | a drawing on the matrix outlives the app's run, whatever page it was left on |
 | The laboratory's starting values | set as the desk opens | zeros in a new bookmark | a photon of no wavelength has no answer |
+
+What each of these choices gains and costs, with those about the subject itself, is in
+[DECISIONS-TRADEOFFS.md](DECISIONS-TRADEOFFS.md).
 
 See [TESTING.md](TESTING.md) for the gate and what each suite proves;
 [DEVELOPMENT.md](DEVELOPMENT.md) says how to build it.

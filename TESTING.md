@@ -75,7 +75,7 @@ enough for a finger.
 shapes stand in for the photographs.
 
 `cmd/packluminarium` plants a fault in each part of a small list and looks for the command to name
-it, a photograph that cannot be had among them; it holds the fonts to every letter of the words built in.
+it, a photograph that is not the one recorded among them; it holds the fonts to every letter of the words built in.
 
 `tests/structural` runs the shared guards over this tree. The guards' own tests
 plant a violation for each.

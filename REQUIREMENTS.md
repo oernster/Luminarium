@@ -52,7 +52,7 @@ Out of scope (decided, not deferred):
 | Tablet | The reMarkable Paper Pro this runs on |
 | AppLoad | Community xovi extension that adds application launchers to the tablet's interface |
 | Subject | One part of the app, with a tile of its own on the front page |
-| Label | What stands behind what is showing: Sources (words and figures of a named source), Measured (values a named laboratory published), Worked out (the app's own arithmetic), Schematic (a drawing that explains, not to scale) or Made up (numbers of no real reading, on the page that tells what a detector gives) |
+| Label | What stands behind what is showing: Sources (words and figures of a named source), Worked out (the app's own arithmetic), Schematic (a drawing that explains, not to scale) or Made up (numbers of no real reading, on the page that tells what a detector gives) |
 | Object | One thing with a photograph and a record of its own: most are held by a museum, the others are marked as not a museum piece |
 | Mark | The words that say a photograph is of no ordinary original: Not a museum piece, Patent model, Tomb model, Experimental model, Prototype, Mock-up, Modern craft, Modern make or Replica |
 | Kind | A kind of light source or of display, such as the Nixie tube. It is never an object |
@@ -130,8 +130,8 @@ the Science Museum in London, whose own licence of their pictures was not seen. 
   copied.
 - C-6: Clean architecture as in the other apps: ui → application → domain ←
   infrastructure, held by structural tests; domain and application at 100% coverage.
-- C-7: All data is built into the application. Commands run by the maintainer make it from
-  named versions of the sources, each checked by its SHA-256 or its revision.
+- C-7: All data is built into the application. A command run by the maintainer holds it to
+  its sources, a sentence to its article's revision or its page and a photograph to its SHA-256.
 - C-8: No data or picture is released until its source's terms allow it to be passed on,
   commercially as well.
 - C-9: Go only: no Python, no C or C++ on the tablet or in the commands.
@@ -157,7 +157,7 @@ tile opens its subject.
 Acceptance: 1.0.0 shows nine tiles, 1.1.0 eleven.
 
 **FR-002 Label of a page** (Must, phase 1)
-Luminarium shall show on every subject's page the word Sources, Measured, Worked out or Schematic
+Luminarium shall show on every subject's page the word Sources, Worked out, Schematic or Made up
 for what is showing.
 Acceptance: inspection of the golden images of every subject in both layouts.
 
@@ -634,7 +634,7 @@ Acceptance: a kind with no figure shows "not known".
 |---|---|---|
 | NFR-SPEED-001 | From a tap to the frame handed to AppLoad takes at most 2 seconds on every page; the panel's own redraw is not counted | A timing run on the tablet |
 | NFR-START-001 | A page shows within 5 seconds of launch | Stopwatch on the tablet |
-| NFR-ACCURATE-001 | Every built-in value equals its source's, digit for digit, unit conversions aside | Making the data again, which must give the same files |
+| NFR-ACCURATE-001 | Every built-in value equals its source's, digit for digit, unit conversions aside | The command that holds the data to its sources, which stops at what they do not have |
 | NFR-ACCURATE-002 | Every result of the laboratory agrees with the reference values, worked out apart from the app in 60 digits, to 1 part in 10,000,000,000 | A table of cases in the domain's tests |
 | NFR-DIGITS-001 | No value shows more digits than its source gives; a result shows at most five | A test over every value shown |
 | NFR-GEOMETRY-001 | In every stage of a drawing no part lies over another by more than the width of a drawn line. A pair that is made to pass into one another is named in the data | A test that steps each through its stages |
