@@ -9,7 +9,7 @@ import (
 	"luminarium/internal/domain/laboratory"
 )
 
-// FR-073, FR-074, NFR-DIGITS-001: a photon of 500 nm, its place on the axis and those beside it;
+// FR-073, NFR-DIGITS-001: a photon of 500 nm, its place on the axis and those beside it;
 // where nobody sees it there is no colour.
 func TestThePhotonPage(t *testing.T) {
 	t.Parallel()

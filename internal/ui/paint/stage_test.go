@@ -39,7 +39,7 @@ func coloured(s *sheet, r image.Rectangle) bool {
 	return false
 }
 
-// FR-023, FR-029: every stage of every mechanism is drawn within its room, as is every layout of
+// FR-023, FR-028: every stage of every mechanism is drawn within its room, as is every layout of
 // pixels.
 func TestEveryDrawingKeepsToItsRoom(t *testing.T) {
 	t.Parallel()

@@ -61,7 +61,7 @@ func TestTheGratingsPage(t *testing.T) {
 	same(t, "it leads there", d.Page().Laboratory.View, OneSlit)
 }
 
-// FR-008, FR-014, FR-016: the arrows go round, a component is found under any of its names and may be
+// FR-014, FR-016: the arrows go round, a component is found under any of its names and may be
 // noted on; the way back is the page of them all.
 func TestAComponentIsFoundAndStepped(t *testing.T) {
 	t.Parallel()
@@ -156,7 +156,7 @@ func TestEveryDetector(t *testing.T) {
 	}
 }
 
-// FR-008, FR-014, FR-016: the arrows go round, a detector is found under any of its names and may be
+// FR-014, FR-016: the arrows go round, a detector is found under any of its names and may be
 // noted on.
 func TestADetectorIsFoundAndStepped(t *testing.T) {
 	t.Parallel()

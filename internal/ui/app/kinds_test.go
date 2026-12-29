@@ -63,7 +63,7 @@ func (r *rig) toKind(id string) {
 	r.Sees("kind: "+all.One(id).Name, "page 1")
 }
 
-// FR-012, FR-018, FR-020, FR-021: a family's tile opens it and a kind's tile the kind; the arrows go
+// FR-012, FR-013, FR-020, FR-021: a family's tile opens it and a kind's tile the kind; the arrows go
 // to the next; an article says why it cannot be had.
 func TestFromAFamilyToAKind(t *testing.T) {
 	t.Parallel()

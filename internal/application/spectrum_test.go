@@ -237,7 +237,7 @@ func TestTheFaceOfABand(t *testing.T) {
 	}
 }
 
-// FR-012, FR-009, FR-013, FR-016: the arrows go round the bands; the row under the axis opens each; a
+// FR-009, FR-014, FR-016, FR-032: the arrows go round the bands; the row under the axis opens each; a
 // band is found by its names, has notes and leaves the axis as it was.
 func TestAroundTheBands(t *testing.T) {
 	t.Parallel()

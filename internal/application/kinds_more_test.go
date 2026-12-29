@@ -194,7 +194,7 @@ func TestFindingAKind(t *testing.T) {
 	})
 }
 
-// FR-012, FR-016, FR-083: a kind and how a thing works have their article, their notes and their
+// FR-003, FR-012, FR-016: a kind and how a thing works have their article, their notes and their
 // sources; a family has neither article nor notes.
 func TestWhatStandsBehindAKind(t *testing.T) {
 	t.Parallel()
@@ -219,7 +219,7 @@ func TestWhatStandsBehindAKind(t *testing.T) {
 	same(t, "its bookmarks", rows[1].Name+"; "+rows[0].Name, "OLED stack, stage 1; OLED stack, stage 2")
 }
 
-// FR-018, FR-020: the arrows go from family to family and from kind to kind of one subject; the last
+// FR-020, FR-021: the arrows go from family to family and from kind to kind of one subject; the last
 // leads to the first.
 func TestTheArrowsGoRound(t *testing.T) {
 	t.Parallel()

@@ -8,7 +8,7 @@ import (
 	. "luminarium/internal/application"
 )
 
-// FR-018, FR-024, FR-029, FR-032, FR-036, FR-038, FR-045, FR-053, FR-061, FR-070: each thing has its
+// FR-021, FR-024, FR-028, FR-032, FR-036, FR-038, FR-045, FR-053, FR-061, FR-070: each thing has its
 // page, which stands in its own subject; what was left elsewhere stays.
 func TestTheWaysFromOneToAnother(t *testing.T) {
 	t.Parallel()

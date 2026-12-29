@@ -25,7 +25,7 @@ type letter struct {
 }
 
 // pixels draws so many of a layout's pixels across and down in the middle of r, dark between the
-// parts, with the letter of its colour on each part that has all its room for it (FR-029). It
+// parts, with the letter of its colour on each part that has all its room for it (FR-028). It
 // answers the box it took with how large a pixel is, for the line round one.
 func (s *sheet) pixels(of *pixels.Layout, r image.Rectangle, shown [2]float64, grain float64, letterPx int) (box image.Rectangle, k float64) {
 	const thin, edge = 1, 4

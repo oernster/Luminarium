@@ -113,7 +113,7 @@ func TestSomeLasers(t *testing.T) {
 	}
 }
 
-// FR-008, FR-014, FR-016: the arrows go round, a family is found under any of its names and may be noted
+// FR-014, FR-016: the arrows go round, a family is found under any of its names and may be noted
 // on; the way back is the page of them all.
 func TestALaserIsFoundAndStepped(t *testing.T) {
 	t.Parallel()

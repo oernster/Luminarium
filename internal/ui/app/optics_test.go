@@ -74,7 +74,7 @@ func TestADetectorOpens(t *testing.T) {
 	r.Sees("principle: ")
 }
 
-// FR-095: a band leads to the detectors that serve it and to the list of all of them.
+// FR-091: a band leads to the detectors that serve it and to the list of all of them.
 func TestABandLeadsToItsDetectors(t *testing.T) {
 	t.Parallel()
 	r := opened(t, application.Spectrum)

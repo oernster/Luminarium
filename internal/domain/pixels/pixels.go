@@ -1,5 +1,5 @@
 // Package pixels is how the coloured parts of a display's pixels lie: one cell that is repeated over
-// the whole panel (FR-029).
+// the whole panel (FR-028).
 package pixels
 
 import (

@@ -22,7 +22,7 @@ func load(t *testing.T) All {
 	return all
 }
 
-// FR-020, FR-024, FR-029, FR-032, FR-035, FR-038, FR-045, FR-053, FR-060, FR-090, FR-091: what is built in reads and
+// FR-020, FR-024, FR-028, FR-032, FR-035, FR-038, FR-045, FR-053, FR-060, FR-090, FR-091: what is built in reads and
 // holds together; whatever is said to be photographed is.
 func TestWhatIsBuiltIn(t *testing.T) {
 	t.Parallel()
@@ -104,7 +104,7 @@ func TestBadDataIsRefused(t *testing.T) {
 	}
 }
 
-// FR-024, FR-028: fifteen mechanisms are drawn by stages, each with what a page of it needs. The
+// FR-023, FR-024: fifteen mechanisms are drawn by stages, each with what a page of it needs. The
 // sentence that misfits its stage is nowhere.
 func TestTheDrawings(t *testing.T) {
 	t.Parallel()

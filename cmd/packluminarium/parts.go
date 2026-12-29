@@ -26,7 +26,7 @@ func (p packer) pages(ctx context.Context) (string, error) {
 }
 
 // photographs makes the two pictures of each thing that has one and takes away those of nothing
-// (FR-020, FR-052, FR-062).
+// (FR-020, FR-052).
 func (p packer) photographs(ctx context.Context) (string, error) {
 	return p.Photographs(ctx, canvas.Whole, packed.Photographs, shared.Shots(sources.Shots(p.all)))
 }

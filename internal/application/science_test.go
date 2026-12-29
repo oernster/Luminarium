@@ -157,7 +157,7 @@ func TestWattsAreNotLumens(t *testing.T) {
 	same(t, "some are measured in either", units > 0, true)
 }
 
-// FR-012, FR-013, FR-016: the arrows go round the principles; one is found by its name and by that of
+// FR-012, FR-014, FR-016: the arrows go round the principles; one is found by its name and by that of
 // its article and has notes; the list has none.
 func TestAroundThePrinciples(t *testing.T) {
 	t.Parallel()

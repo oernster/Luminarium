@@ -7,7 +7,7 @@ import (
 	"remarkablepro-common/domain/outlines"
 )
 
-// FR-024, FR-028: a mechanism has its steps by the stage they are told of and its drawing.
+// FR-023, FR-024: a mechanism has its steps by the stage they are told of and its drawing.
 func TestAMechanism(t *testing.T) {
 	t.Parallel()
 	step := func(s string, stages ...int) Step { return Step{cited.Words{Sentences: []string{s}}, stages} }
